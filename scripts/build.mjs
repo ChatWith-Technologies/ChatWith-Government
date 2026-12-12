@@ -7,13 +7,19 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const dist = join(root, 'dist');
 const sites = JSON.parse(readFileSync(join(root, 'sites.json'), 'utf8'));
 
-const logout = (domain) =>
-  `<li><a href="https://${domain}/">${domain}</a></li>`;
+const liveLink = (domain) => {
+  const info = {
+    'chatwithcongress.com': ['Congress', 'Explore federal bills, votes and lobbying records.'],
+    'chatwithpgh.com': ['PGH', 'Find local offices, funding and court resources near Pittsburgh.'],
+  }[domain];
+  if (!info) throw new Error('Add a display name and summary before launch');
+  return `<li><a href="https://${domain}/"><strong>ChatWith</strong> ${info[0]} ↗</a><p>${info[1]}</p></li>`;
+};
 const soontext = (domain) =>
   `<li><span class="name">${domain}</span> <span class="soon">Coming soon</span></li>`;
 
-const items = sites
-  .map((site) => (site.live ? logout(site.domain) : soontext(site.domain)))
+const items = sites.filter(site => !site.live)
+  .map(site => soontext(site.domain))
   .join('\n      ');
 
 const html = `<!doctype html>
@@ -21,17 +27,20 @@ const html = `<!doctype html>
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ChatWithGovernment</title>
+    <title>ChatWith Government</title>
     <meta name="description" content="ChatWith sites about government.">
     <link rel="stylesheet" href="/style.css">
   </head>
   <body>
     <main>
-      <h1>ChatWithGovernment</h1>
-      <p>ChatWith sites about government.</p>
+      <h1>ChatWith <span>Government</span></h1>
+      <p>Explore public records by topic. ChatWith is independent of government.</p>
+      <ul class="live">${sites.filter(site => site.live).map(site => liveLink(site.domain)).join('')}</ul>
+      <p><a href="https://chatwithcongress.com/desktop/">Download ChatWith for Windows</a> · Offline AI writing assistant</p>
+      <details><summary>Sites in development</summary>
       <ul class="sites">
       ${items}
-      </ul>
+      </ul></details>
     </main>
   </body>
 </html>
@@ -42,13 +51,13 @@ const notFound = `<!doctype html>
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Page not found | ChatWithGovernment</title>
+    <title>Page not found | ChatWith Government</title>
     <link rel="stylesheet" href="/style.css">
   </head>
   <body>
     <main>
       <h1>Page not found</h1>
-      <p><a href="/">ChatWithGovernment</a></p>
+      <p><a href="/">ChatWith Government</a></p>
     </main>
   </body>
 </html>
