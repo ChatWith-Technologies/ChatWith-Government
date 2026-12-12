@@ -62,13 +62,16 @@ test('no scripts and no unexpected external URLs', () => {
 
   const urls = html.match(/https?:\/\/[^"'\s<)]+/g) ?? [];
   const allowed = new Set(live.map((s) => `https://${s.domain}/`));
+  allowed.add('https://chatwithcongress.com/desktop/');
   for (const url of urls) {
     assert.ok(
       allowed.has(url),
       `unexpected URL in index.html: ${url}`
     );
   }
-  assert.equal(urls.length, live.length);
+  assert.deepEqual(new Set(urls), allowed);
+  assert.equal(urls.length, live.length + 1);
+  assert.ok(html.includes('ChatWith <span>Government</span>'));
 });
 
 test('404.html and robots.txt exist', () => {

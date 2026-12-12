@@ -37,7 +37,7 @@
   { "domain": "chatwithparks.com", "live": false },
   { "domain": "chatwithpatents.com", "live": false },
   { "domain": "chatwithpennsylvania.com", "live": false },
-  { "domain": "chatwithpgh.com", "live": false },
+  { "domain": "chatwithpgh.com", "live": true },
   { "domain": "chatwithsanfrancisco.com", "live": false },
   { "domain": "chatwithsba.com", "live": false },
   { "domain": "chatwithsec.com", "live": false },
