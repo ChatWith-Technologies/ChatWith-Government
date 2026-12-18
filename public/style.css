@@ -72,6 +72,9 @@ h1 span {font-weight: 400; color: #00634f}
 .live a {font-size:1.45rem;letter-spacing:-.035em}
 a, a:visited {color:#00634f;text-underline-offset:.22em}
 details {border-top:1px solid #91a69d; margin-top:2.5rem;padding-top:1rem}
+sup { font-size: .5em; font-weight: 400; line-height: 0; vertical-align: super; margin-left: 1px; }
+.sep { font-weight: 400; opacity: .55; }
+footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #91a69d; font-size: .875rem; }
 summary {cursor:pointer;padding:.6rem 0;font-weight:600}
 .sites {margin-top:1rem;grid-template-columns:repeat(auto-fill,minmax(min(24rem,100%),1fr))}
 @media(prefers-color-scheme:dark){h1 span,a,a:visited{color:#9cdebf}.live li{background:#18332d;border-color:#385247}}

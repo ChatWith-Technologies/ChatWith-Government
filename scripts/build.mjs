@@ -13,7 +13,7 @@ const liveLink = (domain) => {
     'chatwithpgh.com': ['PGH', 'Find local offices, funding and court resources near Pittsburgh.'],
   }[domain];
   if (!info) throw new Error('Add a display name and summary before launch');
-  return `<li><a href="https://${domain}/"><strong>ChatWith</strong> ${info[0]} ↗</a><p>${info[1]}</p></li>`;
+  return `<li><a href="https://${domain}/"><strong>ChatWith<sup aria-hidden="true">™</sup></strong> <span class="sep" aria-hidden="true">/</span> ${info[0]} ↗</a><p>${info[1]}</p></li>`;
 };
 const soontext = (domain) =>
   `<li><span class="name">${domain}</span> <span class="soon">Coming soon</span></li>`;
@@ -33,14 +33,15 @@ const html = `<!doctype html>
   </head>
   <body>
     <main>
-      <h1>ChatWith <span>Government</span></h1>
-      <p>Explore public records by topic. ChatWith is independent of government.</p>
+      <h1>ChatWith<sup aria-hidden="true">™</sup> <span class="sep" aria-hidden="true">/</span> <span>Government</span></h1>
+      <p>Explore public records by topic. ChatWith™ is independent of government.</p>
       <ul class="live">${sites.filter(site => site.live).map(site => liveLink(site.domain)).join('')}</ul>
-      <p><a href="https://chatwithcongress.com/desktop/">Download ChatWith for Windows</a> · Offline AI writing assistant</p>
+      <p><a href="https://chatwithcongress.com/desktop/">Download ChatWith™ for Windows</a> · Offline AI chat and public-record research</p>
       <details><summary>Sites in development</summary>
       <ul class="sites">
       ${items}
       </ul></details>
+      <footer><p>ChatWith™ is a brand of <a href="https://chatwithlabs.com/company">ChatWith Technologies LLC</a> · Independent of government.</p></footer>
     </main>
   </body>
 </html>
@@ -57,7 +58,7 @@ const notFound = `<!doctype html>
   <body>
     <main>
       <h1>Page not found</h1>
-      <p><a href="/">ChatWith Government</a></p>
+      <p><a href="/">ChatWith<sup aria-hidden="true">™</sup> <span class="sep" aria-hidden="true">/</span> Government</a></p>
     </main>
   </body>
 </html>
