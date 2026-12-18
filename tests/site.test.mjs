@@ -63,6 +63,7 @@ test('no scripts and no unexpected external URLs', () => {
   const urls = html.match(/https?:\/\/[^"'\s<)]+/g) ?? [];
   const allowed = new Set(live.map((s) => `https://${s.domain}/`));
   allowed.add('https://chatwithcongress.com/desktop/');
+  allowed.add('https://chatwithlabs.com/company');
   for (const url of urls) {
     assert.ok(
       allowed.has(url),
@@ -70,8 +71,49 @@ test('no scripts and no unexpected external URLs', () => {
     );
   }
   assert.deepEqual(new Set(urls), allowed);
-  assert.equal(urls.length, live.length + 1);
-  assert.ok(html.includes('ChatWith <span>Government</span>'));
+  assert.equal(urls.length, live.length + 2);
+  assert.ok(
+    html.includes(
+      'ChatWith<sup aria-hidden="true">™</sup> <span class="sep" aria-hidden="true">/</span> <span>Government</span>'
+    ),
+    'H1 does not use separated house-mark branding'
+  );
+});
+
+test('live links use separated house-mark branding', () => {
+  assert.ok(
+    html.includes(
+      '<strong>ChatWith<sup aria-hidden="true">™</sup></strong> <span class="sep" aria-hidden="true">/</span> Congress'
+    ),
+    'Congress live link missing branded form'
+  );
+  assert.ok(
+    html.includes(
+      '<strong>ChatWith<sup aria-hidden="true">™</sup></strong> <span class="sep" aria-hidden="true">/</span> PGH'
+    ),
+    'PGH live link missing branded form'
+  );
+});
+
+test('footer carries brand and company attribution', () => {
+  assert.ok(html.includes('ChatWith™ is a brand of'), 'footer intro missing');
+  assert.ok(
+    html.includes(
+      '<a href="https://chatwithlabs.com/company">ChatWith Technologies LLC</a>'
+    ),
+    'company link missing'
+  );
+  assert.ok(html.includes('Independent of government'), 'footer disclaimer missing');
+});
+
+test('no registered-trademark glyphs in dist pages', () => {
+  for (const file of ['index.html', '404.html']) {
+    const body = readFileSync(join(root, 'dist', file), 'utf8');
+    assert.ok(
+      !body.includes('\u00AE'),
+      `${file} contains a ® glyph`
+    );
+  }
 });
 
 test('404.html and robots.txt exist', () => {
