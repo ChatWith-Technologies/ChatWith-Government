@@ -129,3 +129,11 @@ test('404.html and robots.txt exist', () => {
     'User-agent: *\nAllow: /\n'
   );
 });
+
+test('dist pages include the ChatWith brand image', () => {
+  for (const file of ['index.html', '404.html']) {
+    const body = readFileSync(join(root, 'dist', file), 'utf8');
+    assert.match(body, /<img\b[^>]*\ssrc="\/brand\/chatwith\.svg"/, `${file} missing brand image`);
+  }
+  assert.ok(existsSync(join(root, 'dist', 'brand', 'chatwith.svg')), 'dist/brand/chatwith.svg is missing');
+});
