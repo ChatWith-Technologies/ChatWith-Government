@@ -10,7 +10,7 @@ const sites = JSON.parse(readFileSync(join(root, 'sites.json'), 'utf8'));
 const liveLink = (domain) => {
   const info = {
     'chatwithcongress.com': ['Congress', 'Explore federal bills, votes and lobbying records.'],
-    'chatwithpgh.com': ['PGH', 'Look up local offices, explore federal funding and find court resources near Pittsburgh.'],
+    'chatwithpgh.com': ['PGH', 'Look up local offices, explore federal funding and find custody forms for Washington County.'],
   }[domain];
   if (!info) throw new Error('Add a display name and summary before launch');
   return `<li><a href="https://${domain}/"><strong>ChatWith<sup aria-hidden="true">™</sup></strong> <span class="sep" aria-hidden="true">/</span> ${info[0]} ↗</a><p>${info[1]}</p></li>`;
