@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 94 100">
+  <title>ChatWith</title>
+  <defs>
+    <path id="page" d="M43 28 50 2 60 3 49 27Z"/>
+  </defs>
+  <use xlink:href="#page" transform="rotate(143 50 50)" fill="#0d2446"/>
+  <use xlink:href="#page" transform="rotate(162 50 50)" fill="#102c59"/>
+  <use xlink:href="#page" transform="rotate(181 50 50)" fill="#113369"/>
+  <use xlink:href="#page" transform="rotate(200 50 50)" fill="#103b80"/>
+  <use xlink:href="#page" transform="rotate(219 50 50)" fill="#114396"/>
+  <use xlink:href="#page" transform="rotate(238 50 50)" fill="#124aae"/>
+  <use xlink:href="#page" transform="rotate(257 50 50)" fill="#1452c2"/>
+  <use xlink:href="#page" transform="rotate(276 50 50)" fill="#1658d1"/>
+  <use xlink:href="#page" transform="rotate(295 50 50)" fill="#1b60e0"/>
+  <use xlink:href="#page" transform="rotate(314 50 50)" fill="#2568e8"/>
+  <use xlink:href="#page" transform="rotate(333 50 50)" fill="#3474ec"/>
+  <use xlink:href="#page" transform="rotate(352 50 50)" fill="#4581f0"/>
+  <use xlink:href="#page" transform="rotate(371 50 50)" fill="#598ff5"/>
+  <use xlink:href="#page" transform="rotate(390 50 50)" fill="#729ffa"/>
+  <path fill="#102443" d="M55 32Q57 48 73 50Q57 52 55 68Q53 52 37 50Q53 48 55 32Z"/>
+</svg>
