@@ -1,0 +1,112 @@
+name: ChatWith Government 3-Gate CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    name: Gitleaks Full-History Scan
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout full history
+        # actions/checkout@v4.2.2
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Gitleaks v8.30.1 (checksum-verified) over full history
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/gl.tgz" https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/gl.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gl.tgz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git . --config .gitleaks.toml --redact --no-banner --exit-code 1
+
+  public-gates:
+    name: Gates 1-3 (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    steps:
+      - name: Checkout repository
+        # actions/checkout@v4.2.2
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        # actions/setup-python@v5.6.0
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+
+      - name: Run Gates 1-4 (Manifests/Rights, Secrets/Leaks, All Tests/Previews, 10-Item Release Gate)
+        run: python scripts/check_public_gates.py --with-tests --release-gate-10
+
+      - name: Set up Node.js 22 for Commons sourcepack checker (425 tests)
+        if: matrix.os == 'ubuntu-24.04'
+        uses: actions/setup-node@39370e3970a6d050c480ffad7ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: "22"
+
+      - name: Run folded Commons sourcepack neutral-language & citation checker (425 tests)
+        if: matrix.os == 'ubuntu-24.04'
+        run: node --test commons/sourcepack/scripts/check-sourcepack.test.mjs
+
+      - name: Syntax check core scripts & modules
+        run: |
+          python -m py_compile scripts/apply_migrations.py
+          python -m py_compile scripts/local_setup.py
+          python -m py_compile scripts/check_public_gates.py
+          python -m py_compile ops/check_site_panels.py
+          python -m py_compile engine/runtime/runner.py
+          python -m py_compile engine/loaders/common.py
+          python -m py_compile engine/reader/html_shell.py
+
+  postgres-baseline:
+    name: PostgreSQL 17.2 Baseline, Invariants, & End-to-End Loaders
+    runs-on: ubuntu-24.04
+    services:
+      cwv2-postgres:
+        image: postgres:17.2-alpine
+        env:
+          POSTGRES_DB: cwv2
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci_local_only_password
+        ports:
+          - 54329:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d cwv2"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    steps:
+      - name: Checkout repository
+        # actions/checkout@v4.2.2
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        # actions/setup-python@v5.6.0
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned DB driver
+        run: python -m pip install --no-cache-dir ".[db]"
+
+      - name: Apply baseline migrations, verify NOLOGIN & pending_approval invariants, rerun idempotently, and run real CBO + FDA loaders
+        env:
+          CWV2_DSN: postgresql://postgres:ci_local_only_password@127.0.0.1:54329/cwv2
+        run: |
+          python scripts/apply_migrations.py --backend psycopg --dsn "$CWV2_DSN"
+          python scripts/apply_migrations.py --backend psycopg --dsn "$CWV2_DSN"
+          python scripts/local_setup.py --backend psycopg --dsn "$CWV2_DSN"

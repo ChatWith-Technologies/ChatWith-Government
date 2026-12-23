@@ -1,0 +1,30 @@
+# Declarative Agency Domain Manifest — U.S. FDA Drug Recall Enforcement Reports
+slug: fda_recalls
+name: U.S. Food and Drug Administration (Drug Recalls)
+site_host: preview-only.local
+status: preview_reference
+target_schema: fda
+record_id_field: recall_number
+date_type: fda_enforcement_report_date
+coverage_note: Sample of ongoing FDA drug recall enforcement bulletins from openFDA; absence from this snapshot never implies zero recalls or product safety.
+schema_migration: engine/db/migrations/0003_domain_fda_recalls.sql
+loader_module: domains/fda_recalls/loader/fda_recalls.py
+preview_builder: domains/fda_recalls/preview/build_preview.py
+test_dir: domains/fda_recalls/tests
+primary_sources:
+  - name: openFDA Drug Enforcement Reports API
+    url: https://api.fda.gov/drug/enforcement.json
+    format: json
+    refresh_cadence: weekly
+    authority: primary_government
+public_pages:
+  - route: /
+    description: Plain-language index of dated FDA drug recall bulletins filterable by Recall Class (I, II, III)
+  - route: /recalls/[recall_number]
+    description: Recall bulletin detail with official FDA source link, medical disclaimer, and SHA-256 receipt
+  - route: /methodology
+    description: FDA recall classes, openFDA disclaimer, and why snapshot absence never means zero recalls
+evidence_gates:
+  missing_is_never_zero: true
+  fail_closed_witness: true
+  no_individual_pii: true

@@ -1,0 +1,30 @@
+# Declarative Agency Domain Manifest — Congressional Budget Office (CBO)
+slug: cbo
+name: Congressional Budget Office
+site_host: preview-only.local
+status: preview_reference
+target_schema: congress
+record_id_field: bill_id
+date_type: cbo_publication_timestamp_utc
+coverage_note: Only estimates attached to bills in GPO BILLSTATUS archives; absence means no estimate found in this snapshot, never $0.
+schema_migration: engine/db/migrations/0002_domain_cbo.sql
+loader_module: domains/cbo/loader/cbo_reports.py
+preview_builder: domains/cbo/preview/build_preview.py
+test_dir: domains/cbo/tests
+primary_sources:
+  - name: GPO BILLSTATUS Bulk XML (CBO Cost Estimate Listings)
+    url: https://www.govinfo.gov/bulkdata/BILLSTATUS
+    format: zip_xml
+    refresh_cadence: daily
+    authority: primary_government
+public_pages:
+  - route: /
+    description: Plain-language index of 119th Congress CBO cost estimates with publication dates and bill links
+  - route: /estimates/[bill_id]
+    description: CBO cost estimate summary linked to the bill record, official cbo.gov URL, and SHA-256 receipt
+  - route: /methodology
+    description: How CBO scores bills, why snapshot absence is never $0, and budget_figures=false policy
+evidence_gates:
+  missing_is_never_zero: true
+  fail_closed_witness: true
+  no_individual_pii: true

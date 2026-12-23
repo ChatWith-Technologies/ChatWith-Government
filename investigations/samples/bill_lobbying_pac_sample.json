@@ -1,0 +1,152 @@
+{
+  "data_origin": "fictional_example",
+  "fictional_warning": "FICTIONAL DEMONSTRATION ONLY — invented organizations, filing IDs, committee IDs, and hashes. Must never be cited as real government records.",
+  "question": "Which organizations reported lobbying on H.R. 1968 (119th Congress), which associated political committees contributed to members who voted on it, and when did those contributions occur?",
+  "bill": {
+    "bill_id": "119-hr-1968",
+    "congress": 119,
+    "title": "Full-Year Continuing Appropriations and Extensions Act, 2025",
+    "introduced_date": "2025-03-10",
+    "vote_date": "2025-03-11",
+    "enacted_date": "2025-03-15",
+    "source_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1968enr/xml/BILLS-119hr1968enr.xml",
+    "blob_sha256": "567e4860a575474fc482db2712278f6fe415612729016922062adb48c08e92df",
+    "locator": "BILLS-119hr1968enr.xml#Section-1104"
+  },
+  "lobbying_filings": [
+    {
+      "filing_id": "LDA-2025-Q1-001",
+      "organization_id": "org-aerospace-prime",
+      "organization_name": "Cascade Aerospace Systems Inc.",
+      "identifiers": { "uei": "CASC12345678" },
+      "state": "WA",
+      "filing_period": "2025 Q1",
+      "period_start": "2025-01-01",
+      "period_end": "2025-03-31",
+      "filing_date": "2025-04-18",
+      "reported_expenses_usd": 420000.0,
+      "source_url": "https://lda.senate.gov/api/v1/filings/LDA-2025-Q1-001/",
+      "blob_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "filing_id": "LDA-2025-Q1-002",
+      "organization_id": "org-northstar-consulting",
+      "organization_name": "Northstar Consulting LLC",
+      "identifiers": { "ein": "52-9011223" },
+      "state": "OH",
+      "filing_period": "2025 Q1",
+      "period_start": "2025-01-01",
+      "period_end": "2025-03-31",
+      "filing_date": "2025-04-20",
+      "reported_expenses_usd": 90000.0,
+      "source_url": "https://lda.senate.gov/api/v1/filings/LDA-2025-Q1-002/",
+      "blob_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+    }
+  ],
+  "pac_links": [
+    {
+      "organization_id": "org-aerospace-prime",
+      "pac_id": "C00900001",
+      "pac_name": "Cascade Aerospace Employees PAC",
+      "connected_organization": "Cascade Aerospace Systems Inc.",
+      "fec_statement_of_organization_confirmed": true,
+      "valid_from": "2022-01-01",
+      "valid_to": "2026-12-31",
+      "filed_date": "2025-01-15",
+      "source_url": "https://www.fec.gov/data/committee/C00900001/",
+      "blob_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    {
+      "organization_id": "org-northstar-consulting",
+      "pac_id": "C00900002",
+      "pac_name": "Northstar Consulting Good Government Committee",
+      "connected_organization": "Northstar Consulting LLC",
+      "fec_statement_of_organization_confirmed": true,
+      "valid_from": "2023-06-01",
+      "valid_to": "2026-12-31",
+      "filed_date": "2025-01-22",
+      "source_url": "https://www.fec.gov/data/committee/C00900002/",
+      "blob_sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+    }
+  ],
+  "excluded_links": [
+    {
+      "entity_a_id": "org-northstar-consulting",
+      "entity_a_name": "Northstar Consulting LLC",
+      "entity_b_id": "org-northstar-technology",
+      "entity_b_name": "Northstar Technology Inc.",
+      "reason": "Distinct EINs and state registrations; shared prefix 'Northstar' does not establish corporate affiliation.",
+      "source_url": "https://www.fec.gov/data/committee/C00900002/",
+      "reviewed_on": "2025-05-01",
+      "blob_sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+    }
+  ],
+  "votes": [
+    {
+      "member_id": "M000101",
+      "member_name": "Rep. Jordan Rivera",
+      "party": "R",
+      "state": "WA",
+      "chamber": "House",
+      "vote": "Yea",
+      "source_url": "https://clerk.house.gov/Votes/202570",
+      "blob_sha256": "6666666666666666666666666666666666666666666666666666666666666666"
+    },
+    {
+      "member_id": "M000102",
+      "member_name": "Rep. Elena Brooks",
+      "party": "D",
+      "state": "PA",
+      "chamber": "House",
+      "vote": "Nay",
+      "source_url": "https://clerk.house.gov/Votes/202570",
+      "blob_sha256": "6666666666666666666666666666666666666666666666666666666666666666"
+    },
+    {
+      "member_id": "M000103",
+      "member_name": "Rep. Marcus Chen",
+      "party": "R",
+      "state": "OH",
+      "chamber": "House",
+      "vote": "Yea",
+      "source_url": "https://clerk.house.gov/Votes/202570",
+      "blob_sha256": "6666666666666666666666666666666666666666666666666666666666666666"
+    }
+  ],
+  "contributions": [
+    {
+      "transaction_id": "FEC-TX-2025-01",
+      "pac_id": "C00900001",
+      "member_id": "M000101",
+      "amount_usd": 5000.0,
+      "date_granularity": "itemized",
+      "transaction_date": "2025-02-26",
+      "source_url": "https://www.fec.gov/data/disbursements/?committee_id=C00900001",
+      "blob_sha256": "7777777777777777777777777777777777777777777777777777777777777777"
+    },
+    {
+      "transaction_id": "FEC-TX-2025-02",
+      "pac_id": "C00900001",
+      "member_id": "M000102",
+      "amount_usd": 2500.0,
+      "date_granularity": "itemized",
+      "transaction_date": "2025-03-04",
+      "source_url": "https://www.fec.gov/data/disbursements/?committee_id=C00900001",
+      "blob_sha256": "8888888888888888888888888888888888888888888888888888888888888888"
+    },
+    {
+      "transaction_id": "FEC-AGG-2025-Q1",
+      "pac_id": "C00900002",
+      "member_id": "M000103",
+      "amount_usd": 3000.0,
+      "date_granularity": "aggregate_window",
+      "window_start": "2025-01-01",
+      "window_end": "2025-03-31",
+      "source_url": "https://www.fec.gov/data/committee/C00900002/",
+      "blob_sha256": "9999999999999999999999999999999999999999999999999999999999999999"
+    }
+  ],
+  "comparable_non_lobbyists": [
+    { "name": "Pacific Propulsion Corp." }
+  ]
+}

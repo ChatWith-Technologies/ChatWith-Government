@@ -1,0 +1,30 @@
+# Declarative Agency Domain Manifest — U.S. EPA ECHO Facility Compliance
+slug: epa_echo
+name: U.S. Environmental Protection Agency (ECHO Compliance)
+site_host: preview-only.local
+status: preview_reference
+target_schema: epa
+record_id_field: registry_id
+date_type: epa_last_inspection_date
+coverage_note: Bounded reference snapshot of EPA ECHO facility compliance records; ECHO data is informational and snapshot absence never implies zero inspections or zero penalties.
+schema_migration: engine/db/migrations/0004_domain_epa_echo.sql
+loader_module: domains/epa_echo/loader/epa_echo.py
+preview_builder: domains/epa_echo/preview/build_preview.py
+test_dir: domains/epa_echo/tests
+primary_sources:
+  - name: EPA Enforcement and Compliance History Online (ECHO) Web Services
+    url: https://echo.epa.gov/tools/web-services
+    format: json
+    refresh_cadence: weekly
+    authority: primary_government
+public_pages:
+  - route: /
+    description: Plain-language index of EPA ECHO facility compliance snapshots filterable by compliance status
+  - route: /facilities/[registry_id]
+    description: Facility detail with official EPA ECHO report link, compliance caveat, and SHA-256 receipt
+  - route: /methodology
+    description: EPA ECHO caveats, program acronyms, and why missing penalties never render as $0
+evidence_gates:
+  missing_is_never_zero: true
+  fail_closed_witness: true
+  no_individual_pii: true

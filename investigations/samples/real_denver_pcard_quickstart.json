@@ -1,0 +1,1564 @@
+{
+  "question": "Which City and County of Denver purchasing-card transactions in November 2025 show repeated same-day charges after collapsing multi-line reference_number rows?",
+  "data_origin": "official_record",
+  "dataset_name": "City and County of Denver Purchasing Card Transactions (November 2025 Public Domain Extract)",
+  "source_url": "https://data.colorado.gov/d/66zf-qjdd",
+  "query_url": "https://data.colorado.gov/resource/66zf-qjdd.json?$select=reference_number,transaction_date,transaction_amount,merchant,program_area&$where=purchase_type=%27PCard%27%20AND%20transaction_date%20like%20%272025-11%25%27&$order=transaction_date%20DESC,:id%20DESC&$limit=300",
+  "license": "Public Domain (City and County of Denver)",
+  "snapshot_date": "2025-11-25",
+  "date_range": "2025-11-23 to 2025-11-25",
+  "layout": "denver",
+  "accounting_mode": "repeated_amount",
+  "approval_limit_usd": 50000,
+  "repeat_min_usd": "250.00",
+  "csv_path": "investigations/samples/real_denver_pcard_sample.csv",
+  "blob_sha256": "01218e7b8a2d7cbdfd250ad00f5f097d8bfb51991c1332eddafb2cdcddcd6e83",
+  "row_count": 220,
+  "notes": [
+    "Real Public Domain rows fetched from the City and County of Denver P-Card dataset on Colorado Information Marketplace (66zf-qjdd).",
+    "Filtered to agency/program-level public business rows only; zero cardholder/employee columns and zero public safety/court/law-enforcement rows included.",
+    "Denver repeats the full transaction total on each itemized row sharing reference_number; accounting_mode='repeated_amount' (layout='denver') collapses multi-line rows to one transaction before screening."
+  ],
+  "purchases": [
+    {
+      "reference_number": "a06739cfa4869001a4227c9cce000000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "109.99",
+      "merchant": "AMAZON MKTPL*B20L58X92",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422eac3edb80000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "169.98",
+      "merchant": "WALMART.COM",
+      "program_area": "Health"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422eac3edb80001",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "139.86",
+      "merchant": "WALMART.COM",
+      "program_area": "Health"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422b234ff850000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "18.98",
+      "merchant": "AMAZON MKTPL*B21D05X71",
+      "program_area": "Health"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422b2cf1df70000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "15.98",
+      "merchant": "AMAZON MKTPL*B22AY3XM1",
+      "program_area": "Health"
+    },
+    {
+      "reference_number": "a06739cfa4869001a4227e6c22510000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "28.62",
+      "merchant": "AMAZON MARK* B20CP7V41",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422b067cb520000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "66.07",
+      "merchant": "AMAZON MKTPL*B235Z9XM2",
+      "program_area": "Human Services"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422de1dd9160000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "7",
+      "merchant": "MSFT * E0800Y2CZT",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422deb824220000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "400",
+      "merchant": "MSFT * E0800Y2832",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422df5205b10000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "55",
+      "merchant": "MSFT * E0800Y258V",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422dfebe56d0000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "56",
+      "merchant": "MSFT * E0800Y2A6B",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422e085d0610000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "764.59",
+      "merchant": "PYC* PYC - DENVERLIBRA",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422dd846c2c0000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "7",
+      "merchant": "MSFT * E0800Y2CZU",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422dc5062920000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "42.5",
+      "merchant": "DENVER PERMITS ONLINE",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422a1f2f5a10000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "266.86",
+      "merchant": "AMAZON RETA* B21Y61M12",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a42283d71acc0000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "132.74",
+      "merchant": "AMAZON MKTPL*B22824XP2",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422aa63c9cc0000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "67.99",
+      "merchant": "AMAZON MKTPL*B26N60X02",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422971a6eae0000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "99",
+      "merchant": "AMAZON RETA* B28BH5MC1",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422e5f114f90000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "11.98",
+      "merchant": "AMAZON MARK* B24TD1VO2",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422954bc87b0000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "15.99",
+      "merchant": "AMAZON MARK* B28XF6VZ1",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a42286db02d80000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "59.34",
+      "merchant": "AMAZON MKTPL*B29N74X11",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422877597c00000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "25.18",
+      "merchant": "AMAZON MKTPL*B252K73D0",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a4228a77ac940000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "33.96",
+      "merchant": "AMAZON MKTPL*B24N22NJ0",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a4228babe0cb0000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "100.86",
+      "merchant": "AMAZON MKTPL*B23618X82",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422816f52850000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "35.99",
+      "merchant": "AMAZON MKTPL*B21DK5GP2",
+      "program_area": "Health"
+    },
+    {
+      "reference_number": "a06739cfa4869001a4229f892f9e0000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "23.38",
+      "merchant": "AMAZON MKTPL*B21E68X52",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422accc2c300000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "64.36",
+      "merchant": "AMAZON MKTPL*B29723XV1",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422ad6611e50000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "96.01",
+      "merchant": "AMAZON MKTPL*B268C3XG2",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a42286403bb70000",
+      "transaction_date": "2025-11-25",
+      "transaction_amount": "154.38",
+      "merchant": "AMAZON MKTPL*B23U54320",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422b403e6650000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "60",
+      "merchant": "ELECTRIFY AMERICA",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa486900155aca6ce11430000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "54.79",
+      "merchant": "AMAZON MKTPL*B22546JD2",
+      "program_area": "Health"
+    },
+    {
+      "reference_number": "a06739cfa4869001a42298e8f91c0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "91.96",
+      "merchant": "AMAZON MKTPL*B254O9AM1",
+      "program_area": "Health"
+    },
+    {
+      "reference_number": "a06739cfa4869001a4229982c4950000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "138.68",
+      "merchant": "AMAZON MKTPL*B21EU8AK1",
+      "program_area": "Health"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422a62af9140000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "411.6",
+      "merchant": "PROJECT MANAGEMENT INSTIT",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422a62af9140000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "411.6",
+      "merchant": "PROJECT MANAGEMENT INSTIT",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422ae9a248f0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "480.74",
+      "merchant": "AMAZON MKTPL*B20WF0LE0",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422ae9a248f0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "480.74",
+      "merchant": "AMAZON MKTPL*B20WF0LE0",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422ae9a248f0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "480.74",
+      "merchant": "AMAZON MKTPL*B20WF0LE0",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422ae9a248f0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "480.74",
+      "merchant": "AMAZON MKTPL*B20WF0LE0",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422e55641b10001",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "1863.26",
+      "merchant": "C F M COMPANY OF COLORADO",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422e55641b10001",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "1863.26",
+      "merchant": "C F M COMPANY OF COLORADO",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422b5d191840000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "675",
+      "merchant": "WWW.APWA.NET",
+      "program_area": "DOTI"
+    },
+    {
+      "reference_number": "a06739cfa4869001a4227fa11ed20000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "16.9",
+      "merchant": "COSTCO WHSE #0443",
+      "program_area": "Health"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422e85bae1e0001",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "258.17",
+      "merchant": "GRAINGER",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422c60f305f0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "1485.03",
+      "merchant": "GREAT WESTERN PIPE & SUPP",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422b5378aab0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "1504.7",
+      "merchant": "HEIMAN FIRE EQUIPMENT",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422b5378aab0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "1504.7",
+      "merchant": "HEIMAN FIRE EQUIPMENT",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422d78087c80000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "500",
+      "merchant": "GOOGLE ADS4085711450",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422f1fd6a890000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "52.1",
+      "merchant": "ROCKY MOUNTAIN AIR SOLUTI",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422b96cc4de0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "491.4",
+      "merchant": "FLIGHT CLUB WEWATTA",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422a894fd100000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "92.95",
+      "merchant": "IN *TOP GOURMET SERVICES",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422ee5fefd90000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "1987.02",
+      "merchant": "SP INCREDIBLE COOKIES",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422ee5fefd90000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "1987.02",
+      "merchant": "SP INCREDIBLE COOKIES",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422a760a26c0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "918.25",
+      "merchant": "FEDEX OFFIC42000004200",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422a7faf07c0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "67.47",
+      "merchant": "TARGET.COM  *",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422ef947fce0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "351.2",
+      "merchant": "EVENT RENTS DENVER LLC",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422e55641b10000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "814.3",
+      "merchant": "OLD WESTERN PAINT CO",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422ca467d450000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "44.99",
+      "merchant": "AMAZON MKTPL*B23ZO51Q1",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422c9ac9a7c0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "479.52",
+      "merchant": "AMAZON MKTPL*B25KC2F00",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422f02e91280000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "17.3",
+      "merchant": "E 470 EXPRESS TOLLS",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa486900155ad91dd3b490000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "115.06",
+      "merchant": "AMAZON RETA* B29X883T1",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa486900155ad91dd3b490000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "115.06",
+      "merchant": "AMAZON RETA* B29X883T1",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422c9119ab20000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "500",
+      "merchant": "SP DENVER AIRPORT EMPL",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422c9119ab20000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "500",
+      "merchant": "SP DENVER AIRPORT EMPL",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a4229c8617290000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "1140.88",
+      "merchant": "LONG BUILDING TECH",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422907b15cb0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "36.39",
+      "merchant": "KING SOOPERS #0083",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422d049e2850000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "11.98",
+      "merchant": "AMAZON MKTPL*B29GT70O1",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422880f66920000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "342.95",
+      "merchant": "WALMART.COM",
+      "program_area": "DOTI"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422d0e3cb6d0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "19.38",
+      "merchant": "COPPER STATE - DTD",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422f02e91280001",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "55.6",
+      "merchant": "WALMART.COM",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422f1631cb50000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "86.78",
+      "merchant": "SAMS CLUB.COM",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422eef9d5660000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "26.99",
+      "merchant": "AMAZON MKTPL*B297H2P22",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422a0bdc6e00000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "-508",
+      "merchant": "VIVIPINS",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422c5756c750000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "135.5",
+      "merchant": "CHIPOTLE 0054",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa4869001a4227dd1b3240000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "37.99",
+      "merchant": "AMAZON MARK* B21CP0480",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422833d5b8f0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "119.7",
+      "merchant": "AMAZON MKTPL*B28842E91",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac626fe6520000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "1263.8",
+      "merchant": "AMAZON RETA* B24AX7AE1",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422afcdcf720000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "41.7",
+      "merchant": "AMAZON MKTPL*B20QW80M1",
+      "program_area": "Human Services"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422e4bbfa990000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "2865.31",
+      "merchant": "SP MBM MACHINES",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422e4bbfa990000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "2865.31",
+      "merchant": "SP MBM MACHINES",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422b19b030b0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "240.94",
+      "merchant": "BIG R OF EVERGREEN",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422e8f5654a0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "25",
+      "merchant": "THE BUSINESS JOURNALS",
+      "program_area": "Health"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422bc6ed2c40001",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "1420.42",
+      "merchant": "WAGNER EQUIP CO WC",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422d47f2ef00000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "118.43",
+      "merchant": "AMAZON MKTPL*B20BU1PO1",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422d94e25460000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "1000.34",
+      "merchant": "IN *NEVEREST EQUIPMENT CO",
+      "program_area": "DOTI"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422d3e53c630000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "115",
+      "merchant": "PLASTICARE",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a4229ab75b910000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "64.64",
+      "merchant": "AMAZON MKTPL*B22RR11Q1",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a4229b51ab820000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "53.63",
+      "merchant": "AMAZON MKTPL*B20N89NF0",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a4229bebee090000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "12.99",
+      "merchant": "THE WIZARD'S CHEST",
+      "program_area": "Health"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422af3414860000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "46.75",
+      "merchant": "FACEBK *Z2PS36ZC92",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a42296804d280000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "1339.8",
+      "merchant": "DAVE & BUSTER'S  INC.",
+      "program_area": "Human Services"
+    },
+    {
+      "reference_number": "a06739cfa4869001a42282a371d90000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "6.43",
+      "merchant": "AMAZON MKTPL*B29ZB4G01",
+      "program_area": "Health"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422d2b172480000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "395.67",
+      "merchant": "AMAZON MKTPL*B26381E01",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422d2b172480000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "395.67",
+      "merchant": "AMAZON MKTPL*B26381E01",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422d81a6b680000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "147.98",
+      "merchant": "LM NELSON & ASSOCIATES",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a4227f0642890000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "49.65",
+      "merchant": "KUBOTA OF DENVER",
+      "program_area": "DOTI"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422820953e50000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "1643.79",
+      "merchant": "LIBERTY MOUNTAIN",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a42292e4031b0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "22.28",
+      "merchant": "KING SOOPERS #0029",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422b49de1a50000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "449.75",
+      "merchant": "AMAZON MKTPL*B281W91X1",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422d8b453550000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "144.9",
+      "merchant": "COSTCO WHSE #1652",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422bb3abe4e0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "43.91",
+      "merchant": "MCCANDLESS TRK CTR",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa486900155aca9393dfe0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "752.29",
+      "merchant": "AMAZON MKTPL*B25EU13T2",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422d5191a390000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "298.08",
+      "merchant": "LOWES #00102*",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422d5191a390000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "298.08",
+      "merchant": "LOWES #00102*",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422bbd4d13d0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "330.28",
+      "merchant": "JOHN ELWAY CHEVROLET - WA",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422bc6ed2c40000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "522.54",
+      "merchant": "JOHN ELWAY CHEVROLET - WA",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422a92fa8ce0001",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "143.98",
+      "merchant": "AMAZON MKTPL*B23VD6EP2",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422a9c9ccde0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "199.09",
+      "merchant": "AMAZON MKTPL*B22S97PV2",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422cae05ca10000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "1987.02",
+      "merchant": "SP INCREDIBLE COOKIES",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422cae05ca10000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "1987.02",
+      "merchant": "SP INCREDIBLE COOKIES",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422c877aaea0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "23.99",
+      "merchant": "AMAZON MKTPL*B29DJ6AD1",
+      "program_area": "DOTI"
+    },
+    {
+      "reference_number": "a06739cfa486900155abf9114b0f0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "71.78",
+      "merchant": "AMAZON MARK* B23BV1AU1",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422bd096a9d0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "76.15",
+      "merchant": "4 RIVERS EQUIPMENT",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa486900155ad9b2047610000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "226.63",
+      "merchant": "AMAZON RETA* B25FF7NK2",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422ccae26c90000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "554.99",
+      "merchant": "AMAZON MKTPL*B270S3PX1",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422e99001830000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "180.34",
+      "merchant": "CONSERVEAWATT LIGHTING",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422b704f6180001",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "90",
+      "merchant": "ABC ENGLISH",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422b79ebc1c0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "42.31",
+      "merchant": "AMAZON MKTPL*B29S511O2",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a4229d205cb30000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "20",
+      "merchant": "EB *HD2 HOLIDAY MINGLE",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa4869001a42288a9769f0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "992.75",
+      "merchant": "FERGUSON FIRE & FAB 2570",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a42288a9769f0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "992.75",
+      "merchant": "FERGUSON FIRE & FAB 2570",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a42288a9769f0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "992.75",
+      "merchant": "FERGUSON FIRE & FAB 2570",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a42288a9769f0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "992.75",
+      "merchant": "FERGUSON FIRE & FAB 2570",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a42288a9769f0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "992.75",
+      "merchant": "FERGUSON FIRE & FAB 2570",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422894369500000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "79.94",
+      "merchant": "AMAZON MKTPL*B25LR3EP2",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a42289dd50790000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "103.33",
+      "merchant": "AMAZON MKTPL*B24JH6E21",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa486900155acd3e0387b0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "338.97",
+      "merchant": "AMAZON MARK* B21A11TG1",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a42297b471370000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "989.23",
+      "merchant": "RSD - AUR79",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a42297b471370000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "989.23",
+      "merchant": "RSD - AUR79",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422eef9d5660001",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "311",
+      "merchant": "FACEBK *757RU5ZW32",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa486900155acb00698700000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "368.1",
+      "merchant": "COMCAST / XFINITY",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422d5b2f1db0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "280",
+      "merchant": "SQ *CH'IL INDIGENOUS FOOD",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a42295e60c290000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "239",
+      "merchant": "GLOWFORGE.COM",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422e85bae1e0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "14.37",
+      "merchant": "AMAZON MKTPL*B24UQ6LZ0",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422e7c1946e0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "3.93",
+      "merchant": "AMAZON RETA* B25RW40E1",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422e4218f6e0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "1161.18",
+      "merchant": "WWW.JELITTO.COM",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422e3873ec10000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "24",
+      "merchant": "AMAZON MKTPL*B275K6AU2",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422cd48120d0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "83.29",
+      "merchant": "AMAZON MKTPL*B26K95L70",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422ce7c63150000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "147.28",
+      "merchant": "AMAZON MKTPL*B21RP61O1",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422cf16378c0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "206.9",
+      "merchant": "MICHAELS.COM",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422cfb01c060000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "9.29",
+      "merchant": "MICHAELS.COM",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422d9e8365e0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "25.99",
+      "merchant": "AMAZON MKTPL*B24JV7AS1",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422847125b00000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "278.76",
+      "merchant": "SAMSCLUB #6632",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422cc1436d80000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "1984.24",
+      "merchant": "CUSTOM PRINTED SIGNS",
+      "program_area": "Health"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422ab97cd340000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "107.27",
+      "merchant": "AMAZON MKTPL*B27W161C2",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422ac31f6140000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "123.39",
+      "merchant": "AMAZON MKTPL*B247Z01N2",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422cb7a4ad00000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "375",
+      "merchant": "GETTYIMAGES",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a4229249c99b0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "112.8",
+      "merchant": "AMAZON MKTPL*B27R08132",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a42280d5746a0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "500",
+      "merchant": "IN *NATIONAL WESTERN CENT",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa4869001a4228fe169cc0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "176.22",
+      "merchant": "AMAZON.COM*B26576NS0",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422c7ddd5690000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "286.11",
+      "merchant": "AMAZON MKTPL*B24OY1Z70",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422ba067aee0001",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "1108.4",
+      "merchant": "BOMA INTL",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422c74377230000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "315.52",
+      "merchant": "AMAZON MKTPL*B21BN9A42",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422c6a900f40000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "45.46",
+      "merchant": "SP CROSSOVER SYMMETR",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422c6a900f40000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "45.46",
+      "merchant": "SP CROSSOVER SYMMETR",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422baa0a9ca0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "25",
+      "merchant": "AC-REP* CO",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422ba067aee0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "516.88",
+      "merchant": "CALLAWAY",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422ebf7fd310000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "15.58",
+      "merchant": "ACE ON THE FAX",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422e11fb23c0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "18.82",
+      "merchant": "PARK SUPPLY OF COLORADO",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422850b4e480000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "164.6",
+      "merchant": "CAMFIL USA  INC",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a42285a5ff9e0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "779.6",
+      "merchant": "SQ *SOUTH OF ED DESIGNS",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422aafdfd8f0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "45.09",
+      "merchant": "AVTECH ELECTRONICS INC",
+      "program_area": "DOTI"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422dcea803f0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "148.2",
+      "merchant": "AMAZON RETA* B25EG1L90",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422ae002aac0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "190.85",
+      "merchant": "R&R PRODUCTS",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422d6e71da80000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "94.98",
+      "merchant": "24 LAKESHORE LEARNING",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac02169c600000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "100.96",
+      "merchant": "AMAZON MKTPL*B27YS23W2",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac02b07ee20000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "22.43",
+      "merchant": "AMAZON MKTPL*B22P03JP2",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422db1c62cd0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "-63.99",
+      "merchant": "AMAZON MKTPLACE PMTS",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a42291154f3f0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "1234.87",
+      "merchant": "AMAZON RETA* B20SG51D2",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422e2ed43430000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "29.97",
+      "merchant": "AMAZON.COM*B23YI7AP2",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422c5756c750001",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "63.81",
+      "merchant": "NEW FLYER",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422a92fa8ce0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "520",
+      "merchant": "PROJECT MANAGEMENT INSTIT",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a42291af8d940000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "470.9",
+      "merchant": "BATTERIES PLUS #822",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa4869001a42291af8d940000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "470.9",
+      "merchant": "BATTERIES PLUS #822",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa486900155ada9fed80c0000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "187.32",
+      "merchant": "AMAZON MKTPL*B20QE4JS2",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa486900155acef0fa2680000",
+      "transaction_date": "2025-11-24",
+      "transaction_amount": "764.58",
+      "merchant": "EZCATER*TERIYAKI MADNE",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa486900155aca160b78b0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "64.4",
+      "merchant": "COURSERA.ORG",
+      "program_area": "Health"
+    },
+    {
+      "reference_number": "a06739cfa486900155aca63420280000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "148.7",
+      "merchant": "AMAZON MKTPL*B20OK5LF2",
+      "program_area": "Health"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac4ae135e50000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "-90.53",
+      "merchant": "STAPLES",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac534c1bb50000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "699",
+      "merchant": "WEGLOT",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac14c11eee0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "993.55",
+      "merchant": "STAPLS7669700710000001",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac14c11eee0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "993.55",
+      "merchant": "STAPLS7669700710000001",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac14c11eee0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "993.55",
+      "merchant": "STAPLS7669700710000001",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac14c11eee0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "993.55",
+      "merchant": "STAPLS7669700710000001",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac14c11eee0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "993.55",
+      "merchant": "STAPLS7669700710000001",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac14c11eee0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "993.55",
+      "merchant": "STAPLS7669700710000001",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac14c11eee0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "993.55",
+      "merchant": "STAPLS7669700710000001",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac14c11eee0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "993.55",
+      "merchant": "STAPLS7669700710000001",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac14c11eee0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "993.55",
+      "merchant": "STAPLS7669700710000001",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac14c11eee0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "993.55",
+      "merchant": "STAPLS7669700710000001",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac14c11eee0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "993.55",
+      "merchant": "STAPLS7669700710000001",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac14c11eee0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "993.55",
+      "merchant": "STAPLS7669700710000001",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac14c11eee0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "993.55",
+      "merchant": "STAPLS7669700710000001",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac14c11eee0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "993.55",
+      "merchant": "STAPLS7669700710000001",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac14c11eee0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "993.55",
+      "merchant": "STAPLS7669700710000001",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac14c11eee0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "993.55",
+      "merchant": "STAPLS7669700710000001",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac14c11eee0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "993.55",
+      "merchant": "STAPLS7669700710000001",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422a6c5c34d0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "176.95",
+      "merchant": "OFFICEMAX/DEPOT 6225",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa486900155ad93ad8c860000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "95.96",
+      "merchant": "AMAZON MKTPL*B25OC0L21",
+      "program_area": "Airport"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac52b1f9eb0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "222.76",
+      "merchant": "AMAZON MKTPL*B22978N61",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac034a3aa20000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "28",
+      "merchant": "NYTIMES*",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa4869001a422a1586c610000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "28.99",
+      "merchant": "BARNES & NOBLE #2877",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac5e33abc30000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "148.47",
+      "merchant": "AMAZON MKTPL*B01HD5IY0",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac630a01ce0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "47.57",
+      "merchant": "AMAZON MKTPL*B020X2R80",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac630a01ce0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "47.57",
+      "merchant": "AMAZON MKTPL*B020X2R80",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac630a01ce0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "47.57",
+      "merchant": "AMAZON MKTPL*B020X2R80",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa486900155adad193c3c0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "166.77",
+      "merchant": "STAPLES",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac643d6e4b0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "952.9",
+      "merchant": "AMAZON MKTPL*B08FV5YQ0",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac63a3ab520000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "292.16",
+      "merchant": "AMAZON MKTPL*B281C8ZG2",
+      "program_area": "General Government"
+    },
+    {
+      "reference_number": "a06739cfa486900155ad96c00d4f0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "47.51",
+      "merchant": "AMAZON.COM*B23X884I2",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa486900155acf47b79890000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "259.98",
+      "merchant": "AMAZON MKTPL*B273C2FS1",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa486900155ad2fa78a8d0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "179.7",
+      "merchant": "AMAZON MKTPL*B24N28FS1",
+      "program_area": "Community Development"
+    },
+    {
+      "reference_number": "a06739cfa486900155abf141051a0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "34.51",
+      "merchant": "AMAZON MKTPL*B03BQ1W20",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa486900155acaa7b72920000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "259.9",
+      "merchant": "AMAZON MKTPL*B262V14Q1",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac094ec3fe0000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "60.18",
+      "merchant": "AMAZON MKTPL*B27LA3NF1",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa486900155ac08b42d220000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "72.45",
+      "merchant": "AMAZON MKTPL*B034L1RS0",
+      "program_area": "Parks & Recreation"
+    },
+    {
+      "reference_number": "a06739cfa486900155acb30b0c810000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "119.4",
+      "merchant": "CANVA* I04709-29137449",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa486900155abfa44db700000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "294.99",
+      "merchant": "AMAZON RETA* B28TH1ZP2",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa486900155abfadea1080000",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "42.56",
+      "merchant": "AMAZON MKTPL*B046G99L0",
+      "program_area": "Cultural Activities"
+    },
+    {
+      "reference_number": "a06739cfa486900155abfadea1080001",
+      "transaction_date": "2025-11-23",
+      "transaction_amount": "39.54",
+      "merchant": "AMAZON MKTPL*B20MV8C92",
+      "program_area": "Cultural Activities"
+    }
+  ]
+}

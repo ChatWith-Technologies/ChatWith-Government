@@ -1,0 +1,23 @@
+# Primary Source Redistribution & Compliance Declaration — IRS Form 990 Public Disclosures
+sources:
+  - source_id: irs_teos_form_990
+    agency: Internal Revenue Service (TEOS)
+    url: https://www.irs.gov/charities-non-profits/form-990-series-downloads
+    terms_url: https://www.irs.gov/privacy-disclosure/irs-privacy-policy
+    copyright_status: us_federal_public_domain_irc_6104
+    redistribution_allowed: true
+    commercial_restriction: schedule_b_donor_pii_excluded
+    contains_individual_pii: false
+    allowed_fields:
+      - filing_key
+      - ein
+      - organization_name
+      - tax_period
+      - return_type
+      - subsection_code
+      - state
+      - total_revenue_usd
+      - total_expenses_usd
+      - net_assets_usd
+    attribution_required: "Source: Internal Revenue Service (Form 990 TEOS Bulk Data under IRC 6104). Schedule B individual contributor PII is excluded."
+    verified_date: "2026-12-15"

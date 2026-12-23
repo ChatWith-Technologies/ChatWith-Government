@@ -1,0 +1,29 @@
+# Declarative Agency Domain Manifest Template
+# Copy domains/_template/ to domains/<agency_slug>/ and replace every UNVERIFIED_REQUIRED value.
+slug: UNVERIFIED_REQUIRED_slug
+name: UNVERIFIED_REQUIRED_Agency Name
+site_host: preview-only.local
+status: draft # draft | preview_reference | live
+target_schema: UNVERIFIED_REQUIRED_schema
+record_id_field: UNVERIFIED_REQUIRED_record_id
+date_type: UNVERIFIED_REQUIRED_publication_or_event_date
+coverage_note: UNVERIFIED_REQUIRED_describe_exact_snapshot_scope_and_limits
+schema_migration: engine/db/migrations/NNNN_domain_example.sql
+loader_module: domains/example/loader/example.py
+preview_builder: domains/example/preview/build_preview.py
+test_dir: domains/example/tests
+primary_sources:
+  - name: UNVERIFIED_REQUIRED_Official Primary Source
+    url: https://www.example.gov/data
+    format: json_or_xml
+    refresh_cadence: weekly
+    authority: primary_government
+public_pages:
+  - route: /
+    description: Agency record index with explicit coverage dates and limits
+  - route: /records/[id]
+    description: Individual public record with primary source link and SHA-256 receipt
+evidence_gates:
+  missing_is_never_zero: true
+  fail_closed_witness: true
+  no_individual_pii: true

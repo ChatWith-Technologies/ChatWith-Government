@@ -1,0 +1,21 @@
+# Declarative Investigation Method Template (Community-Contributable)
+# Copy this directory to investigations/methods/<your_method_slug>/ or register
+# a Python method module, replace all UNVERIFIED_REQUIRED fields, and add tests.
+method_id: UNVERIFIED_REQUIRED_method_id
+name: UNVERIFIED_REQUIRED_Method Name
+category: UNVERIFIED_REQUIRED # follow_the_money | follow_the_contract | regulatory_history | procurement | legislative
+summary: UNVERIFIED_REQUIRED_Plain-language description of what this method examines.
+required_sources:
+  - UNVERIFIED_REQUIRED_source_id
+optional_sources: []
+default_output_level: research_lead # research_lead | supported_finding (published_finding requires editorial review)
+evidence_requirements:
+  primary_urls_required: true
+  explicit_dates_and_scopes: true
+  missing_is_never_zero: true
+  fail_closed_entity_matching: true
+  alternative_explanations_required: true
+known_limitations:
+  - UNVERIFIED_REQUIRED_State what records this method cannot prove on its own.
+example_questions:
+  - UNVERIFIED_REQUIRED_Example civic question this method answers.

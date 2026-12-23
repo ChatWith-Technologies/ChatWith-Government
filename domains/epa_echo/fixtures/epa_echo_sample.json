@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "source_url": "https://echo.epa.gov/tools/web-services",
+    "terms_url": "https://www.epa.gov/web-policies-and-procedures/epa-disclaimers",
+    "last_updated": "2026-12-10",
+    "retrieved_at": "2026-12-15T12:00:00Z",
+    "disclaimer": "EPA ECHO records are informational and do not constitute formal legal compliance determinations. Snapshot absence never implies zero inspections or zero penalties."
+  },
+  "results": [
+    {
+      "registry_id": "110000342101",
+      "facility_name": "ALLEGHENY RIVER MATERIALS PLANT",
+      "city": "PITTSBURGH",
+      "state": "PA",
+      "naics_code": "331110",
+      "programs": "CAA,CWA,RCRA",
+      "last_inspection_date": "2025-09-18",
+      "formal_actions_5yr": 2,
+      "total_penalties_5yr_usd": 148500.0,
+      "compliance_status": "Violation Identified"
+    },
+    {
+      "registry_id": "110000489215",
+      "facility_name": "CASCADE AEROSPACE ASSEMBLY COMPLEX",
+      "city": "EVERETT",
+      "state": "WA",
+      "naics_code": "336411",
+      "programs": "CAA,RCRA",
+      "last_inspection_date": "2026-04-07",
+      "formal_actions_5yr": 1,
+      "total_penalties_5yr_usd": 42000.0,
+      "compliance_status": "No Violation Identified"
+    },
+    {
+      "registry_id": "110000771904",
+      "facility_name": "NORTHSTAR CONSULTING LLC FIELD LAB",
+      "city": "COLUMBUS",
+      "state": "OH",
+      "naics_code": "541620",
+      "programs": "RCRA",
+      "last_inspection_date": null,
+      "formal_actions_5yr": null,
+      "total_penalties_5yr_usd": null,
+      "compliance_status": "Unknown / Not Reported"
+    }
+  ]
+}

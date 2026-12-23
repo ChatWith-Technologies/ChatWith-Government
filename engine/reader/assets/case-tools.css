@@ -1,0 +1,80 @@
+#caseHome {
+  font-size: 14px;
+  color: white;
+  font-weight: 600;
+  white-space: nowrap;
+  text-underline-offset: 3px;
+}
+.caseButtons {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.caseButtons button,
+#pin {
+  color: var(--teal);
+  font-size: 13px;
+}
+#caseSave {
+  width: min(440px, 94vw);
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+}
+#caseSave::backdrop {
+  background: #0b2536aa;
+}
+#caseSave label {
+  display: block;
+  margin-top: 14px;
+  font-weight: 600;
+}
+#caseSave input,
+#caseSave select {
+  margin-top: 5px;
+  display: block;
+  width: 100%;
+  font-size: 16px;
+}
+#caseSave > div {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+#caseSave p {
+  overflow-wrap: anywhere;
+  margin: 12px 0;
+  color: var(--soft, var(--muted));
+}
+#caseSave .saveError {
+  color: #b95c31;
+}
+#caseToast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  box-shadow: 0 5px 18px #11293b44;
+  background: #133c4e;
+  color: white;
+  padding: 14px 19px;
+  border-radius: 10px;
+  max-width: min(90%, 520px);
+  width: max-content;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 820px) {
+  header:has(#caseHome) {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 11px;
+    padding-block: 10px;
+  }
+  #caseHome {
+    font-size: 13px;
+  }
+}

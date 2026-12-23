@@ -1,0 +1,1 @@
+"""OSHA inspections domain tests."""

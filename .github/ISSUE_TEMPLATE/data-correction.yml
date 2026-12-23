@@ -1,0 +1,38 @@
+name: Data Correction / Source Challenge
+description: Report a factual discrepancy, broken primary-source link, or misleading coverage framing
+title: "[Correction]: <Brief description of record or claim>"
+labels: ["correction", "evidence"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Trust is built by fast, public, verifiable corrections.
+        Use this form to challenge any record, date, scope statement, or primary-source link.
+  - type: input
+    id: affected_url
+    attributes:
+      label: Affected Page, Fixture, or Loader Path
+      placeholder: "e.g., domains/cbo/fixtures/verified_cbo_sample.json or preview URL"
+    validations:
+      required: true
+  - type: input
+    id: official_source
+    attributes:
+      label: Official Primary-Source URL Supporting the Correction
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: textarea
+    id: discrepancy
+    attributes:
+      label: What Is Wrong & What Does the Official Record Say?
+      description: Quote the exact record ID, date, and official wording.
+    validations:
+      required: true
+  - type: checkboxes
+    id: check
+    attributes:
+      label: Verification Check
+      options:
+        - label: This challenge cites a primary government record (not secondary media commentary)
+          required: true

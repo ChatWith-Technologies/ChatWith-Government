@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "source_url": "https://www.irs.gov/charities-non-profits/form-990-series-downloads",
+    "terms_url": "https://www.irs.gov/privacy-disclosure/irs-privacy-policy",
+    "last_updated": "2026-12-01",
+    "retrieved_at": "2026-12-15T12:00:00Z",
+    "disclaimer": "Organization-level IRS Form 990 filings disclosed under IRC 6104. Individual Schedule B donor PII is excluded. Missing financial schedules remain Not reported rather than $0."
+  },
+  "results": [
+    {
+      "filing_key": "52-1842109-202512",
+      "ein": "52-1842109",
+      "organization_name": "CIVIC TRANSPARENCY RESEARCH INSTITUTE",
+      "tax_period": "202512",
+      "return_type": "990",
+      "subsection_code": "501(c)(3)",
+      "state": "PA",
+      "total_revenue_usd": 4820150.0,
+      "total_expenses_usd": 4390200.0,
+      "net_assets_usd": 2150400.0
+    },
+    {
+      "filing_key": "25-0965412-202512",
+      "ein": "25-0965412",
+      "organization_name": "GREAT LAKES MANUFACTURING ALLIANCE",
+      "tax_period": "202512",
+      "return_type": "990",
+      "subsection_code": "501(c)(6)",
+      "state": "OH",
+      "total_revenue_usd": 12450000.0,
+      "total_expenses_usd": 11890000.0,
+      "net_assets_usd": 3620000.0
+    },
+    {
+      "filing_key": "47-3109822-202512",
+      "ein": "47-3109822",
+      "organization_name": "RIVER VALLEY COMMUNITY GRANT FUND",
+      "tax_period": "202512",
+      "return_type": "990PF",
+      "subsection_code": "501(c)(3)",
+      "state": "PA",
+      "total_revenue_usd": 980400.0,
+      "total_expenses_usd": null,
+      "net_assets_usd": null
+    }
+  ]
+}

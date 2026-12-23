@@ -1,0 +1,30 @@
+# Declarative Agency Domain Manifest — U.S. DOL OSHA Workplace Safety Inspections
+slug: osha_inspections
+name: U.S. Department of Labor (OSHA Workplace Inspections)
+site_host: preview-only.local
+status: preview_reference
+target_schema: osha
+record_id_field: activity_nr
+date_type: osha_inspection_open_date
+coverage_note: Bounded reference snapshot of OSHA inspection records from DOL Enforcement Data; initial citations may be contested or amended and snapshot absence never implies zero incidents or violations.
+schema_migration: engine/db/migrations/0005_domain_osha_inspections.sql
+loader_module: domains/osha_inspections/loader/osha_inspections.py
+preview_builder: domains/osha_inspections/preview/build_preview.py
+test_dir: domains/osha_inspections/tests
+primary_sources:
+  - name: U.S. Department of Labor Enforcement Data Catalog (OSHA)
+    url: https://enforcedata.dol.gov/views/data_catalogs.php
+    format: json
+    refresh_cadence: daily
+    authority: primary_government
+public_pages:
+  - route: /
+    description: Plain-language index of OSHA workplace safety inspections filterable by inspection type
+  - route: /inspections/[activity_nr]
+    description: Inspection detail with official OSHA lookup URL, appeal caveat, and SHA-256 receipt
+  - route: /methodology
+    description: OSHA inspection types, state-plan caveats, and missing-is-never-zero rules
+evidence_gates:
+  missing_is_never_zero: true
+  fail_closed_witness: true
+  no_individual_pii: true

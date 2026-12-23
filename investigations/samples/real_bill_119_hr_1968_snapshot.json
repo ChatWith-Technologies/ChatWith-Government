@@ -1,0 +1,2830 @@
+{
+  "data_origin": "real_public_records",
+  "snapshot_source": "https://chatwithcongress.com/api/v1",
+  "captured_at": "2026-12-22T03:28:05Z",
+  "bill_id": "bill:119-hr-1968",
+  "entity": {
+    "schema": "chatwith.public-api.v1",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-22T03:28:06.167Z",
+    "evidence_standard": {
+      "missing_is_never_zero": true,
+      "primary_source_required": true,
+      "url": "https://chatwithcongress.com/methodology"
+    },
+    "coverage": {
+      "scope": "Canonical entity dossier (bill:119-hr-1968)",
+      "complete": true,
+      "missingIsNeverZero": true,
+      "note": "All available panels for this entity were released from cwv2 with primary-source citations."
+    },
+    "citations": [
+      {
+        "publisher": "Congress.gov / GPO govinfo",
+        "label": "Official record 119-hr-1968",
+        "url": "https://www.congress.gov/bill/119th-congress/house-bill/1968",
+        "dateType": "official_record",
+        "date": null
+      }
+    ],
+    "data": {
+      "entity_id": "bill:119-hr-1968",
+      "kind": "bill",
+      "label": "Full-Year Continuing Appropriations and Extensions Act, 2025",
+      "record": {
+        "bill_id": "119-hr-1968",
+        "congress": 119,
+        "type": "hr",
+        "number": 1968,
+        "title": "Full-Year Continuing Appropriations and Extensions Act, 2025",
+        "introduced_date": "2025-03-10",
+        "latest_action_date": "2025-03-15",
+        "latest_action_text": "Became Public Law No: 119-4.",
+        "counts": {
+          "sponsors": 1,
+          "roll_call_votes": 8,
+          "lobbying_clients": 813,
+          "linked_lobbying_pacs": 94
+        },
+        "graph_url": "/api/v1/graph/neighborhood?id=bill%3A119-hr-1968",
+        "citations": [
+          {
+            "publisher": "Congress.gov / GPO govinfo",
+            "label": "Official record for 119-hr-1968",
+            "url": "https://www.congress.gov/bill/119th-congress/house-bill/1968"
+          }
+        ]
+      },
+      "released_panels": [
+        "facts",
+        "sponsors",
+        "votes",
+        "lobbying",
+        "lobby_pacs",
+        "lobby_pac_sides",
+        "summaries",
+        "subject",
+        "actions",
+        "cbo"
+      ],
+      "held_panels": [],
+      "graph_url": "/api/v1/graph/neighborhood?id=bill%3A119-hr-1968"
+    }
+  },
+  "neighborhood": {
+    "schema": "chatwith.public-api.v1",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-22T03:28:07.279Z",
+    "evidence_standard": {
+      "missing_is_never_zero": true,
+      "primary_source_required": true,
+      "url": "https://chatwithcongress.com/methodology"
+    },
+    "coverage": {
+      "scope": "1-hop cited knowledge graph around bill:119-hr-1968 (limit=50)",
+      "complete": false,
+      "missingIsNeverZero": true,
+      "note": "Every edge includes what connects the entities, when, an official source URL, and explicit non-causality scope."
+    },
+    "citations": [
+      {
+        "publisher": "Congress.gov / Senate LDA / FEC",
+        "label": "Bill record 119-hr-1968",
+        "url": "https://www.congress.gov/bill/119th-congress/house-bill/1968",
+        "dateType": "official_record",
+        "date": null
+      }
+    ],
+    "data": {
+      "center": {
+        "id": "bill:119-hr-1968",
+        "kind": "bill",
+        "label": "119-HR-1968: Full-Year Continuing Appropriations and Extensions Act, 2025",
+        "source_url": "https://www.congress.gov/bill/119th-congress/house-bill/1968",
+        "api_url": "/api/v1/entities/bill%3A119-hr-1968",
+        "metadata": {
+          "bill_id": "119-hr-1968",
+          "congress": 119,
+          "latest_action_date": "2025-03-15"
+        }
+      },
+      "nodes": [
+        {
+          "id": "bill:119-hr-1968",
+          "kind": "bill",
+          "label": "119-HR-1968: Full-Year Continuing Appropriations and Extensions Act, 2025",
+          "source_url": "https://www.congress.gov/bill/119th-congress/house-bill/1968",
+          "api_url": "/api/v1/entities/bill%3A119-hr-1968",
+          "metadata": {
+            "bill_id": "119-hr-1968",
+            "congress": 119,
+            "latest_action_date": "2025-03-15"
+          }
+        },
+        {
+          "id": "member:C001053",
+          "kind": "member",
+          "label": "Rep. Cole, Tom [R-OK-4]",
+          "source_url": "https://www.congress.gov/member/C001053",
+          "api_url": "/api/v1/entities/member%3AC001053",
+          "metadata": {
+            "bioguide_id": "C001053"
+          }
+        },
+        {
+          "id": "lobbying:6597:108802",
+          "kind": "lobbying",
+          "label": "BOEING COMPANY",
+          "source_url": "https://lda.gov/filings/public/filing/c3db01f8-831f-4ed4-b55e-5667fe3c3d42/print/",
+          "api_url": "/api/v1/entities/lobbying%3A6597%3A108802",
+          "metadata": {
+            "client_id": "6597:108802"
+          }
+        },
+        {
+          "id": "pac:C00142711",
+          "kind": "pac",
+          "label": "THE BOEING COMPANY PAC",
+          "source_url": "https://www.fec.gov/data/committee/C00142711/",
+          "api_url": "/api/v1/entities/pac%3AC00142711",
+          "metadata": {
+            "committee_id": "C00142711"
+          }
+        },
+        {
+          "id": "lobbying:2571:103572",
+          "kind": "lobbying",
+          "label": "AMERICAN HOSPITAL ASSOCIATION",
+          "source_url": "https://lda.gov/filings/public/filing/47352550-69dd-409a-b2a8-6959f1dc7782/print/",
+          "api_url": "/api/v1/entities/lobbying%3A2571%3A103572",
+          "metadata": {
+            "client_id": "2571:103572"
+          }
+        },
+        {
+          "id": "pac:C00106146",
+          "kind": "pac",
+          "label": "AMERICAN HOSPITAL ASSOCIATION PAC",
+          "source_url": "https://www.fec.gov/data/committee/C00106146/",
+          "api_url": "/api/v1/entities/pac%3AC00106146",
+          "metadata": {
+            "committee_id": "C00106146"
+          }
+        },
+        {
+          "id": "lobbying:29551:134733",
+          "kind": "lobbying",
+          "label": "NORTHROP GRUMMAN CORPORATION",
+          "source_url": "https://lda.gov/filings/public/filing/3a6075eb-188c-4a55-8d78-29996e27c70a/print/",
+          "api_url": "/api/v1/entities/lobbying%3A29551%3A134733",
+          "metadata": {
+            "client_id": "29551:134733"
+          }
+        },
+        {
+          "id": "pac:C00088591",
+          "kind": "pac",
+          "label": "EMPLOYEES OF NORTHROP GRUMMAN CORPORATION PAC",
+          "source_url": "https://www.fec.gov/data/committee/C00088591/",
+          "api_url": "/api/v1/entities/pac%3AC00088591",
+          "metadata": {
+            "committee_id": "C00088591"
+          }
+        },
+        {
+          "id": "lobbying:19753:126397",
+          "kind": "lobbying",
+          "label": "INTERNATIONAL ASSOCIATION OF FIRE FIGHTERS",
+          "source_url": "https://lda.gov/filings/public/filing/84aa7af0-e4f7-4451-9c61-3cf8b0c52bf6/print/",
+          "api_url": "/api/v1/entities/lobbying%3A19753%3A126397",
+          "metadata": {
+            "client_id": "19753:126397"
+          }
+        },
+        {
+          "id": "pac:C00029447",
+          "kind": "pac",
+          "label": "INTERNATIONAL ASSOCIATION OF FIREFIGHTERS INTERESTED IN REGISTRATION AND EDUCATION PAC",
+          "source_url": "https://www.fec.gov/data/committee/C00029447/",
+          "api_url": "/api/v1/entities/pac%3AC00029447",
+          "metadata": {
+            "committee_id": "C00029447"
+          }
+        },
+        {
+          "id": "lobbying:15986:121529",
+          "kind": "lobbying",
+          "label": "GENERAL DYNAMICS CORP",
+          "source_url": "https://lda.gov/filings/public/filing/ae05499b-f40b-4dea-8ee5-8cdb8e2678c3/print/",
+          "api_url": "/api/v1/entities/lobbying%3A15986%3A121529",
+          "metadata": {
+            "client_id": "15986:121529"
+          }
+        },
+        {
+          "id": "pac:C00078451",
+          "kind": "pac",
+          "label": "GENERAL DYNAMICS CORPORATION POLITICAL ACTION COMMITTEE (GENERAL DYNAMICS EMPLOYEE PAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00078451/",
+          "api_url": "/api/v1/entities/pac%3AC00078451",
+          "metadata": {
+            "committee_id": "C00078451"
+          }
+        },
+        {
+          "id": "lobbying:23031:129850",
+          "kind": "lobbying",
+          "label": "LOCKHEED MARTIN CORPORATION",
+          "source_url": "https://lda.gov/filings/public/filing/da51cbb5-4500-4d04-b4cf-a35d9a622ac4/print/",
+          "api_url": "/api/v1/entities/lobbying%3A23031%3A129850",
+          "metadata": {
+            "client_id": "23031:129850"
+          }
+        },
+        {
+          "id": "pac:C00303024",
+          "kind": "pac",
+          "label": "LOCKHEED MARTIN CORPORATION EMPLOYEES' POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00303024/",
+          "api_url": "/api/v1/entities/pac%3AC00303024",
+          "metadata": {
+            "committee_id": "C00303024"
+          }
+        },
+        {
+          "id": "lobbying:19228:126316",
+          "kind": "lobbying",
+          "label": "INDEPENDENT INSURANCE AGENTS & BROKERS OF AMERICA",
+          "source_url": "https://lda.gov/filings/public/filing/f9d1b653-80a9-471c-bb13-7032058e640b/print/",
+          "api_url": "/api/v1/entities/lobbying%3A19228%3A126316",
+          "metadata": {
+            "client_id": "19228:126316"
+          }
+        },
+        {
+          "id": "pac:C00022343",
+          "kind": "pac",
+          "label": "INDEPENDENT INSURANCE AGENTS & BROKERS OF AMERICA, INC. POLITICAL ACTION COMMITTEE (INSURPAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00022343/",
+          "api_url": "/api/v1/entities/pac%3AC00022343",
+          "metadata": {
+            "committee_id": "C00022343"
+          }
+        },
+        {
+          "id": "lobbying:6484:108773",
+          "kind": "lobbying",
+          "label": "ELEVANCE HEALTH, INC.",
+          "source_url": "https://lda.gov/filings/public/filing/f906eead-6a60-4c61-ae52-50db4fd333fb/print/",
+          "api_url": "/api/v1/entities/lobbying%3A6484%3A108773",
+          "metadata": {
+            "client_id": "6484:108773"
+          }
+        },
+        {
+          "id": "pac:C00197228",
+          "kind": "pac",
+          "label": "ELEVANCE HEALTH, INC. POLITICAL ACTION COMMITTEE (ELEVANCE HEALTH PAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00197228/",
+          "api_url": "/api/v1/entities/pac%3AC00197228",
+          "metadata": {
+            "committee_id": "C00197228"
+          }
+        },
+        {
+          "id": "lobbying:27742:134320",
+          "kind": "lobbying",
+          "label": "NATIONAL ELECTRICAL CONTRACTORS ASSOCIATION, INC.",
+          "source_url": "https://lda.gov/filings/public/filing/cfd44abb-a36a-4d46-8f12-955e30630869/print/",
+          "api_url": "/api/v1/entities/lobbying%3A27742%3A134320",
+          "metadata": {
+            "client_id": "27742:134320"
+          }
+        },
+        {
+          "id": "pac:C00113811",
+          "kind": "pac",
+          "label": "NATIONAL ELECTRICAL CONTRACTORS ASSOCIATION POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00113811/",
+          "api_url": "/api/v1/entities/pac%3AC00113811",
+          "metadata": {
+            "committee_id": "C00113811"
+          }
+        },
+        {
+          "id": "lobbying:1331:102607",
+          "kind": "lobbying",
+          "label": "AMERICAN ACADEMY OF DERMATOLOGY ASSOCIATION",
+          "source_url": "https://lda.gov/filings/public/filing/b5ff482f-47d3-477b-a534-f5b6162181ef/print/",
+          "api_url": "/api/v1/entities/lobbying%3A1331%3A102607",
+          "metadata": {
+            "client_id": "1331:102607"
+          }
+        },
+        {
+          "id": "pac:C00359539",
+          "kind": "pac",
+          "label": "AMERICAN ACADEMY OF DERMATOLOGY ASSOCIATION POLITICAL ACTION COMMITTEE (SKINPAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00359539/",
+          "api_url": "/api/v1/entities/pac%3AC00359539",
+          "metadata": {
+            "committee_id": "C00359539"
+          }
+        },
+        {
+          "id": "lobbying:17636:123211",
+          "kind": "lobbying",
+          "label": "L3HARRIS TECHNOLOGIES INC",
+          "source_url": "https://lda.gov/filings/public/filing/7152a9d1-f72f-4261-ac02-f3f8ef29544b/print/",
+          "api_url": "/api/v1/entities/lobbying%3A17636%3A123211",
+          "metadata": {
+            "client_id": "17636:123211"
+          }
+        },
+        {
+          "id": "pac:C00100321",
+          "kind": "pac",
+          "label": "L3HARRIS TECHNOLOGIES, INC. PAC",
+          "source_url": "https://www.fec.gov/data/committee/C00100321/",
+          "api_url": "/api/v1/entities/pac%3AC00100321",
+          "metadata": {
+            "committee_id": "C00100321"
+          }
+        },
+        {
+          "id": "lobbying:2877:103604",
+          "kind": "lobbying",
+          "label": "AMERICAN MEDICAL ASSOCIATION",
+          "source_url": "https://lda.gov/filings/public/filing/fa43da19-c39f-46bb-93a5-859c4345151d/print/",
+          "api_url": "/api/v1/entities/lobbying%3A2877%3A103604",
+          "metadata": {
+            "client_id": "2877:103604"
+          }
+        },
+        {
+          "id": "pac:C00000422",
+          "kind": "pac",
+          "label": "AMERICAN MEDICAL ASSOCIATION POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00000422/",
+          "api_url": "/api/v1/entities/pac%3AC00000422",
+          "metadata": {
+            "committee_id": "C00000422"
+          }
+        },
+        {
+          "id": "lobbying:1967:102670",
+          "kind": "lobbying",
+          "label": "AMERICAN COLLEGE OF EMERGENCY PHYSICIANS",
+          "source_url": "https://lda.gov/filings/public/filing/f3926bca-eda6-46f9-8d61-8fa420996692/print/",
+          "api_url": "/api/v1/entities/lobbying%3A1967%3A102670",
+          "metadata": {
+            "client_id": "1967:102670"
+          }
+        },
+        {
+          "id": "pac:C00140061",
+          "kind": "pac",
+          "label": "NATIONAL EMERGENCY MEDICINE POLITICAL ACTION COMMITTEE / AMERICAN COLLEGE OF EMERGENCY PHYSICIANS",
+          "source_url": "https://www.fec.gov/data/committee/C00140061/",
+          "api_url": "/api/v1/entities/pac%3AC00140061",
+          "metadata": {
+            "committee_id": "C00140061"
+          }
+        },
+        {
+          "id": "lobbying:3867:103709",
+          "kind": "lobbying",
+          "label": "AMGEN INC",
+          "source_url": "https://lda.gov/filings/public/filing/e7c82248-cfb1-43e3-90a3-178a7ecf3606/print/",
+          "api_url": "/api/v1/entities/lobbying%3A3867%3A103709",
+          "metadata": {
+            "client_id": "3867:103709"
+          }
+        },
+        {
+          "id": "pac:C00251876",
+          "kind": "pac",
+          "label": "AMGEN INC. POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00251876/",
+          "api_url": "/api/v1/entities/pac%3AC00251876",
+          "metadata": {
+            "committee_id": "C00251876"
+          }
+        },
+        {
+          "id": "lobbying:15931:121522",
+          "kind": "lobbying",
+          "label": "GENERAL ATOMICS",
+          "source_url": "https://lda.gov/filings/public/filing/531f29ec-18f3-470c-9dcb-b7e3a2b5736b/print/",
+          "api_url": "/api/v1/entities/lobbying%3A15931%3A121522",
+          "metadata": {
+            "client_id": "15931:121522"
+          }
+        },
+        {
+          "id": "pac:C00215285",
+          "kind": "pac",
+          "label": "GENERAL ATOMICS POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00215285/",
+          "api_url": "/api/v1/entities/pac%3AC00215285",
+          "metadata": {
+            "committee_id": "C00215285"
+          }
+        },
+        {
+          "id": "lobbying:43285:152847",
+          "kind": "lobbying",
+          "label": "FEDEX CORPORATION",
+          "source_url": "https://lda.gov/filings/public/filing/b3e50b08-d9fd-42f7-b48d-09661cb7d41c/print/",
+          "api_url": "/api/v1/entities/lobbying%3A43285%3A152847",
+          "metadata": {
+            "client_id": "43285:152847"
+          }
+        },
+        {
+          "id": "pac:C00068692",
+          "kind": "pac",
+          "label": "FEDEX CORPORATION POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00068692/",
+          "api_url": "/api/v1/entities/pac%3AC00068692",
+          "metadata": {
+            "committee_id": "C00068692"
+          }
+        },
+        {
+          "id": "lobbying:12744:117776",
+          "kind": "lobbying",
+          "label": "DUKE ENERGY CORPORATION",
+          "source_url": "https://lda.gov/filings/public/filing/f3cce25b-5acc-4ddd-a524-05b4ad98cb12/print/",
+          "api_url": "/api/v1/entities/lobbying%3A12744%3A117776",
+          "metadata": {
+            "client_id": "12744:117776"
+          }
+        },
+        {
+          "id": "pac:C00083535",
+          "kind": "pac",
+          "label": "DUKE ENERGY CORPORATION EMPLOYEE POLITICAL ACTION COMMITTEE (DUKEPAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00083535/",
+          "api_url": "/api/v1/entities/pac%3AC00083535",
+          "metadata": {
+            "committee_id": "C00083535"
+          }
+        },
+        {
+          "id": "lobbying:39245:147132",
+          "kind": "lobbying",
+          "label": "UNITED SERVICES AUTOMOBILE ASSOCIATION",
+          "source_url": "https://lda.gov/filings/public/filing/62cc6c4e-e20e-41b4-a103-a77ea52a5deb/print/",
+          "api_url": "/api/v1/entities/lobbying%3A39245%3A147132",
+          "metadata": {
+            "client_id": "39245:147132"
+          }
+        },
+        {
+          "id": "pac:C00164145",
+          "kind": "pac",
+          "label": "UNITED SERVICES AUTOMOBILE ASSOCIATION EMPLOYEE PAC - USAA EMPLOYEE PAC",
+          "source_url": "https://www.fec.gov/data/committee/C00164145/",
+          "api_url": "/api/v1/entities/pac%3AC00164145",
+          "metadata": {
+            "committee_id": "C00164145"
+          }
+        },
+        {
+          "id": "lobbying:13131:118842",
+          "kind": "lobbying",
+          "label": "EDISON ELECTRIC INSTITUTE",
+          "source_url": "https://lda.gov/filings/public/filing/c58c7615-cd43-42f9-9011-e098a2fa15df/print/",
+          "api_url": "/api/v1/entities/lobbying%3A13131%3A118842",
+          "metadata": {
+            "client_id": "13131:118842"
+          }
+        },
+        {
+          "id": "pac:C00095869",
+          "kind": "pac",
+          "label": "POWERPAC OF THE EDISON ELECTRIC INSTITUTE",
+          "source_url": "https://www.fec.gov/data/committee/C00095869/",
+          "api_url": "/api/v1/entities/pac%3AC00095869",
+          "metadata": {
+            "committee_id": "C00095869"
+          }
+        },
+        {
+          "id": "lobbying:24908:132602",
+          "kind": "lobbying",
+          "label": "MERCK & CO INC",
+          "source_url": "https://lda.gov/filings/public/filing/aa930e7f-de26-4e50-885d-fea0bac63dc1/print/",
+          "api_url": "/api/v1/entities/lobbying%3A24908%3A132602",
+          "metadata": {
+            "client_id": "24908:132602"
+          }
+        },
+        {
+          "id": "pac:C00097485",
+          "kind": "pac",
+          "label": "MERCK & CO., INC., EMPLOYEES POLITICAL ACTION COMMITTEE (MERCK PAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00097485/",
+          "api_url": "/api/v1/entities/pac%3AC00097485",
+          "metadata": {
+            "committee_id": "C00097485"
+          }
+        },
+        {
+          "id": "lobbying:2731:103590",
+          "kind": "lobbying",
+          "label": "AMERICAN LAND TITLE ASSOCIATION",
+          "source_url": "https://lda.gov/filings/public/filing/51359bb7-805b-4e7b-a672-94d4e0c958e8/print/",
+          "api_url": "/api/v1/entities/lobbying%3A2731%3A103590",
+          "metadata": {
+            "client_id": "2731:103590"
+          }
+        },
+        {
+          "id": "pac:C00012914",
+          "kind": "pac",
+          "label": "AMERICAN LAND TITLE ASSOCIATION TITLE INDUSTRY PAC (TIPAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00012914/",
+          "api_url": "/api/v1/entities/pac%3AC00012914",
+          "metadata": {
+            "committee_id": "C00012914"
+          }
+        },
+        {
+          "id": "lobbying:1945:102667",
+          "kind": "lobbying",
+          "label": "AMERICAN COLLEGE OF CARDIOLOGY",
+          "source_url": "https://lda.gov/filings/public/filing/f364eda6-f182-4cd0-9b85-cb7199b37098/print/",
+          "api_url": "/api/v1/entities/lobbying%3A1945%3A102667",
+          "metadata": {
+            "client_id": "1945:102667"
+          }
+        },
+        {
+          "id": "pac:C00375360",
+          "kind": "pac",
+          "label": "AMERICAN COLLEGE OF CARDIOLOGY PAC (HEARTPAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00375360/",
+          "api_url": "/api/v1/entities/pac%3AC00375360",
+          "metadata": {
+            "committee_id": "C00375360"
+          }
+        },
+        {
+          "id": "lobbying:14267:119580",
+          "kind": "lobbying",
+          "label": "FEDERATION OF AMERICAN HOSPITALS",
+          "source_url": "https://lda.gov/filings/public/filing/945477f0-39d6-4181-b591-863c341f6b3c/print/",
+          "api_url": "/api/v1/entities/lobbying%3A14267%3A119580",
+          "metadata": {
+            "client_id": "14267:119580"
+          }
+        },
+        {
+          "id": "pac:C00002261",
+          "kind": "pac",
+          "label": "FEDERATION OF AMERICAN HOSPITALS PAC",
+          "source_url": "https://www.fec.gov/data/committee/C00002261/",
+          "api_url": "/api/v1/entities/pac%3AC00002261",
+          "metadata": {
+            "committee_id": "C00002261"
+          }
+        },
+        {
+          "id": "lobbying:313010:184039",
+          "kind": "lobbying",
+          "label": "MANAGED FUNDS ASSOCIATION",
+          "source_url": "https://lda.gov/filings/public/filing/18cae0bb-06ea-4ae7-a4df-98836d762119/print/",
+          "api_url": "/api/v1/entities/lobbying%3A313010%3A184039",
+          "metadata": {
+            "client_id": "313010:184039"
+          }
+        },
+        {
+          "id": "pac:C00306894",
+          "kind": "pac",
+          "label": "MANAGED FUNDS ASSOCIATION POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00306894/",
+          "api_url": "/api/v1/entities/pac%3AC00306894",
+          "metadata": {
+            "committee_id": "C00306894"
+          }
+        },
+        {
+          "id": "lobbying:401103628:199821",
+          "kind": "lobbying",
+          "label": "BLUE ORIGIN, LLC",
+          "source_url": "https://lda.gov/filings/public/filing/b059c451-0253-4527-8afc-4490745160a3/print/",
+          "api_url": "/api/v1/entities/lobbying%3A401103628%3A199821",
+          "metadata": {
+            "client_id": "401103628:199821"
+          }
+        },
+        {
+          "id": "pac:C00557793",
+          "kind": "pac",
+          "label": "BLUE ORIGIN LLC POLITICAL ACTION COMMITTEE (BLUE ORIGIN PAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00557793/",
+          "api_url": "/api/v1/entities/pac%3AC00557793",
+          "metadata": {
+            "committee_id": "C00557793"
+          }
+        },
+        {
+          "id": "lobbying:10217:114206",
+          "kind": "lobbying",
+          "label": "COMMUNICATIONS WORKERS OF AMERICA",
+          "source_url": "https://lda.gov/filings/public/filing/18018986-ba15-4527-a1f9-d6217e876450/print/",
+          "api_url": "/api/v1/entities/lobbying%3A10217%3A114206",
+          "metadata": {
+            "client_id": "10217:114206"
+          }
+        },
+        {
+          "id": "pac:C00002089",
+          "kind": "pac",
+          "label": "COMMUNICATIONS WORKERS OF AMERICA - COPE POLITICAL CONTRIBUTIONS COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00002089/",
+          "api_url": "/api/v1/entities/pac%3AC00002089",
+          "metadata": {
+            "committee_id": "C00002089"
+          }
+        },
+        {
+          "id": "lobbying:1422:102619",
+          "kind": "lobbying",
+          "label": "AMERICAN AIRLINES INC",
+          "source_url": "https://lda.gov/filings/public/filing/edb853a2-254d-4331-93c6-26928efa19be/print/",
+          "api_url": "/api/v1/entities/lobbying%3A1422%3A102619",
+          "metadata": {
+            "client_id": "1422:102619"
+          }
+        },
+        {
+          "id": "pac:C00107300",
+          "kind": "pac",
+          "label": "AMERICAN AIRLINES INC. POLITICAL ACTION COMMITTEE (AAPAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00107300/",
+          "api_url": "/api/v1/entities/pac%3AC00107300",
+          "metadata": {
+            "committee_id": "C00107300"
+          }
+        },
+        {
+          "id": "lobbying:7053:109642",
+          "kind": "lobbying",
+          "label": "BRISTOL-MYERS SQUIBB COMPANY",
+          "source_url": "https://lda.gov/filings/public/filing/cfdbd4a8-2adf-4ec0-b8c8-9ffa818f988b/print/",
+          "api_url": "/api/v1/entities/lobbying%3A7053%3A109642",
+          "metadata": {
+            "client_id": "7053:109642"
+          }
+        },
+        {
+          "id": "pac:C00035675",
+          "kind": "pac",
+          "label": "BRISTOL-MYERS SQUIBB COMPANY POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00035675/",
+          "api_url": "/api/v1/entities/pac%3AC00035675",
+          "metadata": {
+            "committee_id": "C00035675"
+          }
+        },
+        {
+          "id": "lobbying:27478:134293",
+          "kind": "lobbying",
+          "label": "NATIONAL COMMUNITY PHARMACISTS ASSOCIATION",
+          "source_url": "https://lda.gov/filings/public/filing/f56204c1-6861-47d1-9f11-04dfdeb74295/print/",
+          "api_url": "/api/v1/entities/lobbying%3A27478%3A134293",
+          "metadata": {
+            "client_id": "27478:134293"
+          }
+        },
+        {
+          "id": "pac:C00030809",
+          "kind": "pac",
+          "label": "NATIONAL COMMUNITY PHARMACISTS ASSOCIATION - PAC",
+          "source_url": "https://www.fec.gov/data/committee/C00030809/",
+          "api_url": "/api/v1/entities/pac%3AC00030809",
+          "metadata": {
+            "committee_id": "C00030809"
+          }
+        },
+        {
+          "id": "lobbying:401040928:197209",
+          "kind": "lobbying",
+          "label": "AMERICAN ASSOCIATION OF NURSE PRACTITIONERS",
+          "source_url": "https://lda.gov/filings/public/filing/faf1fac1-ea54-49b3-a627-ed30622036a1/print/",
+          "api_url": "/api/v1/entities/lobbying%3A401040928%3A197209",
+          "metadata": {
+            "client_id": "401040928:197209"
+          }
+        },
+        {
+          "id": "pac:C00358903",
+          "kind": "pac",
+          "label": "AMERICAN ASSOCIATION OF NURSE PRACTITIONERS POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00358903/",
+          "api_url": "/api/v1/entities/pac%3AC00358903",
+          "metadata": {
+            "committee_id": "C00358903"
+          }
+        },
+        {
+          "id": "lobbying:77435:169956",
+          "kind": "lobbying",
+          "label": "HUNTINGTON BANCSHARES INCORPORATED",
+          "source_url": "https://lda.gov/filings/public/filing/f63f4207-60fa-4dcf-acf9-b8af10f6aaea/print/",
+          "api_url": "/api/v1/entities/lobbying%3A77435%3A169956",
+          "metadata": {
+            "client_id": "77435:169956"
+          }
+        },
+        {
+          "id": "pac:C00165589",
+          "kind": "pac",
+          "label": "HUNTINGTON BANCSHARES INC. POLITICAL ACTION COMMITTEE  (HBI-PAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00165589/",
+          "api_url": "/api/v1/entities/pac%3AC00165589",
+          "metadata": {
+            "committee_id": "C00165589"
+          }
+        },
+        {
+          "id": "lobbying:29686:134755",
+          "kind": "lobbying",
+          "label": "NUCLEAR ENERGY INSTITUTE, INC",
+          "source_url": "https://lda.gov/filings/public/filing/7eeff025-8697-4a14-a04f-57c53b2e23e7/print/",
+          "api_url": "/api/v1/entities/lobbying%3A29686%3A134755",
+          "metadata": {
+            "client_id": "29686:134755"
+          }
+        },
+        {
+          "id": "pac:C00239848",
+          "kind": "pac",
+          "label": "NUCLEAR ENERGY INSTITUTE FEDERAL POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00239848/",
+          "api_url": "/api/v1/entities/pac%3AC00239848",
+          "metadata": {
+            "committee_id": "C00239848"
+          }
+        },
+        {
+          "id": "lobbying:401105446:203716",
+          "kind": "lobbying",
+          "label": "INTERNATIONAL ALLIANCE OF THEATRICAL STAGE EMPLOYEES",
+          "source_url": "https://lda.gov/filings/public/filing/50510ed5-b737-4d97-bb24-1cd5c5f401db/print/",
+          "api_url": "/api/v1/entities/lobbying%3A401105446%3A203716",
+          "metadata": {
+            "client_id": "401105446:203716"
+          }
+        },
+        {
+          "id": "pac:C00344325",
+          "kind": "pac",
+          "label": "POLITICAL ACTION COMMITTEE OF THE INTERNATIONAL ALLIANCE OF THEATRICAL STAGE EMPLOYEES",
+          "source_url": "https://www.fec.gov/data/committee/C00344325/",
+          "api_url": "/api/v1/entities/pac%3AC00344325",
+          "metadata": {
+            "committee_id": "C00344325"
+          }
+        },
+        {
+          "id": "lobbying:15018:120512",
+          "kind": "lobbying",
+          "label": "FLUOR CORPORATION",
+          "source_url": "https://lda.gov/filings/public/filing/a5a65301-cc37-4d20-bce7-126534289e1e/print/",
+          "api_url": "/api/v1/entities/lobbying%3A15018%3A120512",
+          "metadata": {
+            "client_id": "15018:120512"
+          }
+        },
+        {
+          "id": "pac:C00034132",
+          "kind": "pac",
+          "label": "FLUOR CORPORATION POLITICAL ACTION COMMITTEE (FLUOR PAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00034132/",
+          "api_url": "/api/v1/entities/pac%3AC00034132",
+          "metadata": {
+            "committee_id": "C00034132"
+          }
+        },
+        {
+          "id": "lobbying:31350:138226",
+          "kind": "lobbying",
+          "label": "PHARMACEUTICAL RESEARCH AND MANUFACTURERS OF AMERICA",
+          "source_url": "https://lda.gov/filings/public/filing/75a3fc67-1a86-4825-a3d0-d29f4b8b5fd6/print/",
+          "api_url": "/api/v1/entities/lobbying%3A31350%3A138226",
+          "metadata": {
+            "client_id": "31350:138226"
+          }
+        },
+        {
+          "id": "pac:C00021972",
+          "kind": "pac",
+          "label": "PHARMACEUTICAL RESEARCH & MANUFACTURERS OF AMERICA BETTER GOVERNMENT COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00021972/",
+          "api_url": "/api/v1/entities/pac%3AC00021972",
+          "metadata": {
+            "committee_id": "C00021972"
+          }
+        },
+        {
+          "id": "lobbying:31543:138260",
+          "kind": "lobbying",
+          "label": "PINNACLE WEST CAPITAL CORPORATION",
+          "source_url": "https://lda.gov/filings/public/filing/7098294a-44e4-4bd5-974f-fd5d3847a848/print/",
+          "api_url": "/api/v1/entities/lobbying%3A31543%3A138260",
+          "metadata": {
+            "client_id": "31543:138260"
+          }
+        },
+        {
+          "id": "pac:C00015933",
+          "kind": "pac",
+          "label": "PINNACLE WEST CAPITAL CORPORATION PAC",
+          "source_url": "https://www.fec.gov/data/committee/C00015933/",
+          "api_url": "/api/v1/entities/pac%3AC00015933",
+          "metadata": {
+            "committee_id": "C00015933"
+          }
+        },
+        {
+          "id": "lobbying:9897:113793",
+          "kind": "lobbying",
+          "label": "COLLEGE OF AMERICAN PATHOLOGISTS",
+          "source_url": "https://lda.gov/filings/public/filing/eeafab51-76a5-4161-84ca-a1d9a4b03505/print/",
+          "api_url": "/api/v1/entities/lobbying%3A9897%3A113793",
+          "metadata": {
+            "client_id": "9897:113793"
+          }
+        },
+        {
+          "id": "pac:C00274944",
+          "kind": "pac",
+          "label": "COLLEGE OF AMERICAN PATHOLOGISTS POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00274944/",
+          "api_url": "/api/v1/entities/pac%3AC00274944",
+          "metadata": {
+            "committee_id": "C00274944"
+          }
+        },
+        {
+          "id": "lobbying:65715:162910",
+          "kind": "lobbying",
+          "label": "XCEL ENERGY INC",
+          "source_url": "https://lda.gov/filings/public/filing/ff903872-ee9a-4140-bcf6-6423de2857ca/print/",
+          "api_url": "/api/v1/entities/lobbying%3A65715%3A162910",
+          "metadata": {
+            "client_id": "65715:162910"
+          }
+        },
+        {
+          "id": "pac:C00107771",
+          "kind": "pac",
+          "label": "XCEL ENERGY EMPLOYEE POLITICAL ACTION COMMITTEE (XPAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00107771/",
+          "api_url": "/api/v1/entities/pac%3AC00107771",
+          "metadata": {
+            "committee_id": "C00107771"
+          }
+        },
+        {
+          "id": "lobbying:291958:177911",
+          "kind": "lobbying",
+          "label": "PLANNED PARENTHOOD ACTION FUND INC",
+          "source_url": "https://lda.gov/filings/public/filing/84438131-ca14-465f-b19a-3ad84c33e469/print/",
+          "api_url": "/api/v1/entities/lobbying%3A291958%3A177911",
+          "metadata": {
+            "client_id": "291958:177911"
+          }
+        },
+        {
+          "id": "pac:C00314617",
+          "kind": "pac",
+          "label": "PLANNED PARENTHOOD ACTION FUND INC PAC, DBA PLANNED PARENTHOOD FEDERAL PAC",
+          "source_url": "https://www.fec.gov/data/committee/C00314617/",
+          "api_url": "/api/v1/entities/pac%3AC00314617",
+          "metadata": {
+            "committee_id": "C00314617"
+          }
+        },
+        {
+          "id": "lobbying:36231:145186",
+          "kind": "lobbying",
+          "label": "SOUTHWEST AIRLINES",
+          "source_url": "https://lda.gov/filings/public/filing/1cc4ff7c-e39e-4da2-8a12-0cf758d835a8/print/",
+          "api_url": "/api/v1/entities/lobbying%3A36231%3A145186",
+          "metadata": {
+            "client_id": "36231:145186"
+          }
+        },
+        {
+          "id": "pac:C00341602",
+          "kind": "pac",
+          "label": "SOUTHWEST AIRLINES CO. POLITICAL ACTION COMMITTEE (SWAPAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00341602/",
+          "api_url": "/api/v1/entities/pac%3AC00341602",
+          "metadata": {
+            "committee_id": "C00341602"
+          }
+        },
+        {
+          "id": "lobbying:400877567:195880",
+          "kind": "lobbying",
+          "label": "HF SINCLAIR CORPORATION",
+          "source_url": "https://lda.gov/filings/public/filing/ac29daa4-e19a-4269-b54f-f6d6c43557ef/print/",
+          "api_url": "/api/v1/entities/lobbying%3A400877567%3A195880",
+          "metadata": {
+            "client_id": "400877567:195880"
+          }
+        },
+        {
+          "id": "pac:C00342766",
+          "kind": "pac",
+          "label": "HF SINCLAIR CORPORATION POLITICAL ACTION COMMITTEE (DINO PAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00342766/",
+          "api_url": "/api/v1/entities/pac%3AC00342766",
+          "metadata": {
+            "committee_id": "C00342766"
+          }
+        },
+        {
+          "id": "lobbying:43764:153128",
+          "kind": "lobbying",
+          "label": "FIRSTENERGY CORP",
+          "source_url": "https://lda.gov/filings/public/filing/e302a309-b594-41ab-9f55-26b2eef1aa00/print/",
+          "api_url": "/api/v1/entities/lobbying%3A43764%3A153128",
+          "metadata": {
+            "client_id": "43764:153128"
+          }
+        },
+        {
+          "id": "pac:C00140855",
+          "kind": "pac",
+          "label": "FIRSTENERGY CORP POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00140855/",
+          "api_url": "/api/v1/entities/pac%3AC00140855",
+          "metadata": {
+            "committee_id": "C00140855"
+          }
+        },
+        {
+          "id": "lobbying:11470:115771",
+          "kind": "lobbying",
+          "label": "CUMMINS INC",
+          "source_url": "https://lda.gov/filings/public/filing/3e7ae3a6-e9c1-4776-8704-772e33d5b361/print/",
+          "api_url": "/api/v1/entities/lobbying%3A11470%3A115771",
+          "metadata": {
+            "client_id": "11470:115771"
+          }
+        },
+        {
+          "id": "pac:C00377952",
+          "kind": "pac",
+          "label": "CUMMINS INC. POLITICAL ACTION COMMITTEE (CIPAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00377952/",
+          "api_url": "/api/v1/entities/pac%3AC00377952",
+          "metadata": {
+            "committee_id": "C00377952"
+          }
+        },
+        {
+          "id": "lobbying:401105208:203401",
+          "kind": "lobbying",
+          "label": "CAMBIA HEALTH SOLUTIONS",
+          "source_url": "https://lda.gov/filings/public/filing/f5b8934d-be3f-4111-8ad3-181eb03a470d/print/",
+          "api_url": "/api/v1/entities/lobbying%3A401105208%3A203401",
+          "metadata": {
+            "client_id": "401105208:203401"
+          }
+        },
+        {
+          "id": "pac:C00252684",
+          "kind": "pac",
+          "label": "CAMBIA HEALTH SOLUTIONS INC. PAC",
+          "source_url": "https://www.fec.gov/data/committee/C00252684/",
+          "api_url": "/api/v1/entities/pac%3AC00252684",
+          "metadata": {
+            "committee_id": "C00252684"
+          }
+        },
+        {
+          "id": "lobbying:12130:116724",
+          "kind": "lobbying",
+          "label": "DTE ENERGY",
+          "source_url": "https://lda.gov/filings/public/filing/ff9d25c7-a835-4bf2-95c4-340ddde73202/print/",
+          "api_url": "/api/v1/entities/lobbying%3A12130%3A116724",
+          "metadata": {
+            "client_id": "12130:116724"
+          }
+        },
+        {
+          "id": "pac:C00081547",
+          "kind": "pac",
+          "label": "DTE ENERGY COMPANY POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00081547/",
+          "api_url": "/api/v1/entities/pac%3AC00081547",
+          "metadata": {
+            "committee_id": "C00081547"
+          }
+        },
+        {
+          "id": "lobbying:401105824:207547",
+          "kind": "lobbying",
+          "label": "ANDURIL INDUSTRIES, INC.",
+          "source_url": "https://lda.gov/filings/public/filing/c0ac99af-4dd9-4f35-8ea0-44e3a76f2d48/print/",
+          "api_url": "/api/v1/entities/lobbying%3A401105824%3A207547",
+          "metadata": {
+            "client_id": "401105824:207547"
+          }
+        },
+        {
+          "id": "pac:C00763623",
+          "kind": "pac",
+          "label": "ANDURIL INDUSTRIES, INC. POLITICAL ACTION COMMITTEE (ANDURIL PAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00763623/",
+          "api_url": "/api/v1/entities/pac%3AC00763623",
+          "metadata": {
+            "committee_id": "C00763623"
+          }
+        },
+        {
+          "id": "lobbying:1898:102661",
+          "kind": "lobbying",
+          "label": "AMERICAN CHIROPRACTIC ASSOCIATION",
+          "source_url": "https://lda.gov/filings/public/filing/fb5b27d2-fc3d-4096-b084-739eedfb97af/print/",
+          "api_url": "/api/v1/entities/lobbying%3A1898%3A102661",
+          "metadata": {
+            "client_id": "1898:102661"
+          }
+        },
+        {
+          "id": "pac:C00102764",
+          "kind": "pac",
+          "label": "AMERICAN CHIROPRACTIC ASSOCIATION POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00102764/",
+          "api_url": "/api/v1/entities/pac%3AC00102764",
+          "metadata": {
+            "committee_id": "C00102764"
+          }
+        },
+        {
+          "id": "lobbying:401109665:67465",
+          "kind": "lobbying",
+          "label": "OSHKOSH CORPORATION",
+          "source_url": "https://lda.gov/filings/public/filing/162fae63-6d80-4d27-bd50-bf92229cfd9b/print/",
+          "api_url": "/api/v1/entities/lobbying%3A401109665%3A67465",
+          "metadata": {
+            "client_id": "401109665:67465"
+          }
+        },
+        {
+          "id": "pac:C00304477",
+          "kind": "pac",
+          "label": "OSHKOSH CORPORATION EMPLOYEES PAC (OCEPAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00304477/",
+          "api_url": "/api/v1/entities/pac%3AC00304477",
+          "metadata": {
+            "committee_id": "C00304477"
+          }
+        },
+        {
+          "id": "lobbying:34741:143032",
+          "kind": "lobbying",
+          "label": "SEAFARERS INTERNATIONAL UNION OF N.A. - AGLIW",
+          "source_url": "https://lda.gov/filings/public/filing/cac9b0c1-78e4-480c-b3e4-9ec7928755b6/print/",
+          "api_url": "/api/v1/entities/lobbying%3A34741%3A143032",
+          "metadata": {
+            "client_id": "34741:143032"
+          }
+        },
+        {
+          "id": "pac:C00004325",
+          "kind": "pac",
+          "label": "SEAFARERS POLITICAL ACTIVITY DONATION - SEAFARERS INTERNATIONAL UNION OF NA-AGLIW",
+          "source_url": "https://www.fec.gov/data/committee/C00004325/",
+          "api_url": "/api/v1/entities/pac%3AC00004325",
+          "metadata": {
+            "committee_id": "C00004325"
+          }
+        },
+        {
+          "id": "lobbying:27230:134269",
+          "kind": "lobbying",
+          "label": "NATIONAL ASSOCIATION OF WHOLESALER-DISTRIBUTORS",
+          "source_url": "https://lda.gov/filings/public/filing/e65f7434-9f0b-4d35-89d1-d2d0fbdbba5d/print/",
+          "api_url": "/api/v1/entities/lobbying%3A27230%3A134269",
+          "metadata": {
+            "client_id": "27230:134269"
+          }
+        },
+        {
+          "id": "pac:C00109306",
+          "kind": "pac",
+          "label": "NATIONAL ASSOCIATION OF WHOLESALER-DISTRIBUTORS POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00109306/",
+          "api_url": "/api/v1/entities/pac%3AC00109306",
+          "metadata": {
+            "committee_id": "C00109306"
+          }
+        },
+        {
+          "id": "lobbying:15942:121521",
+          "kind": "lobbying",
+          "label": "GENERAL AVIATION MANUFACTURERS ASSOCIATION",
+          "source_url": "https://lda.gov/filings/public/filing/5e79846e-bccd-4842-81da-d352d2f0aee6/print/",
+          "api_url": "/api/v1/entities/lobbying%3A15942%3A121521",
+          "metadata": {
+            "client_id": "15942:121521"
+          }
+        },
+        {
+          "id": "pac:C00014878",
+          "kind": "pac",
+          "label": "GENERAL AVIATION MANUFACTURERS ASSOCIATION POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00014878/",
+          "api_url": "/api/v1/entities/pac%3AC00014878",
+          "metadata": {
+            "committee_id": "C00014878"
+          }
+        },
+        {
+          "id": "lobbying:13051:118736",
+          "kind": "lobbying",
+          "label": "DISH NETWORK LLC",
+          "source_url": "https://lda.gov/filings/public/filing/358bc6ae-18bd-4d94-b6e6-798ea77f0e4f/print/",
+          "api_url": "/api/v1/entities/lobbying%3A13051%3A118736",
+          "metadata": {
+            "client_id": "13051:118736"
+          }
+        },
+        {
+          "id": "pac:C00330647",
+          "kind": "pac",
+          "label": "ECHOSTAR CORPORATION AND DISH NETWORK CORPORATION PAC (ECHOSTAR DISH NETWORK PAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00330647/",
+          "api_url": "/api/v1/entities/pac%3AC00330647",
+          "metadata": {
+            "committee_id": "C00330647"
+          }
+        },
+        {
+          "id": "lobbying:401107197:53913",
+          "kind": "lobbying",
+          "label": "AM GENERAL, LLC",
+          "source_url": "https://lda.gov/filings/public/filing/9f38632c-d300-4501-97c5-cbaf0e29409d/print/",
+          "api_url": "/api/v1/entities/lobbying%3A401107197%3A53913",
+          "metadata": {
+            "client_id": "401107197:53913"
+          }
+        },
+        {
+          "id": "pac:C00432856",
+          "kind": "pac",
+          "label": "AM GENERAL LLC POLITICAL ACTION COMMITTEE (AM GENERAL PAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00432856/",
+          "api_url": "/api/v1/entities/pac%3AC00432856",
+          "metadata": {
+            "committee_id": "C00432856"
+          }
+        },
+        {
+          "id": "lobbying:625:100449",
+          "kind": "lobbying",
+          "label": "AIRCRAFT OWNERS & PILOTS ASSOCIATION",
+          "source_url": "https://lda.gov/filings/public/filing/ee1de6e1-af24-409b-9627-5e96088fceed/print/",
+          "api_url": "/api/v1/entities/lobbying%3A625%3A100449",
+          "metadata": {
+            "client_id": "625:100449"
+          }
+        },
+        {
+          "id": "pac:C00131185",
+          "kind": "pac",
+          "label": "AIRCRAFT OWNERS AND PILOTS ASSOCIATION POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00131185/",
+          "api_url": "/api/v1/entities/pac%3AC00131185",
+          "metadata": {
+            "committee_id": "C00131185"
+          }
+        },
+        {
+          "id": "lobbying:19536:126362",
+          "kind": "lobbying",
+          "label": "INTEL CORPORATION",
+          "source_url": "https://lda.gov/filings/public/filing/d3c5f124-cbb7-4a36-879f-44c5b0d64634/print/",
+          "api_url": "/api/v1/entities/lobbying%3A19536%3A126362",
+          "metadata": {
+            "client_id": "19536:126362"
+          }
+        },
+        {
+          "id": "pac:C00125641",
+          "kind": "pac",
+          "label": "INTEL CORPORATION POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00125641/",
+          "api_url": "/api/v1/entities/pac%3AC00125641",
+          "metadata": {
+            "committee_id": "C00125641"
+          }
+        },
+        {
+          "id": "lobbying:19946:126453",
+          "kind": "lobbying",
+          "label": "INTERNATIONAL DAIRY FOODS ASSOCIATION",
+          "source_url": "https://lda.gov/filings/public/filing/2098e192-8380-4e4f-902f-7b9b1e335b38/print/",
+          "api_url": "/api/v1/entities/lobbying%3A19946%3A126453",
+          "metadata": {
+            "client_id": "19946:126453"
+          }
+        },
+        {
+          "id": "pac:C00128231",
+          "kind": "pac",
+          "label": "INTERNATIONAL DAIRY FOODS ASSOCIATION (IDFA) PAC",
+          "source_url": "https://www.fec.gov/data/committee/C00128231/",
+          "api_url": "/api/v1/entities/pac%3AC00128231",
+          "metadata": {
+            "committee_id": "C00128231"
+          }
+        },
+        {
+          "id": "lobbying:9578:113699",
+          "kind": "lobbying",
+          "label": "CMS ENERGY CORP",
+          "source_url": "https://lda.gov/filings/public/filing/fc556842-f762-4087-b76f-2d5db776c918/print/",
+          "api_url": "/api/v1/entities/lobbying%3A9578%3A113699",
+          "metadata": {
+            "client_id": "9578:113699"
+          }
+        },
+        {
+          "id": "pac:C00075473",
+          "kind": "pac",
+          "label": "CMS ENERGY CORPORATION EMPLOYEES FOR BETTER GOVERNMENT- FEDERAL",
+          "source_url": "https://www.fec.gov/data/committee/C00075473/",
+          "api_url": "/api/v1/entities/pac%3AC00075473",
+          "metadata": {
+            "committee_id": "C00075473"
+          }
+        },
+        {
+          "id": "lobbying:91796:174790",
+          "kind": "lobbying",
+          "label": "VANTOR PARENT INC",
+          "source_url": "https://lda.gov/filings/public/filing/e08a457b-9cca-489f-8c43-3774976861ac/print/",
+          "api_url": "/api/v1/entities/lobbying%3A91796%3A174790",
+          "metadata": {
+            "client_id": "91796:174790"
+          }
+        },
+        {
+          "id": "pac:C00370585",
+          "kind": "pac",
+          "label": "VANTOR PARENT INC. PAC (VANTOR PAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00370585/",
+          "api_url": "/api/v1/entities/pac%3AC00370585",
+          "metadata": {
+            "committee_id": "C00370585"
+          }
+        },
+        {
+          "id": "lobbying:401106907:52804",
+          "kind": "lobbying",
+          "label": "SHIFT5",
+          "source_url": "https://lda.gov/filings/public/filing/2e6610b5-65ef-4355-a7ac-18895be7f91d/print/",
+          "api_url": "/api/v1/entities/lobbying%3A401106907%3A52804",
+          "metadata": {
+            "client_id": "401106907:52804"
+          }
+        },
+        {
+          "id": "pac:C00830570",
+          "kind": "pac",
+          "label": "SHIFT5 POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00830570/",
+          "api_url": "/api/v1/entities/pac%3AC00830570",
+          "metadata": {
+            "committee_id": "C00830570"
+          }
+        },
+        {
+          "id": "lobbying:41077:150430",
+          "kind": "lobbying",
+          "label": "WESTINGHOUSE ELECTRIC COMPANY",
+          "source_url": "https://lda.gov/filings/public/filing/27b34520-3bf4-4ad7-907f-7f43b1832f89/print/",
+          "api_url": "/api/v1/entities/lobbying%3A41077%3A150430",
+          "metadata": {
+            "client_id": "41077:150430"
+          }
+        },
+        {
+          "id": "pac:C00346361",
+          "kind": "pac",
+          "label": "WESTINGHOUSE ELECTRIC COMPANY LLC PAC",
+          "source_url": "https://www.fec.gov/data/committee/C00346361/",
+          "api_url": "/api/v1/entities/pac%3AC00346361",
+          "metadata": {
+            "committee_id": "C00346361"
+          }
+        },
+        {
+          "id": "lobbying:29117:134655",
+          "kind": "lobbying",
+          "label": "NATIONAL GRID USA",
+          "source_url": "https://lda.gov/filings/public/filing/b342fcd1-d1dc-4662-87fd-9ebf3987f51e/print/",
+          "api_url": "/api/v1/entities/lobbying%3A29117%3A134655",
+          "metadata": {
+            "client_id": "29117:134655"
+          }
+        },
+        {
+          "id": "pac:C00048702",
+          "kind": "pac",
+          "label": "NATIONAL GRID USA POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00048702/",
+          "api_url": "/api/v1/entities/pac%3AC00048702",
+          "metadata": {
+            "committee_id": "C00048702"
+          }
+        },
+        {
+          "id": "lobbying:401105966:208991",
+          "kind": "lobbying",
+          "label": "SIEMENS MEDICAL SOLUTIONS USA, INC",
+          "source_url": "https://lda.gov/filings/public/filing/6dd182b6-a570-4742-ab20-756c89c867ae/print/",
+          "api_url": "/api/v1/entities/lobbying%3A401105966%3A208991",
+          "metadata": {
+            "client_id": "401105966:208991"
+          }
+        },
+        {
+          "id": "pac:C00450965",
+          "kind": "pac",
+          "label": "SIEMENS HEALTHINEERS PAC (THE EMPLOYEE FUNDED POLITICAL ACTION COMMITTEE OF SIEMENS MEDICAL SOLUTIONS USA, INC.)",
+          "source_url": "https://www.fec.gov/data/committee/C00450965/",
+          "api_url": "/api/v1/entities/pac%3AC00450965",
+          "metadata": {
+            "committee_id": "C00450965"
+          }
+        },
+        {
+          "id": "lobbying:400321512:189281",
+          "kind": "lobbying",
+          "label": "EISAI INC.",
+          "source_url": "https://lda.gov/filings/public/filing/d9d5f923-ec6e-4eeb-92ef-5eb10f1f28a7/print/",
+          "api_url": "/api/v1/entities/lobbying%3A400321512%3A189281",
+          "metadata": {
+            "client_id": "400321512:189281"
+          }
+        },
+        {
+          "id": "pac:C00429886",
+          "kind": "pac",
+          "label": "EISAI INC. PAC",
+          "source_url": "https://www.fec.gov/data/committee/C00429886/",
+          "api_url": "/api/v1/entities/pac%3AC00429886",
+          "metadata": {
+            "committee_id": "C00429886"
+          }
+        },
+        {
+          "id": "lobbying:31348:138221",
+          "kind": "lobbying",
+          "label": "PHARMACEUTICAL CARE MANAGEMENT ASSOCIATION",
+          "source_url": "https://lda.gov/filings/public/filing/0aa7b748-596b-4c9d-b55b-3ca953912cd3/print/",
+          "api_url": "/api/v1/entities/lobbying%3A31348%3A138221",
+          "metadata": {
+            "client_id": "31348:138221"
+          }
+        },
+        {
+          "id": "pac:C00388819",
+          "kind": "pac",
+          "label": "PHARMACY BENEFITS ALLIANCE, INC. POLITICAL ACTION COMMITTEE (PBA PAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00388819/",
+          "api_url": "/api/v1/entities/pac%3AC00388819",
+          "metadata": {
+            "committee_id": "C00388819"
+          }
+        },
+        {
+          "id": "lobbying:3402:103659",
+          "kind": "lobbying",
+          "label": "AMERICAN SOCIETY OF CATARACT & REFRACTIVE SURGERY",
+          "source_url": "https://lda.gov/filings/public/filing/ea29bff6-1ad3-46a6-8bf3-6c71b9c675aa/print/",
+          "api_url": "/api/v1/entities/lobbying%3A3402%3A103659",
+          "metadata": {
+            "client_id": "3402:103659"
+          }
+        },
+        {
+          "id": "pac:C00171504",
+          "kind": "pac",
+          "label": "EYEPAC POLITICAL ACTION COMMITTEE FOR AMERICAN SOCIETY OF CATARACT AND REFRACTIVE SURGERY",
+          "source_url": "https://www.fec.gov/data/committee/C00171504/",
+          "api_url": "/api/v1/entities/pac%3AC00171504",
+          "metadata": {
+            "committee_id": "C00171504"
+          }
+        },
+        {
+          "id": "lobbying:26672:134215",
+          "kind": "lobbying",
+          "label": "NATIONAL ASSOCIATION OF CHAIN DRUG STORES",
+          "source_url": "https://lda.gov/filings/public/filing/5e005964-08dd-42a8-8c3b-09786f3d8541/print/",
+          "api_url": "/api/v1/entities/lobbying%3A26672%3A134215",
+          "metadata": {
+            "client_id": "26672:134215"
+          }
+        },
+        {
+          "id": "pac:C00022368",
+          "kind": "pac",
+          "label": "NATIONAL ASSOCIATION OF CHAIN DRUG STORES, INC. POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00022368/",
+          "api_url": "/api/v1/entities/pac%3AC00022368",
+          "metadata": {
+            "committee_id": "C00022368"
+          }
+        },
+        {
+          "id": "lobbying:32021:139582",
+          "kind": "lobbying",
+          "label": "PPG INDUSTRIES, INC",
+          "source_url": "https://lda.gov/filings/public/filing/5074de59-cca3-4f29-9e2b-2b15d387f1e4/print/",
+          "api_url": "/api/v1/entities/lobbying%3A32021%3A139582",
+          "metadata": {
+            "client_id": "32021:139582"
+          }
+        },
+        {
+          "id": "pac:C00034298",
+          "kind": "pac",
+          "label": "PPG INDUSTRIES INC. PAC",
+          "source_url": "https://www.fec.gov/data/committee/C00034298/",
+          "api_url": "/api/v1/entities/pac%3AC00034298",
+          "metadata": {
+            "committee_id": "C00034298"
+          }
+        },
+        {
+          "id": "lobbying:401104295:201337",
+          "kind": "lobbying",
+          "label": "TENABLE INC",
+          "source_url": "https://lda.gov/filings/public/filing/fee7fffb-e00a-4311-b596-8e0648667cd7/print/",
+          "api_url": "/api/v1/entities/lobbying%3A401104295%3A201337",
+          "metadata": {
+            "client_id": "401104295:201337"
+          }
+        },
+        {
+          "id": "pac:C00718056",
+          "kind": "pac",
+          "label": "TENABLE, INC. POLITICAL ACTION COMMITTEE (TENABLE PAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00718056/",
+          "api_url": "/api/v1/entities/pac%3AC00718056",
+          "metadata": {
+            "committee_id": "C00718056"
+          }
+        },
+        {
+          "id": "lobbying:401107286:54246",
+          "kind": "lobbying",
+          "label": "HERMEUS CORP.",
+          "source_url": "https://lda.gov/filings/public/filing/f51ca464-d466-4009-9afa-830c8d732744/print/",
+          "api_url": "/api/v1/entities/lobbying%3A401107286%3A54246",
+          "metadata": {
+            "client_id": "401107286:54246"
+          }
+        },
+        {
+          "id": "pac:C00823575",
+          "kind": "pac",
+          "label": "HERMEUS CORPORATION PAC",
+          "source_url": "https://www.fec.gov/data/committee/C00823575/",
+          "api_url": "/api/v1/entities/pac%3AC00823575",
+          "metadata": {
+            "committee_id": "C00823575"
+          }
+        },
+        {
+          "id": "lobbying:300594:180404",
+          "kind": "lobbying",
+          "label": "THE GEO GROUP, INC.",
+          "source_url": "https://lda.gov/filings/public/filing/e5f2f757-63d7-476c-9e8b-ff0fb0dd61b0/print/",
+          "api_url": "/api/v1/entities/lobbying%3A300594%3A180404",
+          "metadata": {
+            "client_id": "300594:180404"
+          }
+        },
+        {
+          "id": "pac:C00382150",
+          "kind": "pac",
+          "label": "THE GEO GROUP, INC. POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00382150/",
+          "api_url": "/api/v1/entities/pac%3AC00382150",
+          "metadata": {
+            "committee_id": "C00382150"
+          }
+        },
+        {
+          "id": "lobbying:401105257:205607",
+          "kind": "lobbying",
+          "label": "HAWKEYE 360 INC.",
+          "source_url": "https://lda.gov/filings/public/filing/ac604522-dad0-4742-80b4-99f4392c6ef8/print/",
+          "api_url": "/api/v1/entities/lobbying%3A401105257%3A205607",
+          "metadata": {
+            "client_id": "401105257:205607"
+          }
+        },
+        {
+          "id": "pac:C00737114",
+          "kind": "pac",
+          "label": "HAWKEYE 360 EMPLOYEE ACTION FUND",
+          "source_url": "https://www.fec.gov/data/committee/C00737114/",
+          "api_url": "/api/v1/entities/pac%3AC00737114",
+          "metadata": {
+            "committee_id": "C00737114"
+          }
+        },
+        {
+          "id": "lobbying:304931:181344",
+          "kind": "lobbying",
+          "label": "EMERGENT BIOSOLUTIONS INC",
+          "source_url": "https://lda.gov/filings/public/filing/de89b2f0-8a99-417f-a068-d02e9ba4744c/print/",
+          "api_url": "/api/v1/entities/lobbying%3A304931%3A181344",
+          "metadata": {
+            "client_id": "304931:181344"
+          }
+        },
+        {
+          "id": "pac:C00380303",
+          "kind": "pac",
+          "label": "EMERGENT BIOSOLUTIONS INC. EMPLOYEES PAC",
+          "source_url": "https://www.fec.gov/data/committee/C00380303/",
+          "api_url": "/api/v1/entities/pac%3AC00380303",
+          "metadata": {
+            "committee_id": "C00380303"
+          }
+        },
+        {
+          "id": "lobbying:1513:102624",
+          "kind": "lobbying",
+          "label": "AMERICAN ASSOCIATION OF AIRPORT EXECUTIVES",
+          "source_url": "https://lda.gov/filings/public/filing/a1d9e901-6f9d-4995-83fb-669a86919f34/print/",
+          "api_url": "/api/v1/entities/lobbying%3A1513%3A102624",
+          "metadata": {
+            "client_id": "1513:102624"
+          }
+        },
+        {
+          "id": "pac:C00176727",
+          "kind": "pac",
+          "label": "AMERICAN ASSOCIATION OF AIRPORT EXECUTIVES",
+          "source_url": "https://www.fec.gov/data/committee/C00176727/",
+          "api_url": "/api/v1/entities/pac%3AC00176727",
+          "metadata": {
+            "committee_id": "C00176727"
+          }
+        },
+        {
+          "id": "lobbying:401109422:66008",
+          "kind": "lobbying",
+          "label": "CORE NATURAL RESOURCES, INC.",
+          "source_url": "https://lda.gov/filings/public/filing/dd76030d-2c73-470c-8c81-559291b126ec/print/",
+          "api_url": "/api/v1/entities/lobbying%3A401109422%3A66008",
+          "metadata": {
+            "client_id": "401109422:66008"
+          }
+        },
+        {
+          "id": "pac:C00279331",
+          "kind": "pac",
+          "label": "CORE NATURAL RESOURCES, INC. (CORE PAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00279331/",
+          "api_url": "/api/v1/entities/pac%3AC00279331",
+          "metadata": {
+            "committee_id": "C00279331"
+          }
+        },
+        {
+          "id": "lobbying:401107898:57334",
+          "kind": "lobbying",
+          "label": "BRIDGEBIO PHARMA, INC.",
+          "source_url": "https://lda.gov/filings/public/filing/9187f107-ea43-4668-b9a5-0b3ab4cc6f69/print/",
+          "api_url": "/api/v1/entities/lobbying%3A401107898%3A57334",
+          "metadata": {
+            "client_id": "401107898:57334"
+          }
+        },
+        {
+          "id": "pac:C00943522",
+          "kind": "pac",
+          "label": "BRIDGEBIO PHARMA INC. PAC (BRIDGEBIOPAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00943522/",
+          "api_url": "/api/v1/entities/pac%3AC00943522",
+          "metadata": {
+            "committee_id": "C00943522"
+          }
+        },
+        {
+          "id": "lobbying:27467:134297",
+          "kind": "lobbying",
+          "label": "NATIONAL COMMITTEE TO PRESERVE SOCIAL SECURITY AND MEDICARE",
+          "source_url": "https://lda.gov/filings/public/filing/c65065bd-61b6-4ce1-b581-0b81de8c222b/print/",
+          "api_url": "/api/v1/entities/lobbying%3A27467%3A134297",
+          "metadata": {
+            "client_id": "27467:134297"
+          }
+        },
+        {
+          "id": "pac:C00172296",
+          "kind": "pac",
+          "label": "NATIONAL COMMITTEE TO PRESERVE SOCIAL SECURITY & MEDICARE PAC",
+          "source_url": "https://www.fec.gov/data/committee/C00172296/",
+          "api_url": "/api/v1/entities/pac%3AC00172296",
+          "metadata": {
+            "committee_id": "C00172296"
+          }
+        },
+        {
+          "id": "lobbying:27024:134245",
+          "kind": "lobbying",
+          "label": "NATIONAL ASSOCIATION OF PROFESSIONAL INSURANCE AGENTS",
+          "source_url": "https://lda.gov/filings/public/filing/e71b1040-79a5-4577-aa05-13511dc2695d/print/",
+          "api_url": "/api/v1/entities/lobbying%3A27024%3A134245",
+          "metadata": {
+            "client_id": "27024:134245"
+          }
+        },
+        {
+          "id": "pac:C00004994",
+          "kind": "pac",
+          "label": "NATIONAL ASSOCIATION OF PROFESSIONAL INSURANCE AGENTS POLITICAL ACTION COMMITTEE (PIAPAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00004994/",
+          "api_url": "/api/v1/entities/pac%3AC00004994",
+          "metadata": {
+            "committee_id": "C00004994"
+          }
+        },
+        {
+          "id": "lobbying:313098:184073",
+          "kind": "lobbying",
+          "label": "INDEPENDENT PHARMACY COOPERATIVE",
+          "source_url": "https://lda.gov/filings/public/filing/c5f7002f-150a-41c2-bcb6-e390fa50604f/print/",
+          "api_url": "/api/v1/entities/lobbying%3A313098%3A184073",
+          "metadata": {
+            "client_id": "313098:184073"
+          }
+        },
+        {
+          "id": "pac:C00508309",
+          "kind": "pac",
+          "label": "INDEPENDENT PHARMACY COOPERATIVE PAC ('IPC PAC')",
+          "source_url": "https://www.fec.gov/data/committee/C00508309/",
+          "api_url": "/api/v1/entities/pac%3AC00508309",
+          "metadata": {
+            "committee_id": "C00508309"
+          }
+        },
+        {
+          "id": "lobbying:401106088:210351",
+          "kind": "lobbying",
+          "label": "AXIOM SPACE, INC.",
+          "source_url": "https://lda.gov/filings/public/filing/e186faef-0a79-4d10-85bc-fa9a6ea8c68b/print/",
+          "api_url": "/api/v1/entities/lobbying%3A401106088%3A210351",
+          "metadata": {
+            "client_id": "401106088:210351"
+          }
+        },
+        {
+          "id": "pac:C00839993",
+          "kind": "pac",
+          "label": "AXIOM SPACE POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00839993/",
+          "api_url": "/api/v1/entities/pac%3AC00839993",
+          "metadata": {
+            "committee_id": "C00839993"
+          }
+        },
+        {
+          "id": "lobbying:78697:170357",
+          "kind": "lobbying",
+          "label": "VIASAT INC",
+          "source_url": "https://lda.gov/filings/public/filing/eed19d68-ae8c-475a-a6db-7dce6cea6661/print/",
+          "api_url": "/api/v1/entities/lobbying%3A78697%3A170357",
+          "metadata": {
+            "client_id": "78697:170357"
+          }
+        },
+        {
+          "id": "pac:C00836437",
+          "kind": "pac",
+          "label": "VIASAT, INC. POLITICAL ACTION COMMITTEE ('VIASAT PAC')",
+          "source_url": "https://www.fec.gov/data/committee/C00836437/",
+          "api_url": "/api/v1/entities/pac%3AC00836437",
+          "metadata": {
+            "committee_id": "C00836437"
+          }
+        },
+        {
+          "id": "lobbying:400426040:190618",
+          "kind": "lobbying",
+          "label": "MEDICAID HEALTH PLANS OF AMERICA",
+          "source_url": "https://lda.gov/filings/public/filing/3675f03a-54eb-4661-b43a-4edda01a5775/print/",
+          "api_url": "/api/v1/entities/lobbying%3A400426040%3A190618",
+          "metadata": {
+            "client_id": "400426040:190618"
+          }
+        },
+        {
+          "id": "pac:C00475426",
+          "kind": "pac",
+          "label": "MEDICAID HEALTH PLANS OF AMERICA POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00475426/",
+          "api_url": "/api/v1/entities/pac%3AC00475426",
+          "metadata": {
+            "committee_id": "C00475426"
+          }
+        },
+        {
+          "id": "lobbying:401107023:53079",
+          "kind": "lobbying",
+          "label": "RELIABLE ROBOTICS CORPORATION",
+          "source_url": "https://lda.gov/filings/public/filing/19f9dafa-671a-4d10-b58a-d8b60adfbdca/print/",
+          "api_url": "/api/v1/entities/lobbying%3A401107023%3A53079",
+          "metadata": {
+            "client_id": "401107023:53079"
+          }
+        },
+        {
+          "id": "pac:C00841858",
+          "kind": "pac",
+          "label": "RELIABLE ROBOTICS CORPORATION POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00841858/",
+          "api_url": "/api/v1/entities/pac%3AC00841858",
+          "metadata": {
+            "committee_id": "C00841858"
+          }
+        },
+        {
+          "id": "lobbying:401104446:201855",
+          "kind": "lobbying",
+          "label": "AIRBNB, INC.",
+          "source_url": "https://lda.gov/filings/public/filing/deb1c381-7853-4ac3-8d0a-71ffaf3ba823/print/",
+          "api_url": "/api/v1/entities/lobbying%3A401104446%3A201855",
+          "metadata": {
+            "client_id": "401104446:201855"
+          }
+        },
+        {
+          "id": "pac:C00731000",
+          "kind": "pac",
+          "label": "AIRBNB INC. PAC (AIRBNB PAC)",
+          "source_url": "https://www.fec.gov/data/committee/C00731000/",
+          "api_url": "/api/v1/entities/pac%3AC00731000",
+          "metadata": {
+            "committee_id": "C00731000"
+          }
+        },
+        {
+          "id": "lobbying:401107346:58329",
+          "kind": "lobbying",
+          "label": "OKLO INC.",
+          "source_url": "https://lda.gov/filings/public/filing/eb4d31e8-9938-46f9-ad4d-e14148deef65/print/",
+          "api_url": "/api/v1/entities/lobbying%3A401107346%3A58329",
+          "metadata": {
+            "client_id": "401107346:58329"
+          }
+        },
+        {
+          "id": "pac:C00897785",
+          "kind": "pac",
+          "label": "OKLO INC. POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00897785/",
+          "api_url": "/api/v1/entities/pac%3AC00897785",
+          "metadata": {
+            "committee_id": "C00897785"
+          }
+        },
+        {
+          "id": "lobbying:1488:102622",
+          "kind": "lobbying",
+          "label": "AMERICAN ASSOCIATION FOR MARRIAGE AND FAMILY THERAPY",
+          "source_url": "https://lda.gov/filings/public/filing/f52fce7f-7e7a-4201-92d1-66eeb84b26a9/print/",
+          "api_url": "/api/v1/entities/lobbying%3A1488%3A102622",
+          "metadata": {
+            "client_id": "1488:102622"
+          }
+        },
+        {
+          "id": "pac:C00198259",
+          "kind": "pac",
+          "label": "AMERICAN ASSN. FOR MARRIAGE & FAMILY THERAPY COMM. ADVNCMNT OF MARITAL & FAMILY THERAPY",
+          "source_url": "https://www.fec.gov/data/committee/C00198259/",
+          "api_url": "/api/v1/entities/pac%3AC00198259",
+          "metadata": {
+            "committee_id": "C00198259"
+          }
+        },
+        {
+          "id": "lobbying:401107684:56436",
+          "kind": "lobbying",
+          "label": "FRIENDS OF THE EARTH (ACTION), INC.",
+          "source_url": "https://lda.gov/filings/public/filing/c2a9fd6a-e70f-4152-902e-835dc77273ba/print/",
+          "api_url": "/api/v1/entities/lobbying%3A401107684%3A56436",
+          "metadata": {
+            "client_id": "401107684:56436"
+          }
+        },
+        {
+          "id": "pac:C00141044",
+          "kind": "pac",
+          "label": "FRIENDS OF THE EARTH ACTION POLITICAL ACTION COMMITTEE",
+          "source_url": "https://www.fec.gov/data/committee/C00141044/",
+          "api_url": "/api/v1/entities/pac%3AC00141044",
+          "metadata": {
+            "committee_id": "C00141044"
+          }
+        },
+        {
+          "id": "lobbying:17192:122795",
+          "kind": "lobbying",
+          "label": "GUN OWNERS OF AMERICA INC",
+          "source_url": "https://lda.gov/filings/public/filing/dd460f25-d5cd-4766-a5cb-b541a12c4ba9/print/",
+          "api_url": "/api/v1/entities/lobbying%3A17192%3A122795",
+          "metadata": {
+            "client_id": "17192:122795"
+          }
+        },
+        {
+          "id": "pac:C00278101",
+          "kind": "pac",
+          "label": "GUN OWNERS OF AMERICA, INC. POLITICAL VICTORY FUND",
+          "source_url": "https://www.fec.gov/data/committee/C00278101/",
+          "api_url": "/api/v1/entities/pac%3AC00278101",
+          "metadata": {
+            "committee_id": "C00278101"
+          }
+        },
+        {
+          "id": "lobbying:18672:125818",
+          "kind": "lobbying",
+          "label": "HOSPITAL & HEALTHSYSTEM ASSOCIATION OF PENNSYLVANIA",
+          "source_url": "https://lda.gov/filings/public/filing/f4d891f2-f548-4372-845f-7fd5f8447451/print/",
+          "api_url": "/api/v1/entities/lobbying%3A18672%3A125818",
+          "metadata": {
+            "client_id": "18672:125818"
+          }
+        },
+        {
+          "id": "pac:C00128082",
+          "kind": "pac",
+          "label": "C00128082",
+          "source_url": "https://www.fec.gov/data/committee/C00128082/",
+          "api_url": "/api/v1/entities/pac%3AC00128082",
+          "metadata": {
+            "committee_id": "C00128082"
+          }
+        },
+        {
+          "id": "lobbying:46701:154287",
+          "kind": "lobbying",
+          "label": "CENTRUS ENERGY CORP",
+          "source_url": "https://lda.gov/filings/public/filing/fd72a7a1-3a25-4c24-b3cd-759014663239/print/",
+          "api_url": "/api/v1/entities/lobbying%3A46701%3A154287",
+          "metadata": {
+            "client_id": "46701:154287"
+          }
+        },
+        {
+          "id": "pac:C00355719",
+          "kind": "pac",
+          "label": "C00355719",
+          "source_url": "https://www.fec.gov/data/committee/C00355719/",
+          "api_url": "/api/v1/entities/pac%3AC00355719",
+          "metadata": {
+            "committee_id": "C00355719"
+          }
+        },
+        {
+          "id": "pac:C00528455",
+          "kind": "pac",
+          "label": "C00528455",
+          "source_url": "https://www.fec.gov/data/committee/C00528455/",
+          "api_url": "/api/v1/entities/pac%3AC00528455",
+          "metadata": {
+            "committee_id": "C00528455"
+          }
+        },
+        {
+          "id": "lobbying:400535602:192670",
+          "kind": "lobbying",
+          "label": "CENTER FOR COMMUNITY CHANGE ACTION",
+          "source_url": "https://lda.gov/filings/public/filing/84a8bdb6-12d2-422e-b81b-54df6b29e72c/print/",
+          "api_url": "/api/v1/entities/lobbying%3A400535602%3A192670",
+          "metadata": {
+            "client_id": "400535602:192670"
+          }
+        },
+        {
+          "id": "pac:C00612820",
+          "kind": "pac",
+          "label": "C00612820",
+          "source_url": "https://www.fec.gov/data/committee/C00612820/",
+          "api_url": "/api/v1/entities/pac%3AC00612820",
+          "metadata": {
+            "committee_id": "C00612820"
+          }
+        },
+        {
+          "id": "lobbying:28708:134581",
+          "kind": "lobbying",
+          "label": "NATIONAL TREASURY EMPLOYEES UNION",
+          "source_url": "https://lda.gov/filings/public/filing/b8503e70-7c7e-4453-b117-77b3cc4e9850/print/",
+          "api_url": "/api/v1/entities/lobbying%3A28708%3A134581",
+          "metadata": {
+            "client_id": "28708:134581"
+          }
+        },
+        {
+          "id": "pac:C00623355",
+          "kind": "pac",
+          "label": "C00623355",
+          "source_url": "https://www.fec.gov/data/committee/C00623355/",
+          "api_url": "/api/v1/entities/pac%3AC00623355",
+          "metadata": {
+            "committee_id": "C00623355"
+          }
+        },
+        {
+          "id": "lobbying:28550:134547",
+          "kind": "lobbying",
+          "label": "NATIONAL SMALL BUSINESS ASSOCIATION",
+          "source_url": "https://lda.gov/filings/public/filing/fdd7c9ef-6184-4f67-92b1-03e7becf92f8/print/",
+          "api_url": "/api/v1/entities/lobbying%3A28550%3A134547",
+          "metadata": {
+            "client_id": "28550:134547"
+          }
+        },
+        {
+          "id": "pac:C00946947",
+          "kind": "pac",
+          "label": "C00946947",
+          "source_url": "https://www.fec.gov/data/committee/C00946947/",
+          "api_url": "/api/v1/entities/pac%3AC00946947",
+          "metadata": {
+            "committee_id": "C00946947"
+          }
+        },
+        {
+          "id": "lobbying:401106566:51652",
+          "kind": "lobbying",
+          "label": "ADVOCATES FOR COMMUNITY HEALTH",
+          "source_url": "https://lda.gov/filings/public/filing/810b1c05-347a-4ef5-bbae-4ef784d023ed/print/",
+          "api_url": "/api/v1/entities/lobbying%3A401106566%3A51652",
+          "metadata": {
+            "client_id": "401106566:51652"
+          }
+        },
+        {
+          "id": "pac:C00949461",
+          "kind": "pac",
+          "label": "C00949461",
+          "source_url": "https://www.fec.gov/data/committee/C00949461/",
+          "api_url": "/api/v1/entities/pac%3AC00949461",
+          "metadata": {
+            "committee_id": "C00949461"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "edge_id": "sponsored:C001053->119-hr-1968",
+          "source": "member:C001053",
+          "target": "bill:119-hr-1968",
+          "type": "SPONSORED",
+          "state": "verified",
+          "connection_what": "Rep. Cole, Tom [R-OK-4] sponsored 119-HR-1968",
+          "connection_when": "2025-03-10",
+          "source_url": "https://www.congress.gov/bill/119th-congress/house-bill/1968",
+          "conclusion_scope": "Documents legislative sponsorship recorded in GPO BILLSTATUS.",
+          "attributes": {
+            "role": "sponsor",
+            "withdrawal_date": null
+          }
+        },
+        {
+          "edge_id": "lda-bill:6597:108802->119-hr-1968",
+          "source": "lobbying:6597:108802",
+          "target": "bill:119-hr-1968",
+          "type": "NAMED_IN_LD2",
+          "state": "verified",
+          "connection_what": "BOEING COMPANY named 119-HR-1968 in 1 LDA filing(s)",
+          "connection_when": "2025–2026 LDA filings",
+          "source_url": "https://lda.gov/filings/public/filing/c3db01f8-831f-4ed4-b55e-5667fe3c3d42/print/",
+          "conclusion_scope": "Documents only that the lobbying filing referenced this bill; does not establish support, opposition, or direct contact.",
+          "attributes": {
+            "filings": 1,
+            "filing_uuid": "c3db01f8-831f-4ed4-b55e-5667fe3c3d42"
+          }
+        },
+        {
+          "edge_id": "lda-pac-link:6597:108802->C00142711",
+          "source": "lobbying:6597:108802",
+          "target": "pac:C00142711",
+          "type": "LINKED_PAC",
+          "state": "verified",
+          "connection_what": "Reviewed crosswalk links lobbying client BOEING COMPANY to THE BOEING COMPANY PAC",
+          "connection_when": "Reviewed LD-203 / FEC crosswalk",
+          "source_url": "https://lda.gov/filings/public/filing/a431ca69-585b-4c37-89f7-0b0816e21cf7/print/",
+          "conclusion_scope": "Documents a reviewed organization-to-PAC identity link; PAC giving totals ($1,536,000 across 289 voters) do not prove causation.",
+          "attributes": {
+            "review_class": "A_LD203_PACNAME",
+            "ld203_filing_uuid": "a431ca69-585b-4c37-89f7-0b0816e21cf7",
+            "voter_gifts_total_usd": "1536000",
+            "voters_reached": 289
+          }
+        },
+        {
+          "edge_id": "lda-bill:2571:103572->119-hr-1968",
+          "source": "lobbying:2571:103572",
+          "target": "bill:119-hr-1968",
+          "type": "NAMED_IN_LD2",
+          "state": "verified",
+          "connection_what": "AMERICAN HOSPITAL ASSOCIATION named 119-HR-1968 in 1 LDA filing(s)",
+          "connection_when": "2025–2026 LDA filings",
+          "source_url": "https://lda.gov/filings/public/filing/47352550-69dd-409a-b2a8-6959f1dc7782/print/",
+          "conclusion_scope": "Documents only that the lobbying filing referenced this bill; does not establish support, opposition, or direct contact.",
+          "attributes": {
+            "filings": 1,
+            "filing_uuid": "47352550-69dd-409a-b2a8-6959f1dc7782"
+          }
+        },
+        {
+          "edge_id": "lda-pac-link:2571:103572->C00106146",
+          "source": "lobbying:2571:103572",
+          "target": "pac:C00106146",
+          "type": "LINKED_PAC",
+          "state": "verified",
+          "connection_what": "Reviewed crosswalk links lobbying client AMERICAN HOSPITAL ASSOCIATION to AMERICAN HOSPITAL ASSOCIATION PAC",
+          "connection_when": "Reviewed LD-203 / FEC crosswalk",
+          "source_url": "https://lda.gov/filings/public/filing/628c181e-46e0-413b-9061-d913e938f16d/print/",
+          "conclusion_scope": "Documents a reviewed organization-to-PAC identity link; PAC giving totals ($1,467,000 across 306 voters) do not prove causation.",
+          "attributes": {
+            "review_class": "A_LD203_PACNAME",
+            "ld203_filing_uuid": "628c181e-46e0-413b-9061-d913e938f16d",
+            "voter_gifts_total_usd": "1467000",
+            "voters_reached": 306
+          }
+        },
+        {
+          "edge_id": "lda-bill:29551:134733->119-hr-1968",
+          "source": "lobbying:29551:134733",
+          "target": "bill:119-hr-1968",
+          "type": "NAMED_IN_LD2",
+          "state": "verified",
+          "connection_what": "NORTHROP GRUMMAN CORPORATION named 119-HR-1968 in 1 LDA filing(s)",
+          "connection_when": "2025–2026 LDA filings",
+          "source_url": "https://lda.gov/filings/public/filing/3a6075eb-188c-4a55-8d78-29996e27c70a/print/",
+          "conclusion_scope": "Documents only that the lobbying filing referenced this bill; does not establish support, opposition, or direct contact.",
+          "attributes": {
+            "filings": 1,
+            "filing_uuid": "3a6075eb-188c-4a55-8d78-29996e27c70a"
+          }
+        },
+        {
+          "edge_id": "lda-pac-link:29551:134733->C00088591",
+          "source": "lobbying:29551:134733",
+          "target": "pac:C00088591",
+          "type": "LINKED_PAC",
+          "state": "verified",
+          "connection_what": "Reviewed crosswalk links lobbying client NORTHROP GRUMMAN CORPORATION to EMPLOYEES OF NORTHROP GRUMMAN CORPORATION PAC",
+          "connection_when": "Reviewed LD-203 / FEC crosswalk",
+          "source_url": "https://lda.gov/filings/public/filing/d921f069-40a2-4e02-8e8d-655dc530aebb/print/",
+          "conclusion_scope": "Documents a reviewed organization-to-PAC identity link; PAC giving totals ($1,406,500 across 212 voters) do not prove causation.",
+          "attributes": {
+            "review_class": "A_LD203_PACNAME",
+            "ld203_filing_uuid": "d921f069-40a2-4e02-8e8d-655dc530aebb",
+            "voter_gifts_total_usd": "1406500",
+            "voters_reached": 212
+          }
+        },
+        {
+          "edge_id": "lda-bill:19753:126397->119-hr-1968",
+          "source": "lobbying:19753:126397",
+          "target": "bill:119-hr-1968",
+          "type": "NAMED_IN_LD2",
+          "state": "verified",
+          "connection_what": "INTERNATIONAL ASSOCIATION OF FIRE FIGHTERS named 119-HR-1968 in 1 LDA filing(s)",
+          "connection_when": "2025–2026 LDA filings",
+          "source_url": "https://lda.gov/filings/public/filing/84aa7af0-e4f7-4451-9c61-3cf8b0c52bf6/print/",
+          "conclusion_scope": "Documents only that the lobbying filing referenced this bill; does not establish support, opposition, or direct contact.",
+          "attributes": {
+            "filings": 1,
+            "filing_uuid": "84aa7af0-e4f7-4451-9c61-3cf8b0c52bf6"
+          }
+        },
+        {
+          "edge_id": "lda-pac-link:19753:126397->C00029447",
+          "source": "lobbying:19753:126397",
+          "target": "pac:C00029447",
+          "type": "LINKED_PAC",
+          "state": "verified",
+          "connection_what": "Reviewed crosswalk links lobbying client INTERNATIONAL ASSOCIATION OF FIRE FIGHTERS to INTERNATIONAL ASSOCIATION OF FIREFIGHTERS INTERESTED IN REGISTRATION AND EDUCATION PAC",
+          "connection_when": "Reviewed LD-203 / FEC crosswalk",
+          "source_url": "https://lda.gov/filings/public/filing/e706b6c3-eacd-46fa-a48b-c47154436e65/print/",
+          "conclusion_scope": "Documents a reviewed organization-to-PAC identity link; PAC giving totals ($1,399,500 across 279 voters) do not prove causation.",
+          "attributes": {
+            "review_class": "A_LD203_ALIAS_REVIEWED",
+            "ld203_filing_uuid": "e706b6c3-eacd-46fa-a48b-c47154436e65",
+            "voter_gifts_total_usd": "1399500",
+            "voters_reached": 279
+          }
+        },
+        {
+          "edge_id": "lda-bill:15986:121529->119-hr-1968",
+          "source": "lobbying:15986:121529",
+          "target": "bill:119-hr-1968",
+          "type": "NAMED_IN_LD2",
+          "state": "verified",
+          "connection_what": "GENERAL DYNAMICS CORP named 119-HR-1968 in 2 LDA filing(s)",
+          "connection_when": "2025–2026 LDA filings",
+          "source_url": "https://lda.gov/filings/public/filing/ae05499b-f40b-4dea-8ee5-8cdb8e2678c3/print/",
+          "conclusion_scope": "Documents only that the lobbying filing referenced this bill; does not establish support, opposition, or direct contact.",
+          "attributes": {
+            "filings": 2,
+            "filing_uuid": "ae05499b-f40b-4dea-8ee5-8cdb8e2678c3"
+          }
+        },
+        {
+          "edge_id": "lda-pac-link:15986:121529->C00078451",
+          "source": "lobbying:15986:121529",
+          "target": "pac:C00078451",
+          "type": "LINKED_PAC",
+          "state": "verified",
+          "connection_what": "Reviewed crosswalk links lobbying client GENERAL DYNAMICS CORP to GENERAL DYNAMICS CORPORATION POLITICAL ACTION COMMITTEE (GENERAL DYNAMICS EMPLOYEE PAC)",
+          "connection_when": "Reviewed LD-203 / FEC crosswalk",
+          "source_url": "https://lda.gov/filings/public/filing/ef95475b-1278-441d-a980-e22a9a780f1e/print/",
+          "conclusion_scope": "Documents a reviewed organization-to-PAC identity link; PAC giving totals ($1,388,700 across 270 voters) do not prove causation.",
+          "attributes": {
+            "review_class": "A_LD203_PACNAME",
+            "ld203_filing_uuid": "ef95475b-1278-441d-a980-e22a9a780f1e",
+            "voter_gifts_total_usd": "1388700",
+            "voters_reached": 270
+          }
+        },
+        {
+          "edge_id": "lda-bill:23031:129850->119-hr-1968",
+          "source": "lobbying:23031:129850",
+          "target": "bill:119-hr-1968",
+          "type": "NAMED_IN_LD2",
+          "state": "verified",
+          "connection_what": "LOCKHEED MARTIN CORPORATION named 119-HR-1968 in 2 LDA filing(s)",
+          "connection_when": "2025–2026 LDA filings",
+          "source_url": "https://lda.gov/filings/public/filing/da51cbb5-4500-4d04-b4cf-a35d9a622ac4/print/",
+          "conclusion_scope": "Documents only that the lobbying filing referenced this bill; does not establish support, opposition, or direct contact.",
+          "attributes": {
+            "filings": 2,
+            "filing_uuid": "da51cbb5-4500-4d04-b4cf-a35d9a622ac4"
+          }
+        },
+        {
+          "edge_id": "lda-pac-link:23031:129850->C00303024",
+          "source": "lobbying:23031:129850",
+          "target": "pac:C00303024",
+          "type": "LINKED_PAC",
+          "state": "verified",
+          "connection_what": "Reviewed crosswalk links lobbying client LOCKHEED MARTIN CORPORATION to LOCKHEED MARTIN CORPORATION EMPLOYEES' POLITICAL ACTION COMMITTEE",
+          "connection_when": "Reviewed LD-203 / FEC crosswalk",
+          "source_url": "https://lda.gov/filings/public/filing/823e8b2a-5e7c-497f-9ddc-1a2a0e309727/print/",
+          "conclusion_scope": "Documents a reviewed organization-to-PAC identity link; PAC giving totals ($1,332,500 across 305 voters) do not prove causation.",
+          "attributes": {
+            "review_class": "A_LD203_PACNAME",
+            "ld203_filing_uuid": "823e8b2a-5e7c-497f-9ddc-1a2a0e309727",
+            "voter_gifts_total_usd": "1332500",
+            "voters_reached": 305
+          }
+        },
+        {
+          "edge_id": "lda-bill:19228:126316->119-hr-1968",
+          "source": "lobbying:19228:126316",
+          "target": "bill:119-hr-1968",
+          "type": "NAMED_IN_LD2",
+          "state": "verified",
+          "connection_what": "INDEPENDENT INSURANCE AGENTS & BROKERS OF AMERICA named 119-HR-1968 in 1 LDA filing(s)",
+          "connection_when": "2025–2026 LDA filings",
+          "source_url": "https://lda.gov/filings/public/filing/f9d1b653-80a9-471c-bb13-7032058e640b/print/",
+          "conclusion_scope": "Documents only that the lobbying filing referenced this bill; does not establish support, opposition, or direct contact.",
+          "attributes": {
+            "filings": 1,
+            "filing_uuid": "f9d1b653-80a9-471c-bb13-7032058e640b"
+          }
+        },
+        {
+          "edge_id": "lda-pac-link:19228:126316->C00022343",
+          "source": "lobbying:19228:126316",
+          "target": "pac:C00022343",
+          "type": "LINKED_PAC",
+          "state": "verified",
+          "connection_what": "Reviewed crosswalk links lobbying client INDEPENDENT INSURANCE AGENTS & BROKERS OF AMERICA to INDEPENDENT INSURANCE AGENTS & BROKERS OF AMERICA, INC. POLITICAL ACTION COMMITTEE (INSURPAC)",
+          "connection_when": "Reviewed LD-203 / FEC crosswalk",
+          "source_url": "https://lda.gov/filings/public/filing/bfb31748-1130-4cfc-b8f2-2b6fb4f4238e/print/",
+          "conclusion_scope": "Documents a reviewed organization-to-PAC identity link; PAC giving totals ($1,253,000 across 225 voters) do not prove causation.",
+          "attributes": {
+            "review_class": "A_LD203_PACNAME",
+            "ld203_filing_uuid": "bfb31748-1130-4cfc-b8f2-2b6fb4f4238e",
+            "voter_gifts_total_usd": "1253000",
+            "voters_reached": 225
+          }
+        },
+        {
+          "edge_id": "lda-bill:6484:108773->119-hr-1968",
+          "source": "lobbying:6484:108773",
+          "target": "bill:119-hr-1968",
+          "type": "NAMED_IN_LD2",
+          "state": "verified",
+          "connection_what": "ELEVANCE HEALTH, INC. named 119-HR-1968 in 4 LDA filing(s)",
+          "connection_when": "2025–2026 LDA filings",
+          "source_url": "https://lda.gov/filings/public/filing/f906eead-6a60-4c61-ae52-50db4fd333fb/print/",
+          "conclusion_scope": "Documents only that the lobbying filing referenced this bill; does not establish support, opposition, or direct contact.",
+          "attributes": {
+            "filings": 4,
+            "filing_uuid": "f906eead-6a60-4c61-ae52-50db4fd333fb"
+          }
+        },
+        {
+          "edge_id": "lda-pac-link:6484:108773->C00197228",
+          "source": "lobbying:6484:108773",
+          "target": "pac:C00197228",
+          "type": "LINKED_PAC",
+          "state": "verified",
+          "connection_what": "Reviewed crosswalk links lobbying client ELEVANCE HEALTH, INC. to ELEVANCE HEALTH, INC. POLITICAL ACTION COMMITTEE (ELEVANCE HEALTH PAC)",
+          "connection_when": "Reviewed LD-203 / FEC crosswalk",
+          "source_url": "https://lda.gov/filings/public/filing/abcc4b76-f8a6-4354-bd7f-466f51b0ee38/print/",
+          "conclusion_scope": "Documents a reviewed organization-to-PAC identity link; PAC giving totals ($1,154,000 across 254 voters) do not prove causation.",
+          "attributes": {
+            "review_class": "A_LD203_PACNAME",
+            "ld203_filing_uuid": "abcc4b76-f8a6-4354-bd7f-466f51b0ee38",
+            "voter_gifts_total_usd": "1154000",
+            "voters_reached": 254
+          }
+        },
+        {
+          "edge_id": "lda-bill:27742:134320->119-hr-1968",
+          "source": "lobbying:27742:134320",
+          "target": "bill:119-hr-1968",
+          "type": "NAMED_IN_LD2",
+          "state": "verified",
+          "connection_what": "NATIONAL ELECTRICAL CONTRACTORS ASSOCIATION, INC. named 119-HR-1968 in 2 LDA filing(s)",
+          "connection_when": "2025–2026 LDA filings",
+          "source_url": "https://lda.gov/filings/public/filing/cfd44abb-a36a-4d46-8f12-955e30630869/print/",
+          "conclusion_scope": "Documents only that the lobbying filing referenced this bill; does not establish support, opposition, or direct contact.",
+          "attributes": {
+            "filings": 2,
+            "filing_uuid": "cfd44abb-a36a-4d46-8f12-955e30630869"
+          }
+        },
+        {
+          "edge_id": "lda-pac-link:27742:134320->C00113811",
+          "source": "lobbying:27742:134320",
+          "target": "pac:C00113811",
+          "type": "LINKED_PAC",
+          "state": "verified",
+          "connection_what": "Reviewed crosswalk links lobbying client NATIONAL ELECTRICAL CONTRACTORS ASSOCIATION, INC. to NATIONAL ELECTRICAL CONTRACTORS ASSOCIATION POLITICAL ACTION COMMITTEE",
+          "connection_when": "Reviewed LD-203 / FEC crosswalk",
+          "source_url": "https://lda.gov/filings/public/filing/2369b8be-125c-41c0-af62-576209b12b28/print/",
+          "conclusion_scope": "Documents a reviewed organization-to-PAC identity link; PAC giving totals ($1,064,000 across 179 voters) do not prove causation.",
+          "attributes": {
+            "review_class": "A_LD203_PACNAME",
+            "ld203_filing_uuid": "2369b8be-125c-41c0-af62-576209b12b28",
+            "voter_gifts_total_usd": "1064000",
+            "voters_reached": 179
+          }
+        },
+        {
+          "edge_id": "lda-bill:1331:102607->119-hr-1968",
+          "source": "lobbying:1331:102607",
+          "target": "bill:119-hr-1968",
+          "type": "NAMED_IN_LD2",
+          "state": "verified",
+          "connection_what": "AMERICAN ACADEMY OF DERMATOLOGY ASSOCIATION named 119-HR-1968 in 7 LDA filing(s)",
+          "connection_when": "2025–2026 LDA filings",
+          "source_url": "https://lda.gov/filings/public/filing/b5ff482f-47d3-477b-a534-f5b6162181ef/print/",
+          "conclusion_scope": "Documents only that the lobbying filing referenced this bill; does not establish support, opposition, or direct contact.",
+          "attributes": {
+            "filings": 7,
+            "filing_uuid": "b5ff482f-47d3-477b-a534-f5b6162181ef"
+          }
+        },
+        {
+          "edge_id": "lda-pac-link:1331:102607->C00359539",
+          "source": "lobbying:1331:102607",
+          "target": "pac:C00359539",
+          "type": "LINKED_PAC",
+          "state": "verified",
+          "connection_what": "Reviewed crosswalk links lobbying client AMERICAN ACADEMY OF DERMATOLOGY ASSOCIATION to AMERICAN ACADEMY OF DERMATOLOGY ASSOCIATION POLITICAL ACTION COMMITTEE (SKINPAC)",
+          "connection_when": "Reviewed LD-203 / FEC crosswalk",
+          "source_url": "https://lda.gov/filings/public/filing/b76c72c9-b5b9-4c32-abc1-28b3a4c8d728/print/",
+          "conclusion_scope": "Documents a reviewed organization-to-PAC identity link; PAC giving totals ($1,000,500 across 201 voters) do not prove causation.",
+          "attributes": {
+            "review_class": "A_LD203_PACNAME",
+            "ld203_filing_uuid": "b76c72c9-b5b9-4c32-abc1-28b3a4c8d728",
+            "voter_gifts_total_usd": "1000500",
+            "voters_reached": 201
+          }
+        },
+        {
+          "edge_id": "lda-bill:17636:123211->119-hr-1968",
+          "source": "lobbying:17636:123211",
+          "target": "bill:119-hr-1968",
+          "type": "NAMED_IN_LD2",
+          "state": "verified",
+          "connection_what": "L3HARRIS TECHNOLOGIES INC named 119-HR-1968 in 1 LDA filing(s)",
+          "connection_when": "2025–2026 LDA filings",
+          "source_url": "https://lda.gov/filings/public/filing/7152a9d1-f72f-4261-ac02-f3f8ef29544b/print/",
+          "conclusion_scope": "Documents only that the lobbying filing referenced this bill; does not establish support, opposition, or direct contact.",
+          "attributes": {
+            "filings": 1,
+            "filing_uuid": "7152a9d1-f72f-4261-ac02-f3f8ef29544b"
+          }
+        },
+        {
+          "edge_id": "lda-pac-link:17636:123211->C00100321",
+          "source": "lobbying:17636:123211",
+          "target": "pac:C00100321",
+          "type": "LINKED_PAC",
+          "state": "verified",
+          "connection_what": "Reviewed crosswalk links lobbying client L3HARRIS TECHNOLOGIES INC to L3HARRIS TECHNOLOGIES, INC. PAC",
+          "connection_when": "Reviewed LD-203 / FEC crosswalk",
+          "source_url": "https://lda.gov/filings/public/filing/8ae76f05-f7ff-4524-91dd-764a7d57742d/print/",
+          "conclusion_scope": "Documents a reviewed organization-to-PAC identity link; PAC giving totals ($894,500 across 172 voters) do not prove causation.",
+          "attributes": {
+            "review_class": "A_LD203_PACNAME",
+            "ld203_filing_uuid": "8ae76f05-f7ff-4524-91dd-764a7d57742d",
+            "voter_gifts_total_usd": "894500",
+            "voters_reached": 172
+          }
+        },
+        {
+          "edge_id": "lda-bill:2877:103604->119-hr-1968",
+          "source": "lobbying:2877:103604",
+          "target": "bill:119-hr-1968",
+          "type": "NAMED_IN_LD2",
+          "state": "verified",
+          "connection_what": "AMERICAN MEDICAL ASSOCIATION named 119-HR-1968 in 9 LDA filing(s)",
+          "connection_when": "2025–2026 LDA filings",
+          "source_url": "https://lda.gov/filings/public/filing/fa43da19-c39f-46bb-93a5-859c4345151d/print/",
+          "conclusion_scope": "Documents only that the lobbying filing referenced this bill; does not establish support, opposition, or direct contact.",
+          "attributes": {
+            "filings": 9,
+            "filing_uuid": "fa43da19-c39f-46bb-93a5-859c4345151d"
+          }
+        },
+        {
+          "edge_id": "lda-pac-link:2877:103604->C00000422",
+          "source": "lobbying:2877:103604",
+          "target": "pac:C00000422",
+          "type": "LINKED_PAC",
+          "state": "verified",
+          "connection_what": "Reviewed crosswalk links lobbying client AMERICAN MEDICAL ASSOCIATION to AMERICAN MEDICAL ASSOCIATION POLITICAL ACTION COMMITTEE",
+          "connection_when": "Reviewed LD-203 / FEC crosswalk",
+          "source_url": "https://lda.gov/filings/public/filing/b31939ff-db5c-4a58-adca-c42430391c43/print/",
+          "conclusion_scope": "Documents a reviewed organization-to-PAC identity link; PAC giving totals ($759,250 across 192 voters) do not prove causation.",
+          "attributes": {
+            "review_class": "A_LD203_PACNAME",
+            "ld203_filing_uuid": "b31939ff-db5c-4a58-adca-c42430391c43",
+            "voter_gifts_total_usd": "759250",
+            "voters_reached": 192
+          }
+        },
+        {
+          "edge_id": "lda-bill:1967:102670->119-hr-1968",
+          "source": "lobbying:1967:102670",
+          "target": "bill:119-hr-1968",
+          "type": "NAMED_IN_LD2",
+          "state": "verified",
+          "connection_what": "AMERICAN COLLEGE OF EMERGENCY PHYSICIANS named 119-HR-1968 in 7 LDA filing(s)",
+          "connection_when": "2025–2026 LDA filings",
+          "source_url": "https://lda.gov/filings/public/filing/f3926bca-eda6-46f9-8d61-8fa420996692/print/",
+          "conclusion_scope": "Documents only that the lobbying filing referenced this bill; does not establish support, opposition, or direct contact.",
+          "attributes": {
+            "filings": 7,
+            "filing_uuid": "f3926bca-eda6-46f9-8d61-8fa420996692"
+          }
+        },
+        {
+          "edge_id": "lda-pac-link:1967:102670->C00140061",
+          "source": "lobbying:1967:102670",
+          "target": "pac:C00140061",
+          "type": "LINKED_PAC",
+          "state": "verified",
+          "connection_what": "Reviewed crosswalk links lobbying client AMERICAN COLLEGE OF EMERGENCY PHYSICIANS to NATIONAL EMERGENCY MEDICINE POLITICAL ACTION COMMITTEE / AMERICAN COLLEGE OF EMERGENCY PHYSICIANS",
+          "connection_when": "Reviewed LD-203 / FEC crosswalk",
+          "source_url": "https://lda.gov/filings/public/filing/96d662f7-fd33-451a-8039-d5ad75620ab9/print/",
+          "conclusion_scope": "Documents a reviewed organization-to-PAC identity link; PAC giving totals ($751,000 across 173 voters) do not prove causation.",
+          "attributes": {
+            "review_class": "A_LD203_ALIAS_REVIEWED",
+            "ld203_filing_uuid": "96d662f7-fd33-451a-8039-d5ad75620ab9",
+            "voter_gifts_total_usd": "751000",
+            "voters_reached": 173
+          }
+        },
+        {
+          "edge_id": "lda-bill:3867:103709->119-hr-1968",
+          "source": "lobbying:3867:103709",
+          "target": "bill:119-hr-1968",
+          "type": "NAMED_IN_LD2",
+          "state": "verified",
+          "connection_what": "AMGEN INC named 119-HR-1968 in 5 LDA filing(s)",
+          "connection_when": "2025–2026 LDA filings",
+          "source_url": "https://lda.gov/filings/public/filing/e7c82248-cfb1-43e3-90a3-178a7ecf3606/print/",
+          "conclusion_scope": "Documents only that the lobbying filing referenced this bill; does not establish support, opposition, or direct contact.",
+          "attributes": {
+            "filings": 5,
+            "filing_uuid": "e7c82248-cfb1-43e3-90a3-178a7ecf3606"
+          }
+        },
+        {
+          "edge_id": "lda-pac-link:3867:103709->C00251876",
+          "source": "lobbying:3867:103709",
+          "target": "pac:C00251876",
+          "type": "LINKED_PAC",
+          "state": "verified",
+          "connection_what": "Reviewed crosswalk links lobbying client AMGEN INC to AMGEN INC. POLITICAL ACTION COMMITTEE",
+          "connection_when": "Reviewed LD-203 / FEC crosswalk",
+          "source_url": "https://lda.gov/filings/public/filing/12f4ad4b-10e3-49bc-9a89-0de06000f131/print/",
+          "conclusion_scope": "Documents a reviewed organization-to-PAC identity link; PAC giving totals ($739,500 across 195 voters) do not prove causation.",
+          "attributes": {
+            "review_class": "A_LD203_PACNAME",
+            "ld203_filing_uuid": "12f4ad4b-10e3-49bc-9a89-0de06000f131",
+            "voter_gifts_total_usd": "739500",
+            "voters_reached": 195
+          }
+        },
+        {
+          "edge_id": "lda-bill:15931:121522->119-hr-1968",
+          "source": "lobbying:15931:121522",
+          "target": "bill:119-hr-1968",
+          "type": "NAMED_IN_LD2",
+          "state": "verified",
+          "connection_what": "GENERAL ATOMICS named 119-HR-1968 in 1 LDA filing(s)",
+          "connection_when": "2025–2026 LDA filings",
+          "source_url": "https://lda.gov/filings/public/filing/531f29ec-18f3-470c-9dcb-b7e3a2b5736b/print/",
+          "conclusion_scope": "Documents only that the lobbying filing referenced this bill; does not establish support, opposition, or direct contact.",
+          "attributes": {
+            "filings": 1,
+            "filing_uuid": "531f29ec-18f3-470c-9dcb-b7e3a2b5736b"
+          }
+        },
+        {
+          "edge_id": "lda-pac-link:15931:121522->C00215285",
+          "source": "lobbying:15931:121522",
+          "target": "pac:C00215285",
+          "type": "LINKED_PAC",
+          "state": "verified",
+          "connection_what": "Reviewed crosswalk links lobbying client GENERAL ATOMICS to GENERAL ATOMICS POLITICAL ACTION COMMITTEE",
+          "connection_when": "Reviewed LD-203 / FEC crosswalk",
+          "source_url": "https://lda.gov/filings/public/filing/c217f290-ff97-4123-aecd-84c7f83688b5/print/",
+          "conclusion_scope": "Documents a reviewed organization-to-PAC identity link; PAC giving totals ($588,500 across 101 voters) do not prove causation.",
+          "attributes": {
+            "review_class": "A_LD203_PACNAME",
+            "ld203_filing_uuid": "c217f290-ff97-4123-aecd-84c7f83688b5",
+            "voter_gifts_total_usd": "588500",
+            "voters_reached": 101
+          }
+        },
+        {
+          "edge_id": "lda-bill:43285:152847->119-hr-1968",
+          "source": "lobbying:43285:152847",
+          "target": "bill:119-hr-1968",
+          "type": "NAMED_IN_LD2",
+          "state": "verified",
+          "connection_what": "FEDEX CORPORATION named 119-HR-1968 in 1 LDA filing(s)",
+          "connection_when": "2025–2026 LDA filings",
+          "source_url": "https://lda.gov/filings/public/filing/b3e50b08-d9fd-42f7-b48d-09661cb7d41c/print/",
+          "conclusion_scope": "Documents only that the lobbying filing referenced this bill; does not establish support, opposition, or direct contact.",
+          "attributes": {
+            "filings": 1,
+            "filing_uuid": "b3e50b08-d9fd-42f7-b48d-09661cb7d41c"
+          }
+        },
+        {
+          "edge_id": "lda-pac-link:43285:152847->C00068692",
+          "source": "lobbying:43285:152847",
+          "target": "pac:C00068692",
+          "type": "LINKED_PAC",
+          "state": "verified",
+          "connection_what": "Reviewed crosswalk links lobbying client FEDEX CORPORATION to FEDEX CORPORATION POLITICAL ACTION COMMITTEE",
+          "connection_when": "Reviewed LD-203 / FEC crosswalk",
+          "source_url": "https://lda.gov/filings/public/filing/759c193b-5980-4064-bf7b-4d5c0c0d2393/print/",
+          "conclusion_scope": "Documents a reviewed organization-to-PAC identity link; PAC giving totals ($584,000 across 171 voters) do not prove causation.",
+          "attributes": {
+            "review_class": "A_LD203_PACNAME_REVIEWED",
+            "ld203_filing_uuid": "759c193b-5980-4064-bf7b-4d5c0c0d2393",
+            "voter_gifts_total_usd": "584000",
+            "voters_reached": 171
+          }
+        },
+        {
+          "edge_id": "lda-bill:12744:117776->119-hr-1968",
+          "source": "lobbying:12744:117776",
+          "target": "bill:119-hr-1968",
+          "type": "NAMED_IN_LD2",
+          "state": "verified",
+          "connection_what": "DUKE ENERGY CORPORATION named 119-HR-1968 in 2 LDA filing(s)",
+          "connection_when": "2025–2026 LDA filings",
+          "source_url": "https://lda.gov/filings/public/filing/f3cce25b-5acc-4ddd-a524-05b4ad98cb12/print/",
+          "conclusion_scope": "Documents only that the lobbying filing referenced this bill; does not establish support, opposition, or direct contact.",
+          "attributes": {
+            "filings": 2,
+            "filing_uuid": "f3cce25b-5acc-4ddd-a524-05b4ad98cb12"
+          }
+        },
+        {
+          "edge_id": "lda-pac-link:12744:117776->C00083535",
+          "source": "lobbying:12744:117776",
+          "target": "pac:C00083535",
+          "type": "LINKED_PAC",
+          "state": "verified",
+          "connection_what": "Reviewed crosswalk links lobbying client DUKE ENERGY CORPORATION to DUKE ENERGY CORPORATION EMPLOYEE POLITICAL ACTION COMMITTEE (DUKEPAC)",
+          "connection_when": "Reviewed LD-203 / FEC crosswalk",
+          "source_url": "https://lda.gov/filings/public/filing/719abaa2-4ca1-4ffb-a6ac-bf01428f3f31/print/",
+          "conclusion_scope": "Documents a reviewed organization-to-PAC identity link; PAC giving totals ($529,000 across 113 voters) do not prove causation.",
+          "attributes": {
+            "review_class": "A_LD203_PACNAME",
+            "ld203_filing_uuid": "719abaa2-4ca1-4ffb-a6ac-bf01428f3f31",
+            "voter_gifts_total_usd": "529000",
+            "voters_reached": 113
+          }
+        },
+        {
+          "edge_id": "lda-bill:39245:147132->119-hr-1968",
+          "source": "lobbying:39245:147132",
+          "target": "bill:119-hr-1968",
+          "type": "NAMED_IN_LD2",
+          "state": "verified",
+          "connection_what": "UNITED SERVICES AUTOMOBILE ASSOCIATION named 119-HR-1968 in 1 LDA filing(s)",
+          "connection_when": "2025–2026 LDA filings",
+          "source_url": "https://lda.gov/filings/public/filing/62cc6c4e-e20e-41b4-a103-a77ea52a5deb/print/",
+          "conclusion_scope": "Documents only that the lobbying filing referenced this bill; does not establish support, opposition, or direct contact.",
+          "attributes": {
+            "filings": 1,
+            "filing_uuid": "62cc6c4e-e20e-41b4-a103-a77ea52a5deb"
+          }
+        },
+        {
+          "edge_id": "lda-pac-link:39245:147132->C00164145",
+          "source": "lobbying:39245:147132",
+          "target": "pac:C00164145",
+          "type": "LINKED_PAC",
+          "state": "verified",
+          "connection_what": "Reviewed crosswalk links lobbying client UNITED SERVICES AUTOMOBILE ASSOCIATION to UNITED SERVICES AUTOMOBILE ASSOCIATION EMPLOYEE PAC - USAA EMPLOYEE PAC",
+          "connection_when": "Reviewed LD-203 / FEC crosswalk",
+          "source_url": "https://lda.gov/filings/public/filing/cc30e73f-fd1a-4830-b954-e36a950f3a3f/print/",
+          "conclusion_scope": "Documents a reviewed organization-to-PAC identity link; PAC giving totals ($527,000 across 114 voters) do not prove causation.",
+          "attributes": {
+            "review_class": "A_LD203_PACNAME",
+            "ld203_filing_uuid": "cc30e73f-fd1a-4830-b954-e36a950f3a3f",
+            "voter_gifts_total_usd": "527000",
+            "voters_reached": 114
+          }
+        },
+        {
+          "edge_id": "lda-bill:13131:118842->119-hr-1968",
+          "source": "lobbying:13131:118842",
+          "target": "bill:119-hr-1968",
+          "type": "NAMED_IN_LD2",
+          "state": "verified",
+          "connection_what": "EDISON ELECTRIC INSTITUTE named 119-HR-1968 in 3 LDA filing(s)",
+          "connection_when": "2025–2026 LDA filings",
+          "source_url": "https://lda.gov/filings/public/filing/c58c7615-cd43-42f9-9011-e098a2fa15df/print/",
+          "conclusion_scope": "Documents only that the lobbying filing referenced this bill; does not establish support, opposition, or direct contact.",
+          "attributes": {
+            "filings": 3,
+            "filing_uuid": "c58c7615-cd43-42f9-9011-e098a2fa15df"
+          }
+        },
+        {
+          "edge_id": "lda-pac-link:13131:118842->C00095869",
+          "source": "lobbying:13131:118842",
+          "target": "pac:C00095869",
+          "type": "LINKED_PAC",
+          "state": "verified",
+          "connection_what": "Reviewed crosswalk links lobbying client EDISON ELECTRIC INSTITUTE to POWERPAC OF THE EDISON ELECTRIC INSTITUTE",
+          "connection_when": "Reviewed LD-203 / FEC crosswalk",
+          "source_url": "https://lda.gov/filings/public/filing/71ee0275-775c-48bc-9c74-c2c71fae0b86/print/",
+          "conclusion_scope": "Documents a reviewed organization-to-PAC identity link; PAC giving totals ($513,500 across 134 voters) do not prove causation.",
+          "attributes": {
+            "review_class": "A_LD203_PACNAME",
+            "ld203_filing_uuid": "71ee0275-775c-48bc-9c74-c2c71fae0b86",
+            "voter_gifts_total_usd": "513500",
+            "voters_reached": 134
+          }
+        },
+        {
+          "edge_id": "lda-bill:24908:132602->119-hr-1968",
+          "source": "lobbying:24908:132602",
+          "target": "bill:119-hr-1968",
+          "type": "NAMED_IN_LD2",
+          "state": "verified",
+          "connection_what": "MERCK & CO INC named 119-HR-1968 in 3 LDA filing(s)",
+          "connection_when": "2025–2026 LDA filings",
+          "source_url": "https://lda.gov/filings/public/filing/aa930e7f-de26-4e50-885d-fea0bac63dc1/print/",
+          "conclusion_scope": "Documents only that the lobbying filing referenced this bill; does not establish support, opposition, or direct contact.",
+          "attributes": {
+            "filings": 3,
+            "filing_uuid": "aa930e7f-de26-4e50-885d-fea0bac63dc1"
+          }
+        },
+        {
+          "edge_id": "lda-pac-link:24908:132602->C00097485",
+          "source": "lobbying:24908:132602",
+          "target": "pac:C00097485",
+          "type": "LINKED_PAC",
+          "state": "verified",
+          "connection_what": "Reviewed crosswalk links lobbying client MERCK & CO INC to MERCK & CO., INC., EMPLOYEES POLITICAL ACTION COMMITTEE (MERCK PAC)",
+          "connection_when": "Reviewed LD-203 / FEC crosswalk",
+          "source_url": "https://lda.gov/filings/public/filing/7d265bad-c38e-4aaf-a9d8-94038d44249c/print/",
+          "conclusion_scope": "Documents a reviewed organization-to-PAC identity link; PAC giving totals ($500,500 across 119 voters) do not prove causation.",
+          "attributes": {
+            "review_class": "A_LD203_PACNAME",
+            "ld203_filing_uuid": "7d265bad-c38e-4aaf-a9d8-94038d44249c",
+            "voter_gifts_total_usd": "500500",
+            "voters_reached": 119
+          }
+        },
+        {
+          "edge_id": "lda-bill:2731:103590->119-hr-1968",
+          "source": "lobbying:2731:103590",
+          "target": "bill:119-hr-1968",
+          "type": "NAMED_IN_LD2",
+          "state": "verified",
+          "connection_what": "AMERICAN LAND TITLE ASSOCIATION named 119-HR-1968 in 1 LDA filing(s)",
+          "connection_when": "2025–2026 LDA filings",
+          "source_url": "https://lda.gov/filings/public/filing/51359bb7-805b-4e7b-a672-94d4e0c958e8/print/",
+          "conclusion_scope": "Documents only that the lobbying filing referenced this bill; does not establish support, opposition, or direct contact.",
+          "attributes": {
+            "filings": 1,
+            "filing_uuid": "51359bb7-805b-4e7b-a672-94d4e0c958e8"
+          }
+        },
+        {
+          "edge_id": "lda-pac-link:2731:103590->C00012914",
+          "source": "lobbying:2731:103590",
+          "target": "pac:C00012914",
+          "type": "LINKED_PAC",
+          "state": "verified",
+          "connection_what": "Reviewed crosswalk links lobbying client AMERICAN LAND TITLE ASSOCIATION to AMERICAN LAND TITLE ASSOCIATION TITLE INDUSTRY PAC (TIPAC)",
+          "connection_when": "Reviewed LD-203 / FEC crosswalk",
+          "source_url": "https://lda.gov/filings/public/filing/ef25b074-08c3-4c41-9c75-d3176b4cb85f/print/",
+          "conclusion_scope": "Documents a reviewed organization-to-PAC identity link; PAC giving totals ($488,500 across 105 voters) do not prove causation.",
+          "attributes": {
+            "review_class": "A_LD203_PACNAME",
+            "ld203_filing_uuid": "ef25b074-08c3-4c41-9c75-d3176b4cb85f",
+            "voter_gifts_total_usd": "488500",
+            "voters_reached": 105
+          }
+        },
+        {
+          "edge_id": "lda-bill:1945:102667->119-hr-1968",
+          "source": "lobbying:1945:102667",
+          "target": "bill:119-hr-1968",
+          "type": "NAMED_IN_LD2",
+          "state": "verified",
+          "connection_what": "AMERICAN COLLEGE OF CARDIOLOGY named 119-HR-1968 in 1 LDA filing(s)",
+          "connection_when": "2025–2026 LDA filings",
+          "source_url": "https://lda.gov/filings/public/filing/f364eda6-f182-4cd0-9b85-cb7199b37098/print/",
+          "conclusion_scope": "Documents only that the lobbying filing referenced this bill; does not establish support, opposition, or direct contact.",
+          "attributes": {
+            "filings": 1,
+            "filing_uuid": "f364eda6-f182-4cd0-9b85-cb7199b37098"
+          }
+        },
+        {
+          "edge_id": "lda-pac-link:1945:102667->C00375360",
+          "source": "lobbying:1945:102667",
+          "target": "pac:C00375360",
+          "type": "LINKED_PAC",
+          "state": "verified",
+          "connection_what": "Reviewed crosswalk links lobbying client AMERICAN COLLEGE OF CARDIOLOGY to AMERICAN COLLEGE OF CARDIOLOGY PAC (HEARTPAC)",
+          "connection_when": "Reviewed LD-203 / FEC crosswalk",
+          "source_url": "https://lda.gov/filings/public/filing/4ea60d32-79e8-4bdc-a9d0-27e8dc2666a6/print/",
+          "conclusion_scope": "Documents a reviewed organization-to-PAC identity link; PAC giving totals ($485,000 across 133 voters) do not prove causation.",
+          "attributes": {
+            "review_class": "A_LD203_PACNAME",
+            "ld203_filing_uuid": "4ea60d32-79e8-4bdc-a9d0-27e8dc2666a6",
+            "voter_gifts_total_usd": "485000",
+            "voters_reached": 133
+          }
+        },
+        {
+          "edge_id": "lda-bill:14267:119580->119-hr-1968",
+          "source": "lobbying:14267:119580",
+          "target": "bill:119-hr-1968",
+          "type": "NAMED_IN_LD2",
+          "state": "verified",
+          "connection_what": "FEDERATION OF AMERICAN HOSPITALS named 119-HR-1968 in 1 LDA filing(s)",
+          "connection_when": "2025–2026 LDA filings",
+          "source_url": "https://lda.gov/filings/public/filing/945477f0-39d6-4181-b591-863c341f6b3c/print/",
+          "conclusion_scope": "Documents only that the lobbying filing referenced this bill; does not establish support, opposition, or direct contact.",
+          "attributes": {
+            "filings": 1,
+            "filing_uuid": "945477f0-39d6-4181-b591-863c341f6b3c"
+          }
+        },
+        {
+          "edge_id": "lda-pac-link:14267:119580->C00002261",
+          "source": "lobbying:14267:119580",
+          "target": "pac:C00002261",
+          "type": "LINKED_PAC",
+          "state": "verified",
+          "connection_what": "Reviewed crosswalk links lobbying client FEDERATION OF AMERICAN HOSPITALS to FEDERATION OF AMERICAN HOSPITALS PAC",
+          "connection_when": "Reviewed LD-203 / FEC crosswalk",
+          "source_url": "https://lda.gov/filings/public/filing/4297026b-b392-40bc-a354-60103670666d/print/",
+          "conclusion_scope": "Documents a reviewed organization-to-PAC identity link; PAC giving totals ($436,500 across 127 voters) do not prove causation.",
+          "attributes": {
+            "review_class": "A_LD203_PACNAME",
+            "ld203_filing_uuid": "4297026b-b392-40bc-a354-60103670666d",
+            "voter_gifts_total_usd": "436500",
+            "voters_reached": 127
+          }
+        },
+        {
+          "edge_id": "lda-bill:313010:184039->119-hr-1968",
+          "source": "lobbying:313010:184039",
+          "target": "bill:119-hr-1968",
+          "type": "NAMED_IN_LD2",
+          "state": "verified",
+          "connection_what": "MANAGED FUNDS ASSOCIATION named 119-HR-1968 in 1 LDA filing(s)",
+          "connection_when": "2025–2026 LDA filings",
+          "source_url": "https://lda.gov/filings/public/filing/18cae0bb-06ea-4ae7-a4df-98836d762119/print/",
+          "conclusion_scope": "Documents only that the lobbying filing referenced this bill; does not establish support, opposition, or direct contact.",
+          "attributes": {
+            "filings": 1,
+            "filing_uuid": "18cae0bb-06ea-4ae7-a4df-98836d762119"
+          }
+        },
+        {
+          "edge_id": "lda-pac-link:313010:184039->C00306894",
+          "source": "lobbying:313010:184039",
+          "target": "pac:C00306894",
+          "type": "LINKED_PAC",
+          "state": "verified",
+          "connection_what": "Reviewed crosswalk links lobbying client MANAGED FUNDS ASSOCIATION to MANAGED FUNDS ASSOCIATION POLITICAL ACTION COMMITTEE",
+          "connection_when": "Reviewed LD-203 / FEC crosswalk",
+          "source_url": "https://lda.gov/filings/public/filing/8650a9f5-6aa8-4b79-8deb-3390914be877/print/",
+          "conclusion_scope": "Documents a reviewed organization-to-PAC identity link; PAC giving totals ($427,000 across 89 voters) do not prove causation.",
+          "attributes": {
+            "review_class": "A_LD203_PACNAME",
+            "ld203_filing_uuid": "8650a9f5-6aa8-4b79-8deb-3390914be877",
+            "voter_gifts_total_usd": "427000",
+            "voters_reached": 89
+          }
+        },
+        {
+          "edge_id": "lda-bill:401103628:199821->119-hr-1968",
+          "source": "lobbying:401103628:199821",
+          "target": "bill:119-hr-1968",
+          "type": "NAMED_IN_LD2",
+          "state": "verified",
+          "connection_what": "BLUE ORIGIN, LLC named 119-HR-1968 in 1 LDA filing(s)",
+          "connection_when": "2025–2026 LDA filings",
+          "source_url": "https://lda.gov/filings/public/filing/b059c451-0253-4527-8afc-4490745160a3/print/",
+          "conclusion_scope": "Documents only that the lobbying filing referenced this bill; does not establish support, opposition, or direct contact.",
+          "attributes": {
+            "filings": 1,
+            "filing_uuid": "b059c451-0253-4527-8afc-4490745160a3"
+          }
+        }
+      ],
+      "stats": {
+        "node_count": 189,
+        "edge_count": 50,
+        "truncated": true,
+        "limit": 50
+      },
+      "released_panels": [
+        "facts",
+        "sponsors",
+        "votes",
+        "lobbying",
+        "lobby_pacs",
+        "lobby_pac_sides",
+        "summaries",
+        "subject",
+        "actions",
+        "cbo"
+      ],
+      "held_panels": [],
+      "limitations": [
+        "An LDA filing mentioning a bill does not indicate support, opposition, or direct contact with a specific lawmaker.",
+        "Only reviewed, accepted LDA-to-PAC crosswalks appear as LINKED_PAC edges."
+      ]
+    }
+  }
+}

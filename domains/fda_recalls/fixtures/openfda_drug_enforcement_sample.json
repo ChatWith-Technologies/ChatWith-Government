@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. Always speak to your health provider about the risks and benefits of FDA-regulated products.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-11-25",
+    "source_url": "https://api.fda.gov/drug/enforcement.json",
+    "retrieved_at": "2026-12-06T23:00:00Z"
+  },
+  "results": [
+    {
+      "recall_number": "D-0189-2027",
+      "event_id": "99622",
+      "classification": "Class I",
+      "status": "Ongoing",
+      "report_date": "20261118",
+      "recall_initiation_date": "20260422",
+      "recalling_firm": "IBeautiStore.com",
+      "city": "Dover Plains",
+      "state": "NY",
+      "country": "United States",
+      "voluntary_mandated": "Voluntary: Firm initiated",
+      "product_description": "UMARY Acido Hialuronico, also known as: \"New Hyaluronic Acid 850mg Sealed 30 Caps\", Suplemento Alimenticio, Contenido Neto: 30 capletas de 850 mg.",
+      "reason_for_recall": "Marketed without approved NDA/ANDA- FDA laboratory analysis found product to be tainted with undeclared ingredients: Dexamethasone, Diclofenac and Omeprazole.",
+      "distribution_pattern": "USA Nationwide"
+    },
+    {
+      "recall_number": "D-0184-2027",
+      "event_id": "100219",
+      "classification": "Class II",
+      "status": "Ongoing",
+      "report_date": "20261125",
+      "recall_initiation_date": "20261023",
+      "recalling_firm": "Advanced Cosmetic Research Laboratories, Inc.",
+      "city": "Chatsworth",
+      "state": "CA",
+      "country": "United States",
+      "voluntary_mandated": "Voluntary: Firm initiated",
+      "product_description": "shield labs BODY ACNE WASH (benzoyl peroxide10%), 8.5 fl oz / 250 mL bottles, Distributed by Shield Skin LLC, Miami, FL 333130 UPC 1 991284 72073 2",
+      "reason_for_recall": "CGMP Deviations",
+      "distribution_pattern": "NY only"
+    },
+    {
+      "recall_number": "D-0108-2027",
+      "event_id": "100110",
+      "classification": "Class III",
+      "status": "Ongoing",
+      "report_date": "20261104",
+      "recall_initiation_date": "20261008",
+      "recalling_firm": "Meitheal Pharmaceuticals, Inc",
+      "city": "Chicago",
+      "state": "IL",
+      "country": "United States",
+      "voluntary_mandated": "Voluntary: Firm initiated",
+      "product_description": "Vecuronium Bromide for Injection, 10mg, 10 Single-Dose Vials per carton, Sterile, Rx Only, Mfd. for Meitheal Pharmaceuticals, Chicago, IL.  NDC: 71288-744-11",
+      "reason_for_recall": "Labeling: Label Lacks Warning or Rx Legend",
+      "distribution_pattern": "US. Nationwide"
+    }
+  ]
+}

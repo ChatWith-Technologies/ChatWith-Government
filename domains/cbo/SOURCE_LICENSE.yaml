@@ -1,0 +1,19 @@
+# Primary Source Redistribution & Compliance Declaration — CBO
+sources:
+  - source_id: cbo_cost_estimates_billstatus
+    agency: Congressional Budget Office (via GPO BILLSTATUS / govinfo.gov)
+    url: https://www.govinfo.gov/bulkdata/BILLSTATUS
+    terms_url: https://www.govinfo.gov/about/policies
+    copyright_status: us_federal_public_domain_17_usc_105
+    redistribution_allowed: true
+    commercial_restriction: none
+    contains_individual_pii: false
+    allowed_fields:
+      - bill_id
+      - title
+      - description
+      - published_at
+      - url
+      - locator
+    attribution_required: "Source: Congressional Budget Office (cbo.gov) via GPO BILLSTATUS (govinfo.gov)"
+    verified_date: "2026-12-06"

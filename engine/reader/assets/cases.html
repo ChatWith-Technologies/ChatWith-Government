@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="cw-csrf" content="__CSRF__" />
+    <title>Case files · ChatWith Government</title>
+    <link rel="stylesheet" href="/companies.css" />
+    <link rel="stylesheet" href="/case-tools.css" />
+    <link rel="stylesheet" href="/cases.css" />
+    <script src="/case-tools.js" defer></script>
+    <link rel="stylesheet" href="/board.css" />
+    <script src="/cases.js" defer></script>
+    <link rel="stylesheet" href="/history.css" />
+    <script src="/history.js" defer></script>
+    <link rel="stylesheet" href="/activity.css" />
+    <script src="/activity.js" defer></script>
+    <link rel="stylesheet" href="/leads.css" />
+    <script src="/leads.js" defer></script>
+    <script src="/briefing.js" defer></script>
+    <script src="/board.js" defer></script>
+    <link rel="stylesheet" href="/reports.css" />
+    <script src="/reports.js" defer></script>
+    <script src="/morning.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a href="/" class="brand"
+        ><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+          <path
+            d="M6 9H30M6 9L18 29 30 9"
+            fill="none"
+            stroke="#97e9d5"
+            stroke-width="2"
+          />
+          <g fill="#97e9d5">
+            <circle cx="6" cy="9" r="4" />
+            <circle cx="30" cy="9" r="4" />
+            <circle cx="18" cy="29" r="4" />
+          </g></svg
+        ><b>ChatWith™</b><span>Government</span></a
+      >
+      <a class="mapLink" id="reviewLink" href="/companies">Company review</a>
+      <a class="mapLink" id="mapLink" href="/explore">Connections</a>
+      <span class="private">Private workspace</span>
+    </header>
+    <main>
+      <aside>
+        <div class="top">
+          <h1>Case files</h1>
+          <button id="newCase" class="primary">+ New case</button>
+        </div>
+        <button id="morningOpen">Morning briefing</button>
+        <label for="find">Find a case</label
+        ><input
+          type="search"
+          id="find"
+          placeholder="Search by title"
+          autocomplete="off"
+        />
+        <div id="recordStatus"></div>
+        <div id="list" aria-label="Saved cases"></div>
+        <p class="hint">
+          Saved on this computer. Only you decide what to share.
+        </p>
+      </aside>
+      <section class="desk">
+        <div id="error" role="alert" hidden></div>
+        <section id="morning" hidden aria-label="Morning briefing"></section>
+        <section id="welcome" hidden>
+          <svg
+            width="70"
+            height="58"
+            viewBox="0 0 70 58"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 46V10 Q4 5 9 5 H27 L35 13H60 Q65 13 65 18V46 Q65 51 60 51 H9 Q4 51 4 46Z"
+              fill="var(--mint)"
+              stroke="var(--teal)"
+              stroke-width="2"
+            />
+            <path
+              d="M22 28H47M22 36H37"
+              stroke="var(--teal)"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+          </svg>
+          <h2>Start an investigation</h2>
+          <p>
+            Keep a company, its connections and your supporting documents
+            together. Use the timeline to check dates and the evidence board to
+            link each finding to its sources.
+          </p>
+          <button id="begin" class="primary">Create your first case</button>
+        </section>
+        <article hidden>
+          <div class="kicker">
+            <span class="badge">Private case</span><span id="updated"></span>
+          </div>
+          <div class="top">
+            <h2 id="title" tabindex="-1"></h2>
+            <button id="rename">Rename</button>
+          </div>
+          <nav class="caseTabs" aria-label="Case workspace">
+            <button aria-pressed="true" id="caseOverview">Overview</button>
+            <button aria-pressed="false" id="caseBriefing">
+              Daily briefing
+            </button>
+            <button aria-pressed="false" id="caseHistory">
+              Company history
+            </button>
+            <button aria-pressed="false" id="caseActivity">
+              Activity timeline
+            </button>
+            <button aria-pressed="false" id="caseLeads">
+              Leads<span id="caseAlerts" aria-live="polite"></span>
+            </button>
+            <button aria-pressed="false" id="caseTimeline">
+              Case timeline
+            </button>
+            <button aria-pressed="false" id="caseBoard">Evidence board</button>
+            <button aria-pressed="false" id="caseReports">Reports</button>
+          </nav>
+          <section id="reports" hidden aria-label="Private reports">
+            <h2>Private reports</h2>
+            <p class="hint">
+              Choose Investigate on a lead or briefing to save its evidence
+              here. Daily checks add related records and keep the original
+              sequence intact.
+            </p>
+            <div id="reportList"></div>
+          </section>
+          <section id="briefing" hidden aria-label="Daily briefing">
+            <div class="top">
+              <h3>Daily briefing</h3>
+              <button id="briefCheck">Compare local records</button>
+            </div>
+            <button hidden id="morningBack">Back to morning briefing</button>
+            <div id="briefBody" aria-live="polite"></div>
+          </section>
+          <section id="leads" hidden aria-label="Investigation leads">
+            <div class="top">
+              <h3>Investigation leads</h3>
+              <button id="leadRefresh">Check again</button>
+            </div>
+            <p class="hint">
+              These records share identifiers and dates close together. Timing
+              alone cannot show influence or intent.
+            </p>
+            <details id="leadWatches">
+              <summary>
+                Company and member watches <span id="watchBadge"></span>
+              </summary>
+              <p class="hint">
+                Daily briefings include saved watches. You can also check a
+                watch when you open the case, open Leads or select Check again.
+                A watch starts with existing matches marked as seen. Updated
+                records and newly added case connections can produce alerts.
+              </p>
+              <div id="watchForm">
+                <label
+                  >Company or member<select id="watchTarget"></select
+                ></label>
+                <button class="primary" id="watchAdd">Start watch</button>
+              </div>
+              <p class="hint" id="watchSettings"></p>
+              <div id="watchRows"></div>
+            </details>
+            <div id="watchFocus" hidden></div>
+            <div id="leadFilters">
+              <label>Company<select id="leadCompany"></select></label>
+              <label
+                >Sequence<select id="leadRule">
+                  <option value="">All sequences</option>
+                  <option value="campaign">Contribution and vote</option>
+                  <option value="measure">Lobbying and vote</option>
+                  <option value="stockvote">Stock disclosure and vote</option>
+                  <option value="ownership">Two stock reports</option>
+                  <option value="award">Additional funding</option>
+                  <option value="comparison">Stock report and award</option>
+                </select></label
+              >
+              <label
+                >Within<select id="leadWindow">
+                  <option value="7">7 days</option>
+                  <option value="30" selected>30 days</option>
+                  <option value="90">90 days</option>
+                </select></label
+              >
+            </div>
+            <div class="activityOptions">
+              <label
+                ><input id="leadTicker" type="checkbox" checked /> Include
+                ticker leads</label
+              >
+              <label
+                ><input id="leadApproved" type="checkbox" /> Include my approved
+                comparisons</label
+              >
+            </div>
+            <div id="leadRanking">
+              <label
+                >Sort by<select id="leadSort">
+                  <option value="priority">Unusual activity first</option>
+                  <option value="latest">Newest first</option>
+                  <option value="length">Most records first</option>
+                </select></label
+              >
+              <label
+                >History<select id="leadPriority">
+                  <option value="">All leads</option>
+                  <option value="unusual">Unusual activity</option>
+                  <option value="limited">Limited history</option>
+                </select></label
+              >
+            </div>
+            <details id="leadScope">
+              <summary>How these leads are selected</summary>
+              <p>
+                The app checks saved records on this computer. It skips missing
+                dates and requires a different day for each step. The default
+                order puts leads that meet both history checks first, then those
+                that meet one. Ties favor more records and then the latest date.
+                A flag is a reason to look closer. It cannot establish
+                misconduct.
+              </p>
+              <p>
+                For the same source ID, compare activity through the event date
+                with up to 11 earlier quarters that have records. A volume flag
+                needs at least three records and twice the average of at least
+                two earlier quarters. For contributions and obligations, an
+                amount flag also needs at least ten earlier amounts. The amount
+                must reach twice the median and exceed at least 90% of them.
+                Gaps and partial coverage can affect both checks.
+              </p>
+              <p>
+                For each reported bill, check the first roll call in each
+                chamber after the filing was posted. A scheduled meeting between
+                those dates can add context. The calendar cannot confirm
+                attendance. For a linked PAC, check the first recorded yes or no
+                vote per member after both the report and a positive
+                contribution. Use the nearest qualifying contribution.
+              </p>
+              <p>
+                For each congressional purchase or sale, check the next reported
+                insider purchase or sale for the proposed issuer. Also check the
+                next positive award action and the filer's position on a bill in
+                a lobbying report. Each of these two checks requires a direct
+                direct verified ID link or an approved comparison you enable. A ticker
+                cannot confirm the issuer.
+              </p>
+              <p>
+                For each direct recipient, compare the previous positive
+                obligation with a later positive modification on the same award.
+                Payments, parent-only links and award totals are excluded.
+              </p>
+              <p id="leadDates"></p>
+            </details>
+            <div id="leadStates" role="group" aria-label="Review status"></div>
+            <p id="leadStatus" role="status"></p>
+            <div id="leadList"></div>
+            <div id="leadPages" class="top" hidden>
+              <button id="leadPrevious">Previous</button><span></span
+              ><button id="leadNext">Next</button>
+            </div>
+          </section>
+          <section id="activity" hidden aria-label="Activity timeline">
+            <div class="top">
+              <h3>Activity timeline</h3>
+              <button id="activityAdd" class="primary">
+                + Compare a record
+              </button>
+            </div>
+            <p class="hint">
+              Compare saved company records by date. Separate IDs can belong to
+              different companies. Timing alone does not show influence.
+            </p>
+            <div class="activityFilters">
+              <label>Company<select id="activityCompany"></select></label>
+              <label>From<input type="date" id="activityFrom" /></label>
+              <label>Through<input type="date" id="activityTo" /></label>
+              <label
+                >Search records<input
+                  type="search"
+                  id="activityQuery"
+                  maxlength="120"
+                  autocomplete="off"
+                  placeholder="Member, PAC, award or ticker"
+              /></label>
+              <label
+                >Order<select id="activityOrder">
+                  <option value="new">Newest first</option>
+                  <option value="old">Oldest first</option>
+                </select></label
+              >
+              <div>
+                <button id="activityApply">Apply</button
+                ><button id="activityReset">Reset</button>
+              </div>
+            </div>
+            <div id="activityCongress" hidden>
+              <div class="activityFilters">
+                <label
+                  >Follow a member<select id="activityPerson"></select
+                ></label>
+                <label
+                  >Follow a bill<select id="activityMeasure"></select
+                ></label>
+                <label>Show only<select id="activityOnly"></select></label>
+              </div>
+              <p class="hint" id="activityPath"></p>
+            </div>
+            <div class="activityOptions">
+              <label
+                ><input type="checkbox" id="activityLeads" checked /> Include
+                ticker leads</label
+              >
+              <label
+                ><input type="checkbox" id="activityApproved" /> Include my
+                approved matches</label
+              >
+              <label
+                ><input type="checkbox" id="activityUndated" /> Dates to check
+                only</label
+              >
+            </div>
+            <p class="hint" id="activityGuide"></p>
+            <details id="activityScope">
+              <summary>Sources and company IDs</summary>
+              <div></div>
+            </details>
+            <div id="activityFocus" hidden></div>
+            <div class="top">
+              <h4>Activity by source</h4>
+              <button id="activityAll">Show all sources</button>
+            </div>
+            <div
+              id="activitySources"
+              role="group"
+              aria-label="Select activity sources"
+            ></div>
+            <p class="hint" id="activityHint">
+              Select sources to include or hide them.
+            </p>
+            <p id="activityCount" role="status"></p>
+            <div id="activityRows"></div>
+            <div id="activityNav" class="top" hidden>
+              <button id="activityPrev">Previous</button><span></span
+              ><button id="activityNext">Next</button>
+            </div>
+          </section>
+          <section id="history" hidden aria-label="Company history">
+            <div class="top">
+              <h3>Company history</h3>
+              <button id="compareActivity">Activity timeline</button>
+              <button id="historyReset">Clear filters</button>
+            </div>
+            <p class="hint">
+              Browse source records for your saved companies. Pin individual
+              entries to cite them on the evidence board.
+            </p>
+            <div class="historyFilters">
+              <label>Company<select id="historyCompany"></select></label>
+              <label
+                >Records<select id="historySource">
+                  <option value="">All sources</option>
+                  <option value="action">Federal award actions</option>
+                  <option value="sub">Subawards</option>
+                  <option value="summary">Award summaries</option>
+                  <option value="lda">Lobbying</option>
+                  <option value="trade">SEC transactions</option>
+                  <option value="holding">SEC holdings</option>
+                  <option value="sec">SEC filing index</option>
+                  <option value="gleif">Consolidation leads</option>
+                  <option value="fec">PAC transactions</option>
+                  <option value="expense">PAC expenses</option>
+                </select></label
+              >
+              <label
+                >Show<select id="historyMode">
+                  <option value="">All entries</option>
+                  <option value="actions">Transactions</option>
+                  <option value="amended">Amendments and modifications</option>
+                  <option value="positions">Trades and balances</option>
+                  <option value="buys">SEC purchases (P)</option>
+                  <option value="sales">SEC sales (S)</option>
+                  <option value="ordinary">Non-derivative securities</option>
+                  <option value="derivatives">Derivatives</option>
+                  <option value="ownership">All ownership records</option>
+                </select></label
+              >
+              <label
+                >Search records<input
+                  type="search"
+                  id="historyQuery"
+                  maxlength="120"
+                  autocomplete="off"
+                  placeholder="Owner, security, award or ID"
+              /></label>
+              <label>From<input type="date" id="historyFrom" /></label
+              ><label>Through<input type="date" id="historyTo" /></label>
+            </div>
+            <div class="top">
+              <label class="linked"
+                ><input id="historyLinked" type="checkbox" checked /> Include
+                verified IDs and linked PACs</label
+              >
+              <button id="applyHistory" class="primary">Apply filters</button>
+            </div>
+            <details id="historyCoverage">
+              <summary>Coverage and identifiers</summary>
+              <div></div>
+            </details>
+            <div class="top">
+              <p role="status" id="historyCount"></p>
+              <select id="historyOrder" aria-label="History order">
+                <option value="new">Newest first</option>
+                <option value="old">Oldest first</option>
+              </select>
+            </div>
+            <p class="hint" id="historyLimit"></p>
+            <section id="holdingTrack" hidden>
+              <div class="top">
+                <small>HOLDING HISTORY</small
+                ><button id="leaveTrack">Back to results</button>
+              </div>
+              <h4></h4>
+              <p class="hint">
+                These reports list the same issuer, reporting owners, security
+                and ownership type. Each balance comes from its filing. Separate
+                grants can have the same terms. Check amendments and same-day
+                reports before comparing balances.
+              </p>
+            </section>
+            <div id="historyRows"></div>
+            <div class="top" id="historyNav" hidden>
+              <button id="historyPrev">Previous</button><span></span
+              ><button id="historyNext">Next</button>
+            </div>
+          </section>
+          <div id="overview">
+            <section id="resume" hidden>
+              <div>
+                <small>Last saved view</small>
+                <h3></h3>
+              </div>
+              <a class="action">Resume view →</a>
+            </section>
+            <section class="card" id="records">
+              <div class="top">
+                <h3>Companies <span id="companyTotal"></span></h3>
+                <button id="addCompany">+ Save company</button>
+              </div>
+              <div id="company"></div>
+            </section>
+            <section class="card">
+              <div class="top">
+                <h3>Connections and views</h3>
+                <a id="openMap">Explore map →</a>
+              </div>
+              <div id="connections"></div>
+            </section>
+            <section class="card">
+              <div class="top">
+                <h3>Documents <span id="docTotal"></span></h3>
+                <button id="attach">+ Add documents</button>
+              </div>
+              <input
+                type="file"
+                hidden
+                multiple
+                id="files"
+                accept=".pdf,.txt,.md,.csv,.tsv,.json,.xlsx,.docx,.png,.jpg,.jpeg"
+              />
+              <p class="hint">
+                Local copies only. Up to 20 MB each. Search text in PDFs, text
+                files, JSON and spreadsheets. Images and Word files are stored
+                as originals.
+              </p>
+              <p id="docStatus" role="status"></p>
+              <button id="analyzeFiles" class="investigate" hidden>
+                Analyze documents
+              </button>
+              <input
+                type="search"
+                id="filterDocs"
+                placeholder="Search documents in this case"
+                aria-label="Search case documents"
+                maxlength="200"
+                autocomplete="off"
+                hidden
+              />
+              <div id="docs"></div>
+            </section>
+            <section class="card">
+              <div class="top">
+                <h3>Notes and next steps</h3>
+                <span role="status" id="noteState"></span>
+              </div>
+              <textarea
+                id="notes"
+                rows="4"
+                aria-label="Case notes"
+                maxlength="50000"
+                placeholder="What did you find? What do you need to check next?"
+              ></textarea>
+              <button id="saveNotes" disabled>Save notes</button>
+            </section>
+          </div>
+          <section id="timeline" hidden aria-label="Timeline">
+            <div class="top">
+              <h3>Case timeline</h3>
+              <button id="seeActivity">Activity timeline</button>
+              <button class="primary" id="logFinding">+ New finding</button>
+            </div>
+            <p class="hint">
+              Use Activity timeline to compare company records by date. This
+              timeline shows direct connections, pinned records and your
+              findings. The graph keeps one example per pair and connection
+              type. Other filings or transactions may exist. Dates alone cannot
+              show cause.
+            </p>
+            <div class="filters">
+              <label
+                >Search<input
+                  id="eventSearch"
+                  type="search"
+                  placeholder="Name, filing or keyword"
+                  autocomplete="off"
+              /></label>
+              <label
+                >Show<select id="eventType">
+                  <option value="">All records</option>
+                  <option value="pinned">Pinned records</option>
+                  <option value="mine">My findings</option>
+                </select></label
+              >
+              <label
+                >Order<select id="order">
+                  <option value="old">Oldest first</option>
+                  <option value="new">Newest first</option>
+                </select></label
+              >
+            </div>
+            <div class="dates">
+              <label>From <input type="date" id="fromDay" /></label
+              ><label>To <input type="date" id="toDay" /></label
+              ><button id="resetEvents">Clear filters</button>
+            </div>
+            <p id="eventCount" class="hint" role="status"></p>
+            <div id="events"></div>
+            <button id="loadMore" hidden>Show more records</button>
+          </section>
+          <section id="board" hidden aria-label="Evidence board">
+            <div class="top">
+              <h3>Evidence board</h3>
+              <button class="primary" id="newFinding">+ New finding</button>
+            </div>
+            <p class="hint">
+              These are your private notes and assessments. Open a citation to
+              check the source and its limits.
+            </p>
+            <div class="filters">
+              <label
+                >Search findings<input
+                  id="findText"
+                  type="search"
+                  autocomplete="off"
+                  placeholder="Title, notes or source"
+              /></label>
+              <label
+                >Status<select id="statusFilter">
+                  <option value="">All findings</option>
+                  <option value="question">Open questions</option>
+                  <option value="draft">Drafts</option>
+                  <option value="checked">Checked by me</option>
+                </select></label
+              >
+              <button id="showAll">Show all</button>
+            </div>
+            <p id="boardCount" class="hint" role="status"></p>
+            <div id="findings"></div>
+          </section>
+        </article>
+      </section>
+    </main>
+    <dialog id="compose" aria-labelledby="composeTitle">
+      <div class="top">
+        <h2 id="composeTitle">New finding</h2>
+        <button data-close>Cancel</button>
+      </div>
+      <label
+        >What happened?<input
+          id="findingTitle"
+          maxlength="180"
+          placeholder="Describe one event or ask a question"
+          autocomplete="off"
+      /></label>
+      <div class="fields">
+        <label
+          >Event date or period<input
+            id="findingDate"
+            placeholder="Optional"
+            maxlength="28"
+            aria-describedby="dateHint"
+            autocomplete="off"
+        /></label>
+        <label
+          >Status<select id="findingStatus">
+            <option value="draft">Draft</option>
+            <option value="question">Open question</option>
+            <option value="checked">Checked by me</option>
+          </select></label
+        >
+      </div>
+      <p class="hint" id="dateHint">
+        Use YYYY-MM-DD, a year, or a period such as 2025 first quarter. Use the
+        date in the record. File upload dates stay separate.
+      </p>
+      <label
+        >Notes, limits or other explanations<textarea
+          rows="3"
+          maxlength="12000"
+          id="findingNotes"
+        ></textarea>
+      </label>
+      <div class="top">
+        <h3>Evidence</h3>
+        <span id="selectedCount" role="status"></span>
+      </div>
+      <p class="hint">
+        Choose pinned records and documents. Give each one a role. A question
+        can stay open without evidence.
+      </p>
+      <input
+        id="sourceSearch"
+        type="search"
+        placeholder="Find a pin or document"
+        aria-label="Find a pin or document"
+        autocomplete="off"
+      />
+      <div id="citations"></div>
+      <div class="actions">
+        <button class="primary" id="saveFinding">Save finding</button>
+      </div>
+    </dialog>
+    <dialog id="edit">
+      <h2></h2>
+      <label for="caseName">Case name</label
+      ><input
+        id="caseName"
+        maxlength="120"
+        autocomplete="off"
+        placeholder="Company or investigation topic"
+      />
+      <div class="actions">
+        <button data-close>Cancel</button
+        ><button class="primary" id="confirmName">Save</button>
+      </div>
+    </dialog>
+    <dialog id="searchDialog">
+      <div class="top">
+        <h2>Save a company</h2>
+        <button data-close>Close</button>
+      </div>
+      <label for="source">Record type</label
+      ><select id="source"></select>
+      <label for="term">Company or record ID</label
+      ><input id="term" type="search" maxlength="120" autocomplete="off" />
+      <div id="hits"></div>
+    </dialog>
+    <dialog id="preview">
+      <div class="top">
+        <h3></h3>
+        <button data-close>Close</button>
+      </div>
+      <pre></pre>
+    </dialog>
+    <dialog id="guide" aria-labelledby="guideTitle">
+      <header>
+        <button data-close>Close</button><strong>Guided investigation</strong>
+      </header>
+      <h2 id="guideTitle"></h2>
+      <p role="status" id="guideState"></p>
+      <div id="guideSteps" aria-label="Investigation steps"></div>
+      <div id="guideBody"></div>
+    </dialog>
+    <dialog id="confirm">
+      <h3></h3>
+      <p></p>
+      <div class="actions">
+        <button data-close>Cancel</button><button id="remove">Remove</button>
+      </div>
+    </dialog>
+  </body>
+</html>

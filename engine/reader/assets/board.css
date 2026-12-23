@@ -1,0 +1,332 @@
+.caseTabs {
+  display: flex;
+  gap: 21px;
+  border-bottom: 1px solid var(--line);
+  margin: 18px 0 22px;
+}
+.caseTabs button {
+  border: none;
+  background: none;
+  color: var(--soft);
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  font-weight: 600;
+  padding: 10px 2px;
+  white-space: nowrap;
+}
+.caseTabs button[aria-pressed="true"] {
+  box-shadow: none;
+  color: var(--teal);
+  border-color: var(--teal);
+}
+#board > .hint,
+#timeline > .hint {
+  margin: 7px 0 14px;
+}
+.filters,
+.dates,
+.fields {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0;
+}
+.filters label:first-child,
+.fields label {
+  flex: 1;
+  min-width: 170px;
+}
+.filters label,
+.dates label,
+#compose label {
+  font-size: 13px;
+  margin: 0;
+  font-weight: 600;
+  color: var(--soft);
+}
+.filters input,
+.filters select,
+.dates input,
+#compose input,
+#compose textarea,
+#compose select {
+  display: block;
+  color: var(--ink);
+  font-weight: 400;
+  font-size: 15px;
+  margin: 4px 0 0;
+  width: 100%;
+  line-height: 1.4;
+}
+.dates {
+  margin-bottom: 15px;
+}
+#events {
+  padding: 4px 0;
+}
+.event {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 22px;
+  position: relative;
+  padding: 0 0 14px;
+  overflow-wrap: anywhere;
+}
+.event:before,
+.event:after {
+  content: "";
+  position: absolute;
+  left: 125px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--line);
+}
+.event:after {
+  width: 10px;
+  height: 10px;
+  background: var(--teal);
+  border: 3px solid var(--bg);
+  left: 118px;
+  top: 20px;
+  border-radius: 50%;
+}
+.event.mine:after {
+  background: var(--amber);
+}
+.eventTime {
+  padding-top: 17px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+}
+.eventTime small,
+.sourceDetail small,
+.finding small {
+  display: block;
+  font-weight: 400;
+  color: var(--soft);
+  font-size: 13px;
+  margin-top: 4px;
+}
+.event .card,
+.finding {
+  margin: 0;
+  padding: 16px 18px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.recordType,
+.stage,
+.role {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--teal);
+  background: var(--mint);
+  padding: 4px 8px;
+  border-radius: 5px;
+  letter-spacing: 0.2px;
+}
+.role[data-role="challenges"],
+.stage:not([data-status="checked"]),
+.mine .recordType {
+  background: var(--sand);
+  color: var(--amber);
+}
+.role[data-role="context"],
+.stage[data-status="draft"] {
+  background: var(--bg);
+  color: var(--soft);
+}
+.event .actions,
+.finding .actions {
+  margin-top: 10px;
+  justify-content: flex-start;
+  gap: 8px 14px;
+}
+.event button,
+.finding button,
+.event a,
+.finding a,
+.dates button,
+.filters button {
+  font-size: 13px;
+}
+.event button,
+.finding button {
+  padding: 7px 10px;
+}
+.event h4,
+.finding h4 {
+  margin: 9px 0 6px;
+  line-height: 1.4;
+  font-size: 16px;
+}
+.sourceDetail {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.sourceDetail p,
+.finding p {
+  margin: 7px 0;
+  white-space: pre-wrap;
+}
+.sourceDetail a {
+  display: inline-block;
+  margin: 5px 10px 2px 0;
+}
+#events summary,
+#findings summary {
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--teal);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+#findings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(325px, 100%), 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.finding {
+  border-top: 3px solid var(--teal);
+}
+.finding[data-status="question"] {
+  border-top-color: var(--amber);
+}
+.finding[data-status="draft"] {
+  border-top-color: var(--soft);
+}
+.finding details {
+  border-top: 1px solid var(--line);
+  padding: 11px 0;
+  margin-top: 7px;
+}
+.finding .role {
+  margin: 0 6px 3px 0;
+}
+.finding .locator {
+  font-weight: 600;
+}
+#compose {
+  max-width: min(95vw, 680px);
+  width: 680px;
+  max-height: 92dvh;
+  overflow: auto;
+}
+#compose > label,
+#compose > .top {
+  display: block;
+  margin: 14px 0;
+}
+#compose > .top {
+  display: flex;
+  margin-top: 0;
+}
+#compose #sourceSearch {
+  margin: 9px 0;
+}
+#citations {
+  max-height: 30vh;
+  overflow: auto;
+  padding: 1px 5px;
+}
+#citations section {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+#citations label.pick {
+  display: flex;
+  align-items: start;
+  gap: 9px;
+  color: var(--ink);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+#citations input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--teal);
+  margin-top: 2px;
+}
+#citations .fields label:first-child {
+  min-width: 110px;
+  flex: 0;
+}
+#citations .fields {
+  padding-left: 27px;
+}
+#selectedCount {
+  font-size: 13px;
+  color: var(--soft);
+}
+.emptyBoard {
+  padding: 28px 16px;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+}
+.emptyBoard p {
+  margin: 6px auto 14px;
+  color: var(--soft);
+  max-width: 460px;
+}
+#loadMore {
+  margin-left: 142px;
+}
+@media (max-width: 650px) {
+  .caseTabs {
+    gap: 13px;
+    margin: 10px 0 18px;
+  }
+  .caseTabs button {
+    font-size: 13px;
+  }
+  .event {
+    display: block;
+    padding-left: 17px;
+  }
+  .event:before {
+    left: 0;
+  }
+  .event:after {
+    left: -7px;
+    top: 5px;
+  }
+  .eventTime {
+    padding: 1px 0 9px;
+  }
+  .eventTime small {
+    display: inline;
+    margin-left: 9px;
+  }
+  .filters label:first-child {
+    flex-basis: 100%;
+  }
+  .filters label,
+  .dates label {
+    flex: 1;
+    min-width: 118px;
+  }
+  #compose {
+    padding: 14px;
+  }
+  #compose .fields label {
+    min-width: 120px;
+  }
+  #citations .fields {
+    padding: 0;
+  }
+  #loadMore {
+    margin-left: 18px;
+  }
+  .event .card,
+  .finding {
+    padding: 13px;
+  }
+}

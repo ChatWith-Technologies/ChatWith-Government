@@ -1,0 +1,11 @@
+{
+  "name": "chatwith-sourcepack-template",
+  "version": "0.1.0",
+  "private": false,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test scripts/check-sourcepack.test.mjs",
+    "check": "node scripts/check-sourcepack.mjs examples/public-records-proof-sample.sourcepack.md examples/congress-bill-anchor.sourcepack.md examples/fec-committee-spending-anchor.sourcepack.md examples/lda-lobbying-anchor.sourcepack.md examples/usaspending-award-anchor.sourcepack.md"
+  }
+}

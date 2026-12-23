@@ -1,0 +1,106 @@
+openapi: 3.1.0
+info:
+  title: ChatWith Government Read-Only Public API
+  version: 0.4.0
+  license:
+    name: Apache-2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0
+  description: >
+    Read-only public specification enabling external tools and AI agents to query verified public
+    government records, cataloged source metadata, 3-view knowledge graph slices (with explicit
+    data_origin tagging), and privacy-scrubbed SHA-256 investigation replay bundles without exposing
+    private infrastructure or unpublished research workspaces.
+paths:
+  /llms.txt:
+    get:
+      summary: Plain-text AI agent discovery guide
+      responses:
+        "200":
+          description: Concise Markdown/plain-text index of endpoints, MCP tools, and evidence rules
+  /api/v1/health:
+    get:
+      summary: Service health check and loaded catalog counts
+      responses:
+        "200":
+          description: Health payload with method and source counts
+  /api/v1/openapi.json:
+    get:
+      summary: Machine-readable OpenAPI 3.1.0 specification
+      responses:
+        "200":
+          description: OpenAPI 3.1.0 JSON schema
+  /api/v1/sources:
+    get:
+      summary: List cataloged government data sources and coverage status
+      parameters:
+        - name: query
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [collected, cataloged_gap, claimed, proposed]
+        - name: jurisdiction
+          in: query
+          schema:
+            type: string
+            enum: [federal, state, local, external_investigative]
+      responses:
+        "200":
+          description: Government Data Library catalog response
+  /api/v1/methods:
+    get:
+      summary: List reusable open-source investigation methods
+      responses:
+        "200":
+          description: Registered investigation method descriptors
+  /api/v1/compare-groups:
+    get:
+      summary: Inspect Possible, Verified, Set aside, or All PAC-LDA entity link pairs
+      parameters:
+        - name: tab
+          in: query
+          schema:
+            type: string
+            enum: [possible, verified, excluded, all]
+        - name: query
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Entity comparison list with evidence and review state
+  /api/v1/investigations/flagship:
+    get:
+      summary: Download a cryptographically verifiable replay bundle (chatwith.replay-bundle.v1)
+      responses:
+        "200":
+          description: Self-contained JSON replay bundle with bundle_sha256
+  /api/v1/graph:
+    get:
+      summary: Query a temporal 3-view knowledge graph slice
+      parameters:
+        - name: view
+          in: query
+          schema:
+            type: string
+            enum: [source, record, investigation]
+        - name: as_of_date
+          in: query
+          schema:
+            type: string
+            description: ISO date (YYYY or YYYY-MM-DD) for temporal filtering
+        - name: state
+          in: query
+          schema:
+            type: string
+            enum: [confirmed, possible, excluded]
+        - name: demo_mode
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: Knowledge graph nodes and edges with all 4 mandatory edge answers

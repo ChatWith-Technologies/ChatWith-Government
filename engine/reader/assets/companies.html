@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="cw-csrf" content="__CSRF__" />
+    <title>Company review · ChatWith Government</title>
+    <link rel="stylesheet" href="/companies.css" />
+    <link rel="stylesheet" href="/case-tools.css"><script src="/case-tools.js" defer></script>
+    <script src="/companies.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a href="/" class="brand"
+        ><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+          <path
+            d="M6 9H30M6 9L18 29 30 9"
+            fill="none"
+            stroke="#97e9d5"
+            stroke-width="2"
+          />
+          <g fill="#97e9d5">
+            <circle cx="6" cy="9" r="4" />
+            <circle cx="30" cy="9" r="4" />
+            <circle cx="18" cy="29" r="4" />
+          </g></svg
+        ><b>ChatWith™</b><span>Government</span></a
+      >
+      <a href="/explore" class="mapLink">Connections</a>
+      <span class="private">Private workspace</span>
+    <a id="caseHome" href="/cases">Case files</a></header>
+    <main>
+      <aside>
+        <div class="top">
+          <h1>Company review</h1>
+          <button id="new" title="Compare two company records">
+            + Compare
+          </button>
+        </div>
+        <label for="search">Search the queue</label>
+        <input
+          id="search"
+          type="search"
+          autocomplete="off"
+          placeholder="Company, firm or ID"
+          maxlength="120"
+        />
+        <button id="scope" hidden>Clear record filter ×</button>
+        <div id="tabs" role="group" aria-label="Review status">
+          <button id="pending" aria-pressed="true">Pending <b></b></button>
+          <button id="approved" aria-pressed="false">Approved <b></b></button>
+          <button id="rejected" aria-pressed="false">Rejected <b></b></button>
+        </div>
+        <div id="queue" aria-label="Company comparisons"></div>
+        <div class="pages">
+          <button id="prev" aria-label="Previous page">←</button
+          ><span role="status" id="range"></span
+          ><button id="next" aria-label="Next page">→</button>
+        </div>
+      </aside>
+      <section class="desk">
+        <div id="error" role="alert" hidden></div>
+        <section id="liveLookup" class="card" hidden aria-label="Live public record lookup" style="margin-bottom:16px;">
+          <div class="top">
+            <h2>Live Public Record Lookup</h2>
+            <span class="badge">chatwithcongress.com/api/v1</span>
+          </div>
+          <p class="hint">Search live companies, lobbying clients, PACs, Congress members, bills, committees, SEC tickers, EINs, and GLEIF LEIs — then open on the map, save to a local case, or compare any two records.</p>
+          <div class="top" style="gap:8px;flex-wrap:wrap;">
+            <select id="liveKind" aria-label="Live record type">
+              <option value="">All public records</option>
+              <option value="lobbying">Lobbying clients</option>
+              <option value="sec">SEC / Tickers / EIN / LEI</option>
+              <option value="pac">Political committees (PACs)</option>
+              <option value="member">Congress members</option>
+              <option value="bill">Bills and resolutions</option>
+              <option value="committee">Committees</option>
+            </select>
+            <input id="liveQuery" type="search" maxlength="120" autocomplete="off" placeholder="Search Boeing, Nancy Pelosi, 119-hr-1968, BA..." style="flex:1;min-width:180px;" />
+            <button id="liveSearchBtn" class="primary">Search live</button>
+          </div>
+          <div id="liveResults" style="margin-top:10px;"></div>
+        </section>
+        <p id="empty">Loading the local queue…</p>
+        <article hidden>
+          <div class="kicker">
+            <span id="status"></span><span id="basis"></span
+            ><button id="back">↑ Queue</button>
+          </div>
+          <h2 id="question" tabindex="-1">Are these the same company?</h2>
+          <div class="caseButtons"><button id="savePair">Save comparison</button></div><p id="why"></p>
+          <div id="compare"></div>
+          <section id="review">
+            <div class="top">
+              <h3 id="reviewTitle">Your decision</h3>
+              <span id="saved" role="status"></span>
+            </div>
+            <label for="note" id="noteLabel"
+              >What supports your decision? <span>Optional</span></label
+            >
+            <textarea
+              id="note"
+              rows="2"
+              maxlength="1500"
+              placeholder="Add evidence, a record ID or a reason."
+            ></textarea>
+            <div class="decisions">
+              <button id="yes" class="primary">✓ Approve match</button>
+              <button id="no">Reject match</button>
+              <button id="reopen" hidden>Reopen match</button>
+              <button id="advance">Next pending →</button>
+            </div>
+            <p class="hint">
+              Approval links only these two records in your private workspace.
+              It does not verify an ID, change official paths or publish a
+              finding.
+            </p>
+            <details id="log" hidden>
+              <summary>Decision history</summary>
+              <ol></ol>
+            </details>
+          </section>
+          <details id="coverage">
+            <summary>Coverage and sources</summary>
+            <p id="date"></p>
+            <p>
+              The queue compares federal recipients with clients on lobbying
+              filings that mention 119th Congress bills. It uses the last
+              completed fiscal year in this copy. A name can refer to several
+              registrations. An agency or a hired lobbying firm is separate from
+              its client.
+            </p>
+            <p>
+              USAspending.gov publishes recipient names with D&amp;B Open Data.
+              Obligations are commitments, not actual payments. Award totals
+              cover the printed recipient name and registration for the year
+              shown. Each card links to one example. LDA filings reflect what
+              filers report. Check corrections and amendments.
+            </p>
+            <p>
+              Other comparisons are selected manually. SEC filings can include
+              individuals. Confirm the record is for a company. Corporate parent
+              leads await review. Source websites open only when you select
+              their links.
+            </p>
+          </details>
+        </article>
+      </section>
+    </main>
+    <dialog id="picker">
+      <div class="top">
+        <h2>Compare two records</h2>
+        <button id="cancel">Close</button>
+      </div>
+      <p>
+        Select two different sources. This creates a pending comparison or opens
+        the existing one.
+      </p>
+      <div id="pickers"></div>
+      <p id="pickError" role="alert"></p>
+      <button class="primary" id="add" disabled>Open comparison</button>
+    </dialog>
+  </body>
+</html>
