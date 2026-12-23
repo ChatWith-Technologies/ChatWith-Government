@@ -1,0 +1,12 @@
+# Rule-critical paths require Core Maintainer review before merge.
+/EVIDENCE-STANDARD.md           @ChatWith-Technologies/maintainers
+/LICENSE                        @ChatWith-Technologies/maintainers
+/TRADEMARK.md                   @ChatWith-Technologies/maintainers
+/SECURITY.md                    @ChatWith-Technologies/maintainers
+/GOVERNANCE.md                  @ChatWith-Technologies/maintainers
+/engine/                        @ChatWith-Technologies/maintainers
+/scripts/                       @ChatWith-Technologies/maintainers
+/ops/                           @ChatWith-Technologies/maintainers
+/.github/                       @ChatWith-Technologies/maintainers
+/domains/*/SOURCE_LICENSE.yaml  @ChatWith-Technologies/maintainers
+/domains/*/domain.yaml          @ChatWith-Technologies/maintainers

@@ -1,0 +1,24 @@
+# Primary Source Redistribution & Compliance Declaration Template
+# Do NOT assume 17 U.S.C. 105 applies to state, municipal, or vendor-hosted records.
+# Every source requires an explicit, verified decision before Gate 1 will pass.
+# Packs bundling raw fixtures MUST verify redistribution_allowed: true.
+# Citation-only packs (no bundled raw fixtures) may set redistribution_allowed: false
+# ONLY with citation_allowed: true and explicit boolean rights fields below.
+sources:
+  - source_id: UNVERIFIED_REQUIRED_source_id
+    agency: UNVERIFIED_REQUIRED_Agency Name
+    url: https://www.example.gov/data
+    terms_url: UNVERIFIED_REQUIRED_https://www.example.gov/terms
+    copyright_status: UNVERIFIED_REQUIRED # e.g. us_federal_public_domain_17_usc_105 | cc0_1_0 | state_public_record_citation_only
+    redistribution_allowed: UNVERIFIED_REQUIRED # true (required when raw fixtures are bundled) | false (citation-only)
+    citation_allowed: UNVERIFIED_REQUIRED # true (required when redistribution_allowed is false)
+    retrieve_allowed: UNVERIFIED_REQUIRED # true | false
+    analyze_allowed: UNVERIFIED_REQUIRED # true | false
+    display_facts_allowed: UNVERIFIED_REQUIRED # true | false
+    commercial_use_allowed: UNVERIFIED_REQUIRED # true | false
+    commercial_restriction: UNVERIFIED_REQUIRED # none | fec_sale_or_use_prohibited | non_commercial_only
+    contains_individual_pii: UNVERIFIED_REQUIRED # false (required for public packs)
+    allowed_fields:
+      - UNVERIFIED_REQUIRED_field_1
+    attribution_required: "UNVERIFIED_REQUIRED_Primary source attribution line"
+    verified_date: "UNVERIFIED_REQUIRED_YYYY-MM-DD"

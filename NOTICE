@@ -1,0 +1,47 @@
+ChatWith Government
+Copyright 2026 ChatWith Technologies
+
+This product includes software developed by ChatWith Technologies
+(https://chatwithcongress.com / https://chatwithlabs.com).
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+Trademarks are excluded from the code license (see TRADEMARK.md).
+
+Sub-tree licenses included in this repository:
+- `commons/sourcepack/` — MIT License (see `commons/sourcepack/LICENSE`),
+  Copyright (c) 2026 ChatWith Technologies.
+- `commons/methodology/` — Creative Commons Attribution 4.0 International
+  (`CC-BY-4.0`, see `commons/methodology/LICENSE.md`), Copyright (c) 2026
+  ChatWith Technologies.
+
+Optional on-device NLI evidence reader (downloaded on demand only — zero model
+weights are stored in this Git repository):
+- `cross-encoder/nli-deberta-v3-small`, licensed under the Apache License 2.0,
+  installed locally only when a user runs `scripts/install_evidence_reader.py`.
+
+Architectural acknowledgments:
+- Concepts for recursive AI investigation workflows, a self-maintaining source
+  library, interactive knowledge graph exploration, bring-your-own-data workspaces,
+  and persistent investigation sessions draw inspiration from OpenPlanter
+  (https://github.com/ShinMegamiBoson/OpenPlanter), distributed under the MIT License.
+  All code in this repository is a clean-room Apache-2.0 implementation tailored to
+  the ChatWith Evidence Standard.
+
+Primary government datasets and public-record snapshots:
+- Primary government datasets referenced by agency domain packs and the Government Data
+  Library remain subject to their respective source terms declared in each domain's
+  `SOURCE_LICENSE.yaml`, `sources/catalog/sources.json`, and `DATA-LICENSES.md`.
+- City and County of Denver Purchasing Card Transactions extract
+  (`investigations/samples/real_denver_pcard_sample.csv`), sourced from the Colorado
+  Information Marketplace (https://data.colorado.gov/d/66zf-qjdd), dedicated to the
+  Public Domain by the City and County of Denver. Cardholder/employee columns and
+  protected public-safety/court units are excluded.
+- Real 119th Congress H.R. 1968 public-records snapshot
+  (`investigations/samples/real_bill_119_hr_1968_snapshot.json`), combining federal
+  legislative works (`17 U.S.C. § 105`) with structured factual metadata extracted
+  from mandatory Senate LDA and FEC public-disclosure filings (see `DATA-LICENSES.md`).
+- Community congressional committee membership list (`unitedstates/congress-legislators`),
+  dedicated to the Public Domain under CC0 1.0 Universal.
+- Public IRS Form 990 XML bulk files referenced via `GIVING_TUESDAY_S3_BUCKET_BASE`
+  in `sources/shared/irs990_xml_parser.py` are federal IRS Form 990 public-disclosure
+  filings hosted via the GivingTuesday 990 Data Commons open archive.

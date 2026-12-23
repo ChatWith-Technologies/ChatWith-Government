@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "source_url": "https://enforcedata.dol.gov/views/data_catalogs.php",
+    "terms_url": "https://www.dol.gov/general/aboutdol/website-policies",
+    "last_updated": "2026-12-12",
+    "retrieved_at": "2026-12-15T12:00:00Z",
+    "disclaimer": "OSHA citations may be contested, modified, or vacated on appeal. Absence from a snapshot never implies zero workplace incidents or violations."
+  },
+  "results": [
+    {
+      "activity_nr": "1742089",
+      "estab_name": "ALLEGHENY RIVER MATERIALS PLANT",
+      "site_city": "PITTSBURGH",
+      "site_state": "PA",
+      "naics_code": "331110",
+      "open_date": "2025-07-14",
+      "close_case_date": "2025-11-20",
+      "insp_type": "Complaint",
+      "serious_violations": 3,
+      "total_current_penalty_usd": 38400.0
+    },
+    {
+      "activity_nr": "1789412",
+      "estab_name": "CASCADE AEROSPACE ASSEMBLY COMPLEX",
+      "site_city": "EVERETT",
+      "site_state": "WA",
+      "naics_code": "336411",
+      "open_date": "2026-02-03",
+      "close_case_date": null,
+      "insp_type": "Planned",
+      "serious_violations": null,
+      "total_current_penalty_usd": null
+    },
+    {
+      "activity_nr": "1795103",
+      "estab_name": "KEYSTONE LOGISTICS TERMINAL",
+      "site_city": "HARRISBURG",
+      "site_state": "PA",
+      "naics_code": "493110",
+      "open_date": "2026-05-19",
+      "close_case_date": "2026-08-30",
+      "insp_type": "Referral",
+      "serious_violations": 1,
+      "total_current_penalty_usd": 14502.0
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+#guide {
+  width: min(810px, 96vw);
+  max-height: 92dvh;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+#guide header {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 10px;
+  position: static;
+  background: transparent;
+  color: var(--teal);
+}
+#guideTitle {
+  margin: 16px 0 0;
+  font-size: 22px;
+}
+#guideSteps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin: 16px 0 20px;
+}
+#guideSteps button {
+  padding: 10px 1px;
+  font-size: 14px;
+}
+#guideSteps button[aria-pressed="true"],
+button.investigate {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--paper);
+}
+.investigate {
+  margin: 8px 4px;
+}
+#guide ol {
+  padding: 0 0 0 24px;
+  list-style: none;
+}
+#guide .leadEvent,
+.guideCheck {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+#guide .leadEvent > strong,
+#guide summary {
+  color: var(--teal);
+  font-weight: 650;
+}
+#guide .leadEvent:focus {
+  outline: 2px solid var(--teal);
+  outline-offset: 4px;
+}
+#guide summary {
+  cursor: pointer;
+}
+#guide .guideNotice {
+  border-left: 3px solid var(--teal);
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--teal) 6%, transparent);
+  color: var(--ink);
+}
+#guide label {
+  font-size: 14px;
+  font-weight: 600;
+}
+#guide label:not([hidden]) {
+  display: block;
+  margin: 9px 0;
+}
+#guide :is(textarea, input, select) {
+  display: block;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 400;
+  margin-top: 4px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+}
+#guide pre {
+  font: inherit;
+  font-size: 14px;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+#guide .actions {
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+#reportList button {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+@media (max-width: 560px) {
+  #guide {
+    padding: 14px;
+  }
+  #guideSteps button {
+    font-size: 12px;
+  }
+}
+
+.collected {
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--teal) 4%, var(--paper));
+}
+.collectionHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.collectionHead h3 {
+  margin: 0;
+}
+#guide .collected blockquote {
+  border-left: 3px solid var(--teal);
+  padding: 6px 14px;
+  margin: 10px 0;
+  font-size: 15px;
+  white-space: pre-wrap;
+}
+.sourceCard {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.sourceCard[open] > summary {
+  margin-bottom: 12px;
+}
+#guide .sourceCard details {
+  font-size: 13px;
+  margin: 8px 0;
+}
+.sourceCard:last-child {
+  padding-bottom: 0;
+}
+
+.reportUpdates button {
+  margin: 5px;
+  overflow-wrap: anywhere;
+  max-width: 95%;
+}
+
+.firstCheck {
+  border-left: 4px solid var(--teal);
+  background: color-mix(in srgb, var(--teal) 6%, var(--paper));
+  border-radius: 0 12px 12px 0;
+  padding: 17px 20px;
+}
+.firstCheck small {
+  font-size: 11px;
+  letter-spacing: 0.11em;
+  color: var(--teal);
+  font-weight: 700;
+}
+#guide .firstCheck h3 {
+  font-size: 21px;
+  line-height: 1.2;
+  margin: 6px 0;
+}
+.firstCheck strong {
+  display: block;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.analysisActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+#guide .analysis input[hidden] {
+  display: none;
+}
+.analysisActions .investigate {
+  margin: 0;
+}
+.comparePassages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.passage {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  background: var(--paper);
+}
+.passage small {
+  display: block;
+  color: var(--soft);
+}
+.passage blockquote {
+  margin: 10px 0;
+  white-space: pre-wrap;
+  line-height: 1.5;
+  font-size: 16px;
+}
+.passage button {
+  font-size: 13px;
+  margin-top: 12px;
+}
+.analysis > details {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.testClaim {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.analysis .testClaim .passage {
+  margin-bottom: 10px;
+}
+.analysis {
+  margin-bottom: 20px;
+}
+@media (max-width: 580px) {
+  .comparePassages {
+    grid-template-columns: 1fr;
+  }
+  .firstCheck {
+    padding: 14px;
+  }
+  #guide .analysis button {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+}

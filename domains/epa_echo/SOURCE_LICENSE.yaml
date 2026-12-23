@@ -1,0 +1,23 @@
+# Primary Source Redistribution & Compliance Declaration — U.S. EPA ECHO
+sources:
+  - source_id: epa_echo_facility_compliance
+    agency: U.S. Environmental Protection Agency (ECHO)
+    url: https://echo.epa.gov/tools/web-services
+    terms_url: https://www.epa.gov/web-policies-and-procedures/epa-disclaimers
+    copyright_status: us_federal_public_domain_17_usc_105
+    redistribution_allowed: true
+    commercial_restriction: no_official_endorsement
+    contains_individual_pii: false
+    allowed_fields:
+      - registry_id
+      - facility_name
+      - city
+      - state
+      - naics_code
+      - programs
+      - last_inspection_date
+      - formal_actions_5yr
+      - total_penalties_5yr_usd
+      - compliance_status
+    attribution_required: "Source: U.S. Environmental Protection Agency (ECHO). ECHO records are informational and do not constitute formal legal compliance determinations."
+    verified_date: "2026-12-15"

@@ -1,0 +1,59 @@
+name: Good First Agency Pack
+description: Propose or claim a new nonpartisan government agency pack for domains/<agency>/
+title: "[Agency Pack]: <Agency / Dataset Name>"
+labels: ["agency-pack", "good first issue"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to propose a bounded, primary-source government agency pack.
+        Every pack must run independently without Congress-specific assumptions (`bill_id`, `chamber`, or `chatwithcongress.com`).
+  - type: input
+    id: agency
+    attributes:
+      label: Agency & Dataset Name
+      placeholder: "e.g., U.S. GAO Reports Feed / EPA ECHO Facilities / Municipal Budget Line Items"
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: Official Primary Source URL
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: input
+    id: terms_url
+    attributes:
+      label: Official Redistribution / Terms URL
+      description: Do not assume 17 U.S.C. 105 applies to state, municipal, court, or third-party vendor datasets.
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: input
+    id: record_id
+    attributes:
+      label: Canonical Record ID & Date Field
+      placeholder: "e.g., report_number + publication_date (UTC)"
+    validations:
+      required: true
+  - type: textarea
+    id: coverage_limits
+    attributes:
+      label: Coverage Limits & Missing-Data Semantics
+      description: What does absence from a snapshot mean? What should the reader display instead of 0 or $0?
+    validations:
+      required: true
+  - type: checkboxes
+    id: acceptance
+    attributes:
+      label: Acceptance Checklist
+      options:
+        - label: Includes 2-5 real, verified primary-source sample records with real SHA-256 receipts
+          required: true
+        - label: Loader rejects format drift and holds replacement on unexplained record loss
+          required: true
+        - label: Static preview publishes atomically via engine/reader and passes all 3 CI gates
+          required: true
+        - label: Contains zero individual PII, zero secrets, and neutral nonpartisan copy
+          required: true

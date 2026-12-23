@@ -1,0 +1,193 @@
+.caseTabs {
+  flex-wrap: wrap;
+  row-gap: 3px;
+}
+.historyFilters {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 10px;
+  margin: 15px 0;
+}
+.historyFilters label,
+.linked {
+  display: block;
+  margin: 0;
+  font-size: 13px;
+  color: var(--soft);
+}
+.historyFilters label {
+  min-width: 0;
+}
+.historyFilters input,
+.historyFilters select,
+#historyOrder {
+  font-size: 14px;
+  width: 100%;
+  margin: 4px 0 0;
+  display: block;
+  font-weight: 400;
+  color: var(--ink);
+}
+#historyOrder {
+  width: auto;
+  max-width: 100%;
+}
+#history > .hint {
+  margin-top: 7px;
+}
+#history .linked {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+#historyLinked {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--teal);
+}
+#historyCoverage {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--mint);
+  color: var(--teal);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#historyCoverage summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+#historyCoverage p {
+  margin-top: 8px;
+  color: var(--ink);
+}
+#historyCount {
+  font-weight: 600;
+}
+#historyRows .card {
+  margin: 12px 0;
+  padding: 15px 18px;
+  overflow-wrap: anywhere;
+}
+.historyItem h4 {
+  font-size: 16px;
+  margin: 10px 0 0;
+  flex: 1;
+  min-width: 155px;
+}
+.historyItem .amount {
+  font-variant-numeric: tabular-nums;
+  font-size: 17px;
+  margin-top: 8px;
+}
+.historyItem small {
+  color: var(--soft);
+}
+.historyItem .hint {
+  flex: 1;
+  min-width: 150px;
+}
+.historyItem button {
+  color: var(--teal);
+  padding: 7px 12px;
+  font-size: 13px;
+}
+.historyBadges {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.historyItem details {
+  margin-top: 8px;
+}
+.historyItem summary {
+  cursor: pointer;
+  color: var(--teal);
+  font-weight: 600;
+}
+.receiptList {
+  display: grid;
+  grid-template-columns: minmax(95px, 25%) 1fr;
+  gap: 5px 9px;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.receiptList dt {
+  color: var(--soft);
+  font-weight: 600;
+}
+.receiptList dd {
+  min-width: 0;
+}
+@media (max-width: 720px) {
+  .historyFilters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .historyFilters label:first-child,
+  .historyFilters label:nth-child(4) {
+    grid-column: 1 / -1;
+  }
+  .caseTabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+  #historyRows .card {
+    padding: 12px;
+  }
+  #historyNav span {
+    font-size: 12px;
+  }
+  #historyNav button {
+    padding: 7px;
+  }
+}
+
+.positionStrip,
+#holdingTrack {
+  margin: 12px 0;
+  padding: 12px 14px;
+  background: color-mix(in srgb, var(--teal) 6%, transparent);
+  border-left: 3px solid var(--teal);
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+.positionStrip {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 10px;
+}
+.positionStrip strong {
+  display: block;
+  font-size: 15px;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+#holdingTrack h4 {
+  margin: 8px 0;
+}
+#holdingTrack:not([hidden]) + #historyRows {
+  border-left: 2px solid var(--teal);
+  padding-left: 12px;
+  margin-left: 6px;
+}
+#holdingTrack:not([hidden]) + #historyRows .historyItem {
+  position: relative;
+}
+#holdingTrack:not([hidden]) + #historyRows .historyItem:before {
+  content: "";
+  position: absolute;
+  left: -19px;
+  top: 18px;
+  width: 10px;
+  height: 10px;
+  background: var(--teal);
+  border-radius: 50%;
+}
+@media (max-width: 580px) {
+  .positionStrip {
+    grid-template-columns: 1fr;
+  }
+}

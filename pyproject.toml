@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chatwith-government"
+version = "0.4.0"
+description = "Open-source platform for investigating government: connect public records, explore relationships, investigate questions locally or via the live public API, and verify every finding against primary sources."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+# Live API workstation, offline previews, investigations, knowledge graph, BYOD workspace, MCP server, unit tests, and 4-gate checks require only the Python standard library.
+dependencies = []
+
+[project.optional-dependencies]
+db = [
+  "psycopg[binary]==3.3.6",
+]
+onnx = [
+  "onnxruntime==1.24.4",
+  "numpy==2.4.4",
+  "tokenizers==0.22.2",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*", "commons*", "engine*", "domains*", "sources*", "evidence*", "investigations*", "research*", "graph*", "scripts*", "ops*"]

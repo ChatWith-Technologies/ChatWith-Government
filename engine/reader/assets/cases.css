@@ -1,0 +1,371 @@
+aside {
+  min-height: 400px;
+}
+#list {
+  flex: 1;
+  overflow: auto;
+  margin-top: 16px;
+  padding: 3px;
+}
+#list .line {
+  padding: 14px;
+  border-bottom-color: var(--line);
+}
+#list .line[aria-current="true"] {
+  border-color: var(--teal);
+}
+#list .line small {
+  margin-top: 6px;
+}
+#title {
+  overflow-wrap: anywhere;
+}
+.kicker .badge {
+  margin: 0;
+}
+.desk {
+  max-width: 1050px;
+  padding-top: 30px;
+}
+#welcome {
+  text-align: center;
+  margin: 8vh auto;
+  max-width: 560px;
+  padding: 45px 28px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+}
+#welcome p {
+  color: var(--soft);
+  line-height: 1.6;
+  max-width: 425px;
+  margin: 12px auto 22px;
+}
+#welcome svg {
+  margin-bottom: 10px;
+}
+.card {
+  display: block;
+  margin: 15px 0;
+}
+.card .top {
+  margin-bottom: 8px;
+}
+.card .top a,
+.card .top button {
+  font-size: 14px;
+  color: var(--teal);
+}
+h3 span,
+#noteState,
+#docStatus {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--soft);
+}
+#resume {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+  padding: 17px 20px;
+  border-radius: 12px;
+  background: var(--mint);
+  margin: 18px 0;
+}
+#resume small {
+  color: var(--teal);
+  font-weight: 600;
+}
+#resume h3 {
+  margin-top: 4px;
+}
+.action {
+  border-radius: 9px;
+  background: var(--teal);
+  color: var(--paper);
+  padding: 10px 14px;
+  text-decoration: none;
+}
+.fileRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding: 13px 0 7px;
+  margin-top: 6px;
+}
+.fileRow > div:first-child {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.fileRow strong {
+  display: block;
+}
+.fileRow small {
+  display: block;
+  color: var(--soft);
+  margin-top: 4px;
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.fileRow .actions button,
+.fileRow a {
+  font-size: 13px;
+}
+.fileRow .actions a {
+  padding: 7px;
+  text-decoration: none;
+}
+.fileRow .actions a:hover {
+  text-decoration: underline;
+}
+.fileRow button {
+  padding: 6px 9px;
+}
+.fileRow .remove {
+  color: var(--soft);
+  font-size: 17px !important;
+}
+#filterDocs,
+#notes,
+#saveNotes,
+#docStatus {
+  margin-top: 10px;
+}
+#edit,
+#confirm {
+  max-width: 430px;
+}
+dialog .actions {
+  margin-top: 20px;
+}
+#preview pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 65vh;
+  overflow: auto;
+  font: 14px/1.6 system-ui;
+}
+#remove {
+  color: var(--red);
+}
+#term {
+  margin-bottom: 12px;
+}
+#hits {
+  max-height: 45vh;
+  overflow: auto;
+  padding: 4px;
+}
+@media (max-width: 970px) {
+  aside {
+    min-height: auto;
+  }
+  #list {
+    max-height: 160px;
+    margin-top: 5px;
+    flex: auto;
+  }
+  aside .hint {
+    display: none;
+  }
+  .desk {
+    padding-top: 14px;
+  }
+}
+@media (max-width: 650px) {
+  .fileRow {
+    display: block;
+  }
+  .fileRow .actions {
+    justify-content: flex-start;
+    margin-top: 10px;
+  }
+  .fileRow button {
+    min-height: 38px;
+  }
+  header {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 10px;
+    padding: 10px;
+  }
+  .private {
+    display: none;
+  }
+  .mapLink {
+    font-size: 13px;
+  }
+  .brand {
+    width: 100%;
+  }
+  .brand span {
+    display: block;
+  }
+  .card .top {
+    gap: 10px;
+  }
+  #resume {
+    padding: 14px;
+  }
+  .kicker {
+    font-size: 12px;
+  }
+}
+
+.fileRow details {
+  font-size: 12px;
+  margin-top: 5px;
+  color: var(--soft);
+}
+.fileRow summary {
+  cursor: pointer;
+}
+.line strong,
+.line small,
+dialog h3,
+#docStatus {
+  overflow-wrap: anywhere;
+}
+#list .line,
+#hits .line {
+  width: 100%;
+  text-align: left;
+}
+dialog .saveError {
+  color: var(--red);
+}
+
+#morningOpen {
+  width: 100%;
+  margin: 16px 0;
+  flex-shrink: 0;
+}
+#morningOpen[aria-current] {
+  background: var(--mint);
+  color: var(--teal);
+  border-color: var(--teal);
+}
+#morning {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+#morning .top {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#morning select {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 8px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.morningCaption {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--teal);
+  margin-bottom: 6px;
+}
+.morningCounts {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 22px 0;
+}
+.morningCounts button {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  font-size: 13px;
+  gap: 3px;
+  padding: 12px;
+}
+.morningCounts strong {
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.morningCounts button[aria-pressed="true"] {
+  background: var(--teal);
+  color: var(--paper);
+  border-color: var(--teal);
+}
+.morningScope {
+  margin: 10px 0;
+  font-size: 14px;
+}
+.morningScope summary,
+.morningFlag {
+  color: var(--teal);
+  font-weight: 600;
+}
+.morningLine,
+.morningItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.morningLine {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.morningLine button {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.morningItem.card {
+  display: flex;
+  flex-direction: row;
+  margin: 12px 0;
+  padding: 18px 20px;
+  font-size: 14px;
+}
+.morningItem > div {
+  flex: 1 1 270px;
+  min-width: 0;
+}
+.morningItem h4 {
+  margin: 8px 0 4px;
+  font-size: 18px;
+}
+.morningFlag {
+  margin: 8px 0 0;
+}
+.morningWarning {
+  padding: 10px 16px;
+  border-left: 3px solid var(--teal);
+  background: var(--mint);
+}
+#morningBack {
+  margin-bottom: 14px;
+}
+@media (max-width: 970px) {
+  .morningCounts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #list {
+    max-height: 205px;
+  }
+}
+@media (max-width: 520px) {
+  .morningCounts button {
+    padding: 9px;
+    font-size: 12px;
+  }
+  .morningCounts button:last-child {
+    grid-column: span 2;
+  }
+}

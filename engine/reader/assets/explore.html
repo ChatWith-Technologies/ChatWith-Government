@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="cw-csrf" content="__CSRF__">
+<title>Connections · ChatWith Government</title>
+<link rel="stylesheet" href="/explore.css"><link rel="stylesheet" href="/case-tools.css"><script src="/case-tools.js" defer></script>
+    <script src="/explore.js" defer></script>
+</head><body>
+<header>
+  <a href="/" class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path d="M6 9H30M6 9L18 29 30 9" fill="none" stroke="#97e9d5" stroke-width="2"/><g fill="#97e9d5"><circle cx="6" cy="9" r="4"/><circle cx="30" cy="9" r="4"/><circle cx="18" cy="29" r="4"/></g></svg><b>ChatWith™</b><span>Government</span></a>
+  <div class="private"><span class="dot"></span> <span id="workspaceBadge">Private workspace</span></div>
+  <button id="apiTierBtn" hidden>API key (Free · 1 hop)</button>
+  <a href="/companies" id="companies" hidden>Company review</a>
+  <button id="coverage">About the records</button>
+<a id="caseHome" href="/cases">Case files</a></header>
+<main>
+<aside>
+<h1>Connections</h1>
+<form id="lookup" role="search">
+  <label for="query">Find a person or company</label>
+  <div class="searchbox"><input id="query" type="search" placeholder="Name, ticker or record ID" maxlength="120" autocomplete="off" required>
+  <button class="primary" aria-label="Search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m16 16 6 6"/></svg></button></div>
+  <select id="kind" aria-label="Search record type">
+    <option value="">All record types</option><option value="member">Congress members</option>
+    <option value="lobbyist">Lobbyists</option><option value="lobbying">Lobbying clients</option>
+    <option value="sec">SEC filers and companies</option><option value="pac">Political committees</option>
+    <option value="committee">Congressional committees</option>
+    <option value="recipient">Federal award recipients</option>
+    <option value="award">Contracts and assistance</option>
+    <option value="agency">Awarding agency labels</option>
+    <option value="trade">Reported stock transactions</option>
+    <option value="travel">House travel reports</option>
+    <option value="lei">Legal entities (GLEIF)</option>
+    <option value="ein">IRS nonprofits (EIN)</option>
+    <option value="sam">SAM.gov registrations</option>
+    <option value="registrant">Lobbying self-filers</option>
+    <option value="bill">Bills and resolutions</option>
+  </select>
+</form>
+<div class="row sideheading"><h2 id="found">Starting points</h2><button id="reset" hidden>Clear</button></div>
+<div id="matches" aria-live="polite"></div>
+<div id="searchPages" class="row" hidden><button id="older">Previous</button><button id="more">More results</button></div>
+<div class="local"><b id="size">Local records</b><span id="checked"></span><span id="localityNote">Searches stay on this computer. Names alone do not establish identity.</span></div>
+</aside>
+<section class="work" aria-label="Connection explorer">
+  <div id="upgradeBanner" class="upgradeBanner" role="status" hidden>
+    <p id="upgradeText">Need deeper 2–3 hop graphs or higher limits? Connect a ChatWith API key (free or paid) at <a href="https://chatwithcongress.com/developers" target="_blank" rel="noopener noreferrer">chatwithcongress.com/developers</a>.</p>
+    <div class="row"><button id="openApiKey" class="primary">Connect API key</button><a href="https://chatwithlabs.com/portal" target="_blank" rel="noopener noreferrer">Labs Portal ↗</a><button id="dismissUpgrade" aria-label="Dismiss notice">Dismiss</button></div>
+  </div>
+  <div id="notice" role="alert" hidden></div>
+  <div id="empty">Select a search result to open its connections.</div>
+  <div id="workspace" hidden>
+    <div id="trail" aria-label="Records visited"></div>
+    <div class="row title"><div><div id="type"></div><h2 id="name" tabindex="-1"></h2></div>
+      <button id="trace">Find a path</button><div class="toggle"><button id="map" aria-pressed="true">Map</button><button id="branches" aria-pressed="false">Branches</button><button id="list" aria-pressed="false">List</button></div>
+    </div>
+    <div id="identity" hidden aria-label="Company identifiers"></div>
+    <div class="caseButtons"><button id="saveCompany">Save company</button><button id="saveView">Save view</button></div>
+    <div id="working" hidden></div>
+    <p id="held" hidden>Corporate parent leads await review. Path searches exclude those leads. A filed ID match does not verify ownership.</p>
+    <div id="filters" aria-label="Filter connections"></div>
+    <div class="panel">
+      <div class="row tools"><input id="within" type="search" maxlength="100" autocomplete="off" aria-label="Filter this record’s connections" placeholder="Find a connection">
+      <label id="depthWrap" hidden>Depth <select id="depth" aria-label="Graph depth"><option value="1">1 hop (Free)</option><option value="2">2 hops (API key)</option><option value="3">3 hops (API key)</option></select></label>
+      <div id="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="plus" aria-label="Zoom in">+</button></div>
+      <div id="branchTools" hidden><span id="branchCount" role="status"></span><button id="collapse">Collapse all</button></div></div>
+      <div id="plot" role="group" aria-label="Connected records"></div>
+      <section id="evidence" hidden aria-label="Connection evidence">
+        <button id="close" aria-label="Close evidence">×</button>
+        <div id="eKind"></div><h3 id="eName"></h3>
+        <p id="claim"></p><p id="limit"></p>
+        <div class="source"><a id="original" target="_blank" rel="noopener noreferrer">Open original record ↗</a><span id="stamp"></span></div>
+        <details id="proof" hidden><summary>Identifier evidence</summary><p></p></details>
+        <p id="sourceId"></p><button id="pin">Pin connection</button> <button id="extend">Open branch</button> <button id="follow" class="primary">Explore this record →</button>
+      </section>
+      <div class="row pages"><span id="count" role="status"></span><div><button id="prev">← Previous</button><button id="next">Next →</button></div></div>
+    </div>
+    <p class="help">Select a connected record to check the evidence or continue exploring. A link does not establish influence or wrongdoing.</p>
+  </div>
+</section>
+</main>
+<dialog id="paths">
+<button id="exitPath" aria-label="Close path finder">×</button>
+<h2>Find a path</h2>
+<p>From <strong id="start"></strong></p>
+<form id="targetForm"><label for="target">Find another person or company</label>
+<div class="searchbox"><input type="search" id="target" placeholder="Name or ID" required maxlength="120" autocomplete="off">
+<button class="primary">Find</button></div></form>
+<div id="route" aria-live="polite"></div>
+<p class="help">This checks up to three links in either direction. It excludes corporate parent leads. A shared bill or filing does not establish contact, agreement or influence.</p>
+</dialog>
+<dialog id="about">
+<button id="dismiss" aria-label="Close">×</button><h2>About these records</h2>
+<p id="summary"></p>
+<ul id="scope"></ul>
+<p>Congress covers the 119th Congress and its sponsors. Lobbying records cover selected 2025–2026 filings that mention legislation. Lobbyists are linked to clients on a filing, not to every bill it lists.</p>
+<p>Committee contributions cover selected direct gifts in the 2026 election cycle. A committee can be linked to a client only through an accepted disclosure review.</p>
+<p>SEC records include tickers and selected Forms 3, 4 and 5 filed since January 2025 with exactly two distinct filer IDs. A shared filing alone does not establish a role, ownership or employment.</p>
+<p>Committee seats use the community Congress Legislators list. Dates indicate when the list was observed. The online list can change.</p>
+<p>USAspending.gov covers selected positive obligations in fiscal years 2026 and 2027. Obligations are commitments. Actual payments can differ. Recipient names include Dun &amp; Bradstreet (D&amp;B) Open Data as published by USAspending.gov. Agency groups use the exact printed agency name.</p>
+<p>House travel reports since 2025 give the trip start and printed sponsor. Each report is separate.</p>
+<p>Stock disclosures since 2025 include selected parsed House and Senate filings. A transaction can involve a spouse or dependent child. Paper reports and amendments may be missing. Symbols do not connect to SEC issuers.</p>
+<p>Use of this data for any commercial purpose other than news dissemination to the public, for credit ratings, or for soliciting money is prohibited (5 U.S.C. 13107(c)).</p>
+<p>Company IDs stay separate by source. A match requires a filed pair, a reviewed self-filing or an exact federal registration ID. Local coverage is partial. A matching company name or ticker cannot connect two records.</p>
+<p>When available, the ID check uses the July 2026 SAM.gov archive, selected SEC Form N-CEN investment company reports from October 2025 through September 2026 and the GLEIF registry. A USASpending parent is the parent registration listed on one award. It is separate from a GLEIF consolidation lead.</p>
+<p>GLEIF corporate parent leads use active consolidation records at the archive date. These leads await review. They do not establish current ownership or a percentage.</p>
+<p>Each link shows one dated example. Names can vary between filings. Different identifiers remain separate. Missing records can reflect limited coverage. Dates on reviews are separate from event dates.</p>
+<p>Search and map activity stay here. Opening a source leaves this computer and contacts the source website. If the agency restricts access, copy the source ID for a separate lookup.</p>
+</dialog>
+<dialog id="apiKeyDialog" aria-labelledby="apiKeyTitle">
+<button id="closeApiKey" aria-label="Close">×</button>
+<h2 id="apiKeyTitle">ChatWith Public API Key</h2>
+<p id="apiKeyStatus">Free tier active: instant public search and 1-hop graphs work with zero key.</p>
+<p>Need deeper 2–3 hop graphs or higher limits? Connect a ChatWith API key (free or paid) at <a href="https://chatwithcongress.com/developers" target="_blank" rel="noopener noreferrer">chatwithcongress.com/developers</a> or manage keys in <a href="https://chatwithlabs.com/portal" target="_blank" rel="noopener noreferrer">chatwithlabs.com/portal</a>.</p>
+<form id="apiKeyForm">
+  <label for="apiKeyInput">API Key (stored strictly locally, never logged or returned)</label>
+  <input id="apiKeyInput" type="password" placeholder="cwb_live_..." autocomplete="off" maxlength="512">
+  <label><input id="apiKeyPersist" type="checkbox"> Remember locally in this workspace folder</label>
+  <p id="apiKeyError" role="alert"></p>
+  <div class="row"><button type="submit" class="primary">Save API key</button><button type="button" id="clearApiKey">Disconnect key (Free tier)</button></div>
+</form>
+</dialog>
+</body></html>

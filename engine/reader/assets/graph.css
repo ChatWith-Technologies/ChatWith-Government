@@ -1,0 +1,280 @@
+/* ChatWith Government — Interactive 2D/3D/Mobile/Table Knowledge Graph Explorer
+ * Complements reader.css Paper/Dossier palette; zero external CDN deps; works offline.
+ */
+
+.graph-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  margin: 1rem 0;
+}
+
+.view-tabs,
+.mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.view-tab,
+.mode-tab,
+.action-btn {
+  appearance: none;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 0.42rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  min-height: 2.3rem;
+}
+
+.view-tab[aria-pressed="true"],
+.mode-tab[aria-pressed="true"],
+.action-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.state-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.86rem;
+  align-items: center;
+}
+
+.state-filters label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.timeline-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.timeline-bar input[type="range"] {
+  flex: 1;
+  min-width: 11rem;
+  accent-color: var(--accent);
+}
+
+.graph-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(18rem, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .graph-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.graph-canvas-wrap {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 0.75rem;
+  overflow: hidden;
+}
+
+.graph-svg,
+.graph-3d-canvas {
+  width: 100%;
+  height: 460px;
+  display: block;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  touch-action: none;
+}
+
+.graph-node {
+  cursor: pointer;
+}
+
+.graph-node circle {
+  stroke-width: 2;
+}
+
+.graph-node:hover circle,
+.graph-node.selected circle {
+  stroke-width: 3.5;
+}
+
+.graph-node text {
+  fill: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.graph-edge {
+  cursor: pointer;
+  fill: none;
+  stroke-width: 2.35;
+}
+
+.graph-edge.state-confirmed {
+  stroke: var(--accent);
+}
+
+.graph-edge.state-possible {
+  stroke: var(--caution-ink);
+  stroke-dasharray: 6 4;
+}
+
+.graph-edge.state-disputed {
+  stroke: #d97706;
+  stroke-dasharray: 4 3;
+}
+
+.graph-edge.state-excluded {
+  stroke: #b91c1c;
+  stroke-dasharray: 2 4;
+  opacity: 0.85;
+}
+
+.graph-edge.selected {
+  stroke-width: 4.2;
+}
+
+.inspector-panel {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+}
+
+.inspector-panel h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+}
+
+.qa-block {
+  border-top: 1px solid var(--rule);
+  padding-top: 0.65rem;
+  margin-top: 0.65rem;
+}
+
+.qa-block dt {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  font-weight: 700;
+  margin-top: 0.5rem;
+}
+
+.qa-block dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+}
+
+.badge-confirmed {
+  background: var(--highlight);
+  color: var(--ink);
+}
+
+.badge-possible {
+  background: var(--caution-bg);
+  color: var(--caution-ink);
+  border: 1px solid var(--caution-border);
+}
+
+.badge-disputed {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+}
+
+.badge-excluded {
+  background: #fde8e8;
+  color: #9b1c1c;
+  border: 1px solid #f8b4b4;
+}
+
+.path-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  .path-controls {
+    grid-template-columns: 1fr;
+  }
+}
+
+.path-controls select {
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 0.55rem 0.65rem;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.data-table tr:hover {
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.edge-list {
+  display: grid;
+  gap: 0.65rem;
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+
+.edge-list-item {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0.7rem 0.85rem;
+  background: var(--card);
+  cursor: pointer;
+}
+
+.edge-list-item:hover,
+.edge-list-item.selected {
+  border-color: var(--accent);
+}

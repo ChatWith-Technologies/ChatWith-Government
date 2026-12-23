@@ -1,0 +1,26 @@
+# Primary Source Redistribution & Compliance Declaration — openFDA Drug Enforcement
+sources:
+  - source_id: openfda_drug_enforcement
+    agency: U.S. Food and Drug Administration (openFDA)
+    url: https://api.fda.gov/drug/enforcement.json
+    terms_url: https://open.fda.gov/terms/
+    copyright_status: cc0_1_0_public_domain_dedication
+    redistribution_allowed: true
+    commercial_restriction: none_with_disclaimer
+    contains_individual_pii: false
+    allowed_fields:
+      - recall_number
+      - event_id
+      - classification
+      - status
+      - report_date
+      - recall_initiation_date
+      - recalling_firm
+      - state
+      - country
+      - voluntary_mandated
+      - product_description
+      - reason_for_recall
+      - distribution_pattern
+    attribution_required: "Source: U.S. Food and Drug Administration (openFDA). Do not rely on openFDA to make decisions regarding medical care."
+    verified_date: "2026-12-06"

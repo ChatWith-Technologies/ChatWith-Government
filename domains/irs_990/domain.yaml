@@ -1,0 +1,30 @@
+# Declarative Agency Domain Manifest — IRS Form 990 Tax-Exempt Organization Filings
+slug: irs_990
+name: Internal Revenue Service (Form 990 Nonprofit Filings)
+site_host: preview-only.local
+status: preview_reference
+target_schema: irs
+record_id_field: filing_key
+date_type: irs_tax_period
+coverage_note: Bounded reference snapshot of organization-level IRS Form 990 filings under IRC 6104; Schedule B individual donor PII is strictly excluded and missing schedules never render as $0.
+schema_migration: engine/db/migrations/0006_domain_irs_990.sql
+loader_module: domains/irs_990/loader/irs_990.py
+preview_builder: domains/irs_990/preview/build_preview.py
+test_dir: domains/irs_990/tests
+primary_sources:
+  - name: IRS Tax Exempt Organization Search (TEOS) Form 990 Bulk Data
+    url: https://www.irs.gov/charities-non-profits/form-990-series-downloads
+    format: json
+    refresh_cadence: monthly
+    authority: primary_government
+public_pages:
+  - route: /
+    description: Plain-language index of IRS Form 990 filings filterable by return type (990, 990EZ, 990PF)
+  - route: /filings/[filing_key]
+    description: Nonprofit filing detail with official IRS TEOS link, Schedule B redaction note, and SHA-256 receipt
+  - route: /methodology
+    description: IRC 6104 disclosure rules, Schedule B PII exclusion, and missing-schedule caveats
+evidence_gates:
+  missing_is_never_zero: true
+  fail_closed_witness: true
+  no_individual_pii: true

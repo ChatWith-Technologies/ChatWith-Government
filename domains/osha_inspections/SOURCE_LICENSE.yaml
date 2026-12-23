@@ -1,0 +1,23 @@
+# Primary Source Redistribution & Compliance Declaration — U.S. DOL OSHA Enforcement Data
+sources:
+  - source_id: dol_osha_inspections
+    agency: U.S. Department of Labor (OSHA)
+    url: https://enforcedata.dol.gov/views/data_catalogs.php
+    terms_url: https://www.dol.gov/general/aboutdol/website-policies
+    copyright_status: us_federal_public_domain_17_usc_105
+    redistribution_allowed: true
+    commercial_restriction: none
+    contains_individual_pii: false
+    allowed_fields:
+      - activity_nr
+      - estab_name
+      - site_city
+      - site_state
+      - naics_code
+      - open_date
+      - close_case_date
+      - insp_type
+      - serious_violations
+      - total_current_penalty_usd
+    attribution_required: "Source: U.S. Department of Labor, Occupational Safety and Health Administration (OSHA). Initial citations may be contested or amended."
+    verified_date: "2026-12-15"

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ChatWith Source Pack",
+  "type": "object",
+  "required": ["title", "question", "claims", "sources", "caveats", "notApprovedFor"],
+  "properties": {
+    "title": { "type": "string" },
+    "question": { "type": "string" },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["text", "sourceUrls"],
+        "properties": {
+          "text": { "type": "string" },
+          "sourceUrls": {
+            "type": "array",
+            "items": { "type": "string", "format": "uri" },
+            "minItems": 1
+          },
+          "caveat": { "type": "string" }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "url", "sourceFamily"],
+        "properties": {
+          "label": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "sourceFamily": { "type": "string" },
+          "freshnessCheckedAt": { "type": "string" },
+          "knownLimitations": { "type": "string" }
+        }
+      }
+    },
+    "caveats": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "notApprovedFor": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}
