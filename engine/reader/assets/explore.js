@@ -18,6 +18,8 @@ const kinds = {
   lobbying: "Lobbying client",
   bill: "Legislation",
   pac: "FEC committee",
+  person: "Individual",
+  party: "Related party",
 };
 const verbs = caseTools.verbs;
 const icons = {
@@ -40,6 +42,8 @@ Object.assign(icons, {
   lei: icons.lobbying,
   ein: icons.lobbying,
   ticker: icons.sec,
+  person: icons.member,
+  party: icons.lobbying,
 });
 const ns = "http://www.w3.org/2000/svg";
 function el(tag, text, cls) {
@@ -114,7 +118,14 @@ function companyPanel(r) {
   if (panel.hidden) return;
   panel.append(el("strong", identifier(r.center)));
   if (!r.identifiers?.length) {
-    panel.append(el("span", "No verified ID match in this copy."));
+    panel.append(
+      el(
+        "span",
+        liveMode
+          ? "Direct identifier links appear when matched in live public filings."
+          : "No verified ID match in this copy.",
+      ),
+    );
     return;
   }
   for (const e of r.identifiers) {
@@ -156,7 +167,7 @@ function showUpgradeBanner(msg) {
     const p = $("upgradeText");
     p.replaceChildren(
       document.createTextNode(
-        "Need deeper 2–3 hop graphs or higher limits? Connect a ChatWith API key (free or paid) at ",
+        "Need deeper 2–3 hop graphs or higher limits? Request a ChatWith Labs API key (early-access pilot) at ",
       ),
     );
     const a = el("a", "chatwithcongress.com/developers");
@@ -192,7 +203,11 @@ async function api(action, data = {}, path = "/api/local/explore") {
 // branches can expand independently, but a route cannot loop back on itself.
 const branches = new Map();
 let preview = true;
-const edgeKey = (edge) => edge.relation + "/" + edge.peer.id;
+const edgeKey = (edge) =>
+  edge.relation +
+  "/" +
+  edge.peer.id +
+  (edge.edge_id ? "/" + (edge.outgoing ? "out" : "in") + "/" + edge.edge_id : "");
 
 function expand(group, edge, ancestors) {
   const branch = { edge, children: new Map(), rows: [], offset: 0, shown: 3 };
@@ -364,7 +379,9 @@ function drawBranches() {
         "p",
         root.degree
           ? "No connections match this filter."
-          : "No supported links in this copy.",
+          : liveMode
+            ? "No supported links returned from live public records for this entity."
+            : "No supported links in this copy.",
       ),
     );
   $("branchCount").textContent =
@@ -409,7 +426,6 @@ const examples = [
   "Elon Musk",
   "119-hr-1",
 ];
-const liveExamples = ["Boeing", "Nancy Pelosi", "119-hr-1968", "NVIDIA", "HSAS"];
 function item(n, sub, qty) {
   const b = el("button", undefined, "item");
   b.dataset.kind = n.kind;
@@ -444,26 +460,39 @@ async function starting(initial = false) {
   $("found").textContent = "Starting points";
   $("reset").hidden = $("searchPages").hidden = true;
   try {
-    const seeds = liveMode ? liveExamples : examples;
-    const settled = await Promise.allSettled(
-      seeds.map((query) => api("search", { query })),
-    );
-    if (seq !== searchSeq) return;
     const hits = [];
     const seenIds = new Set();
-    for (const itemRes of settled) {
-      if (itemRes.status !== "fulfilled") continue;
-      const first = itemRes.value.matches?.[0];
-      if (first && !seenIds.has(first.id)) {
-        seenIds.add(first.id);
-        hits.push(first);
+    let lastRejected = null;
+    if (liveMode) {
+      const sp = await api("starting_points");
+      if (seq !== searchSeq) return;
+      for (const m of sp.matches || []) {
+        if (m?.id && !seenIds.has(m.id)) {
+          seenIds.add(m.id);
+          hits.push(m);
+        }
+      }
+    } else {
+      const settled = await Promise.allSettled(
+        examples.map((query) => api("search", { query })),
+      );
+      if (seq !== searchSeq) return;
+      for (const itemRes of settled) {
+        if (itemRes.status !== "fulfilled") {
+          lastRejected = itemRes;
+          continue;
+        }
+        const first = itemRes.value.matches?.[0];
+        if (first && !seenIds.has(first.id)) {
+          seenIds.add(first.id);
+          hits.push(first);
+        }
       }
     }
     $("matches").replaceChildren(...hits.map(match));
     if (!hits.length && liveMode) {
-      const rejected = settled.find((s) => s.status === "rejected");
-      $("matches").textContent = rejected
-        ? rejected.reason?.message || "Live public API is currently unavailable."
+      $("matches").textContent = lastRejected
+        ? lastRejected.reason?.message || "Live public API is currently unavailable."
         : "Enter a name, bill ID, or committee to search live public records.";
     }
     if (initial && (startRecord || hits.length) && !current && graphSeq === 0)
@@ -496,7 +525,9 @@ async function lookup(start = 0) {
       $("matches").append(
         el(
           "p",
-          "No match in this local copy. Try a surname, a shorter name or another record type.",
+          liveMode
+            ? "No match in live public records. Try a shorter name, bill ID (e.g. 119-hr-1968), EIN, or another record type."
+            : "No match in this local copy. Try a surname, a shorter name or another record type.",
         ),
       );
     $("searchPages").hidden = !(start || r.more);
@@ -581,7 +612,7 @@ async function load(id, trail, rel, page, focus = false) {
     const groups = Object.entries(r.groups);
     if (rel && !r.groups[rel]) groups.push([rel, 0]);
     for (const [key, count] of [["", all], ...groups]) {
-      const b = el("button", verbs[key] || "All connections");
+      const b = el("button", key ? (verbs[key] || key.replace(/_/g, " ")) : "All connections");
       b.append(el("small", number(count)));
       b.setAttribute("aria-pressed", String(rel === key));
       b.onclick = () => load(id, trail, key, 0);
@@ -594,8 +625,12 @@ async function load(id, trail, rel, page, focus = false) {
         (offset + r.edges.length) +
         " of " +
         number(r.total) +
-        " connections"
-      : "No connections shown";
+        (r.truncated
+          ? "+ returned connections (upstream truncated — additional records may exist)"
+          : " connections")
+      : r.truncated
+        ? "No connections shown (upstream results truncated)"
+        : "No connections shown";
     $("prev").disabled = !offset;
     $("next").disabled = offset + r.edges.length >= r.total;
     resetView();
@@ -672,26 +707,66 @@ function inspect(
   $("follow").textContent = button
     ? "Start a new map here"
     : "Explore this record \u2192";
-  const isMultiHop = edge.is_direct === false || (edge.chain && edge.chain.length > 1);
-  $("pin").textContent = isMultiHop ? "Pin path" : "Pin connection";
-  $("eKind").textContent = isMultiHop
-    ? edge.chain.length + "-hop path · " + detail(peer)
-    : detail(peer);
+  const hasChain = Array.isArray(edge.chain) && edge.chain.length > 1;
+  const isIndirect = edge.is_direct === false || hasChain;
+  $("pin").textContent = hasChain ? "Pin path" : "Pin connection";
+  $("pin").hidden = isIndirect && !hasChain;
+  const stepStates = (edge.chain || []).map((s) =>
+    String(s.evidence_state || "possible").toLowerCase(),
+  );
+  const directState = String(edge.evidence_state || "").toLowerCase();
+  const hasExcluded =
+    ["excluded", "rejected", "disproved"].includes(directState) ||
+    stepStates.some((st) => ["excluded", "rejected", "disproved"].includes(st));
+  const needsReview =
+    !hasExcluded &&
+    (Boolean(edge.needs_review) || directState === "unconfirmed");
+  const hasUnverified =
+    !hasExcluded &&
+    !needsReview &&
+    ((directState && directState !== "verified") ||
+      stepStates.some((st) => st !== "verified"));
+  const stateTag = hasExcluded
+    ? "Excluded · "
+    : needsReview
+      ? "Unconfirmed / needs review · "
+      : hasUnverified
+        ? "Possible / unverified · "
+        : "";
+  const hopCountLabel = hasChain
+    ? edge.chain.length + "-hop path · "
+    : isIndirect
+      ? "Indirect (hop " + (edge.hop || 2) + ") · "
+      : "";
+  $("eKind").textContent = stateTag + hopCountLabel + detail(peer);
   $("eName").textContent = peer.label;
-  $("claim").textContent = isMultiHop
+  $("claim").textContent = hasChain
     ? "Multi-hop path (" +
       edge.chain.map((s) => label(s.from)).concat([label(edge.chain.at(-1).to)]).join(" → ") +
       "). Final direct hop: " +
       claim
     : claim;
-  $("limit").textContent = isMultiHop
-    ? "Not a direct link from " +
-      label(source) +
-      ". Connected through " +
-      (edge.via || []).map(label).join(" → ") +
-      ". " +
-      limit
-    : limit;
+  const stateWarning = hasExcluded
+    ? "Includes an excluded connection — cannot support checked findings. "
+    : needsReview
+      ? (edge.review_reason
+          ? "Review required: " + edge.review_reason + " "
+          : "Unconfirmed connection — historical receipt preserved for human review; cannot support checked findings. ")
+      : hasUnverified
+        ? "Includes an unverified / possible connection — cite only as context until verified. "
+        : "";
+  $("limit").textContent =
+    stateWarning +
+    (hasChain
+      ? "Not a direct link from " +
+        label(source) +
+        ". Connected through " +
+        (edge.via || []).map(label).join(" → ") +
+        ". " +
+        limit
+      : isIndirect
+        ? "Indirect connection (not a direct 1-hop link from " + label(source) + "). " + limit
+        : limit);
   $("stamp").textContent = date + " · " + edge.date;
   $("original").href = edge.url;
   $("proof").hidden = !edge.proof;
@@ -760,7 +835,9 @@ function draw() {
         "p",
         current.center.degree
           ? "No connections match these filters."
-          : "No supported links in this copy. Other records may exist.",
+          : liveMode
+            ? "No supported links returned from live public records. Other records may exist."
+            : "No supported links in this copy. Other records may exist.",
       ),
     );
     return;
@@ -922,6 +999,8 @@ $("pin").onclick = () => {
       from: s.from.id,
       to: s.to.id,
       relation: s.relation,
+      outgoing: Boolean(s.outgoing),
+      edge_id: s.edge_id || "",
     }));
     const chainTitle = edge.chain
       .map((s) => label(s.from))
@@ -931,7 +1010,14 @@ $("pin").onclick = () => {
     return;
   }
   caseTools.offer(
-    { kind: "pin", id: source.id, peer: edge.peer.id, relation: edge.relation },
+    {
+      kind: "pin",
+      id: source.id,
+      peer: edge.peer.id,
+      relation: edge.relation,
+      outgoing: Boolean(edge.outgoing),
+      edge_id: edge.edge_id || "",
+    },
     label(source) + " · " + relationLabel(edge) + " · " + label(edge.peer),
   );
 };
@@ -944,6 +1030,8 @@ function packBranches(group) {
   return Array.from(group.values(), (b) => ({
     peer: b.edge.peer.id,
     relation: b.edge.relation,
+    outgoing: Boolean(b.edge.outgoing),
+    edge_id: b.edge.edge_id || "",
     shown: b.shown,
     offset: b.offset,
     children: packBranches(b.children),
@@ -999,7 +1087,11 @@ async function resumeCase() {
   await load(s.center.id, s.trail || [], s.relation || "", s.offset || 0);
   if (seq !== graphSeq || current?.center.id !== s.center.id) return;
   if (s.edge) {
-    inspect(null, s.edge, current.center, $("name"));
+    const pinnedEdge = Object.assign({}, s.edge, {
+      needs_review: Boolean(s.needs_review || s.edge.needs_review),
+      review_reason: s.review_reason || s.edge.review_reason || "",
+    });
+    inspect(null, pinnedEdge, current.center, $("name"));
     return;
   }
   if (!s.mode) return;
@@ -1159,7 +1251,9 @@ $("targetForm").onsubmit = async (e) => {
     const options = r.matches.filter((n) => n.id !== current.center.id);
     area.replaceChildren();
     if (!options.length)
-      area.textContent = "No other match in this copy. Try another name.";
+      area.textContent = liveMode
+        ? "No other match in live public records. Try another name."
+        : "No other match in this copy. Try another name.";
     if (r.more)
       area.append(
         el(
@@ -1200,21 +1294,53 @@ async function findPath(n) {
         ),
       );
     }
+    const hopLimit = Number(result.max_hops_checked) || 3;
+    const hopWord =
+      hopLimit === 1
+        ? "one link"
+        : hopLimit === 2
+          ? "two links"
+          : hopLimit === 3
+            ? "three links"
+            : hopLimit + " links";
     if (!result.steps.length) {
+      const truncSuffix = result.truncated
+        ? " Upstream search results were truncated, so additional connections may exist outside the returned sample."
+        : " Other connections may exist.";
       area.append(
         el(
           "p",
-          "No path of up to three links to " +
+          "No path of up to " +
+            hopWord +
+            " to " +
             n.label +
-            " in this copy. Other connections may exist.",
+            (liveMode ? " in the returned live records." : " in this copy.") +
+            truncSuffix,
         ),
       );
       return;
     }
+    const pathStepStates = result.steps.map((s) =>
+      String(s.evidence_state || "possible").toLowerCase(),
+    );
+    const pathHasExcluded =
+      String(result.evidence_state || "").toLowerCase() === "excluded" ||
+      pathStepStates.some((st) => ["excluded", "rejected", "disproved"].includes(st));
+    const pathHasUnverified =
+      !pathHasExcluded &&
+      (String(result.evidence_state || "").toLowerCase() === "possible" ||
+        pathStepStates.some((st) => st !== "verified"));
+    const truncNote = result.truncated
+      ? " Upstream results were truncated (searched up to " + hopWord + "); additional paths may exist."
+      : "";
     area.append(
       el(
         "p",
-        "One shortest path in these records. Select a record to open its map.",
+        (pathHasExcluded
+          ? "Warning: This path includes an excluded connection and cannot support checked findings."
+          : pathHasUnverified
+            ? "Note: This path includes an unverified or possible connection — verify independently before citing."
+            : "One shortest path in these records. Select a record to open its map.") + truncNote,
       ),
     );
     function stop(node) {
@@ -1252,16 +1378,23 @@ async function findPath(n) {
         lobbyist: "Lobbyist listed for client",
         sponsor: "Member sponsored bill",
       };
+      const stepSt = String(edge.evidence_state || "possible").toLowerCase();
+      const stepPrefix = ["excluded", "rejected", "disproved"].includes(stepSt)
+        ? "[Excluded] "
+        : stepSt !== "verified"
+          ? "[Possible / unverified] "
+          : "";
       const step = el(
         "div",
-        direction +
+        stepPrefix +
+          direction +
           " " +
           (kind[edge.relation] || "Shared " + relationLabel(edge)),
         "step",
       );
       const a = el(
         "a",
-        (edge.relation === "link" ? "Reviewed " : "") +
+        (edge.relation === "link" && stepSt === "verified" ? "Reviewed " : "") +
           edge.date +
           " · Source ↗",
       );

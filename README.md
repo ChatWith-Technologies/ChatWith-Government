@@ -2,9 +2,13 @@
 
 > **Investigate public spending on your own computer.**
 >
-> Apache-2.0 open-source civic investigation workstation: explore live public congressional, lobbying, campaign-finance, and corporate records at `https://chatwithcongress.com/api/v1/*` with zero private database dumps; keep local case files, 20 MB SHA-256 document vaults, and exact-decimal municipal P-card spending screens 100% on your own machine; and connect Claude Desktop, Cursor, or local models over read-only MCP.
+> Follow public records locally — zero database dumps, zero pip installs, zero AI keys required. Apache-2.0 local civic investigation workstation and read-only MCP server: explore live 119th Congress bills, members, Senate LDA lobbying, FEC PACs, and IRS Form 990 grants at `https://chatwithcongress.com/api/v1/*` with clickable `.gov` receipts on every edge; keep local case files, 20 MB SHA-256 document vaults, and exact-decimal municipal P-card spending screens 100% on your own machine; and connect Claude Desktop, Cursor, or local models over read-only MCP.
 
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Python 3.11+ Stdlib Only](https://img.shields.io/badge/Python-3.11%2B%20stdlib%20only-3776AB.svg)](pyproject.toml)
+[![MCP Read-Only](https://img.shields.io/badge/MCP-Stdio%20%2B%20HTTP-0F766E.svg)](#connect-claude-desktop-or-cursor-read-only-mcp)
+
+![ChatWith Government: Live .gov evidence map, IRS 990 grants, and offline Denver P-card audit](docs/assets/demo.gif)
 
 ---
 
@@ -16,50 +20,52 @@ Requires **Python 3.11+** (core workstation, live public API client, MCP server,
 git clone https://github.com/ChatWith-Technologies/ChatWith-Government.git
 cd ChatWith-Government
 
-# 1. Start the local workstation (binds strictly to 127.0.0.1)
-python scripts/chatwith_app.py --explore --open
+# Start the local workstation (binds strictly to 127.0.0.1)
+python3 scripts/chatwith_app.py --explore --open   # Windows: python scripts/chatwith_app.py --explore --open
 ```
 
 Immediately available in your browser with **zero local SQLite dumps required**:
 
 | Route | What it does | Where data lives |
 | --- | --- | --- |
-| `/explore` | Interactive connection map (Map, Branches, List, shortest paths) querying live `https://chatwithcongress.com/api/v1/*` | Live public records read-only; pins & views stay local |
-| `/companies` | Live public record lookup (lobbying clients, PACs, SEC/tickers/EIN/LEI, members, bills, committees) + reversible local comparison ledger | Local SQLite (`live-company-reviews.sqlite`) |
+| `/explore` | Interactive connection map (Map, Branches, List, shortest paths) querying live `https://chatwithcongress.com/api/v1/*` across bills, members, lobbying clients, PACs, committees, and IRS 990 EIN grants | Live public records read-only; pins & views stay local |
+| `/companies` | Live public record lookup (lobbying clients, PACs, SEC/tickers/EIN/LEI, members, bills, committees) + one-click reversible local comparison ledger | Local SQLite (`live-company-reviews.sqlite`) |
 | `/cases` | Local case files, pinned primary-source citations, 20 MB SHA-256 document vault (PDF/CSV/TSV/XLSX/TXT/DOCX/images), Evidence Board (`Supports`/`Challenges`/`Context`), and on-device document reports | 100% local (`case-files.sqlite` + `case-documents/`) |
-| `/` | Unified 6-tab workbench: Ask & Research Planner, Graph Explorer, Group Comparisons, 25-Source Government Data Library, Private BYOD P-Card Workbench, and 4-Action Commons Review Queue | 100% local |
+| `/` | Unified 6-tab workbench: Live-Aware Ask & Research Planner, Graph Explorer, Group Comparisons, 25-Source Government Data Library, Private BYOD P-Card Workbench, and 4-Action Commons Review Queue | Case notes, local planner & BYOD files stay on this machine; non-private Ask queries call read-only public records unless `--offline` or **Private / local-only** is selected |
 
 ### Connect Claude Desktop or Cursor (Read-Only MCP)
 
-Add this entry to your Claude Desktop or Cursor MCP configuration (JSON-RPC 2.0 over stdio, zero telemetry, read-only):
+Use the **absolute path** to `scripts/mcp_stdio_server.py` (Claude Desktop and Cursor launch stdio MCP servers from your home directory, not the cloned repo folder):
 
 ```json
 {
   "mcpServers": {
     "chatwith-government": {
-      "command": "python",
-      "args": ["scripts/mcp_stdio_server.py"]
+      "command": "python3",
+      "args": ["/ABSOLUTE/PATH/TO/ChatWith-Government/scripts/mcp_stdio_server.py"]
     }
   }
 }
 ```
 
-By default, `query_graph`, `search_sources`, `resolve_entities`, and `run_flagship_investigation` query **live public records** at `https://chatwithcongress.com/api/v1/*` (plus any local workspace loaded via `--data-dir`) and **never** return fictional demonstration records unless you explicitly pass `--demo`.
+- **Windows:** set `"command": "python"` and use `"C:\\path\\to\\ChatWith-Government\\scripts\\mcp_stdio_server.py"`.
+- **Zero-install hosted option:** connect any Streamable HTTP MCP client directly to `https://chatwithcongress.com/api/mcp` (11 read-only civic tools, no account required).
+- By default, `query_graph`, `search_sources`, `resolve_entities`, and `run_flagship_investigation` query **live public records** at `https://chatwithcongress.com/api/v1/*` (plus any local workspace loaded via `--data-dir`) and **never** return fictional demonstration records unless you explicitly pass `--demo`.
 
 ---
 
-## Free Tier vs. API Key Tier (`CHATWITH_API_KEY`)
+## Free Civic Core vs. ChatWith Labs API Key (`CHATWITH_API_KEY`)
 
-ChatWith Government works immediately on the **Free Tier** with no account or API key required:
+ChatWith Government works immediately on the **Free Civic Core** (`$0` forever) with no account or API key required:
 
-| Capability | Free Tier (Default — No Key) | API Key Configured (`CHATWITH_API_KEY`) |
+| Capability | Free Civic Core (Default — No Account) | ChatWith Labs `cwb_live_*` Key (Early-Access Pilot) |
 | --- | --- | --- |
-| Public entity search (`/api/v1/search`) | Included | Higher rate limits |
-| Entity dossiers (members, bills, PACs, lobbying, committees, SEC/EIN/LEI) | Included | Higher rate limits |
-| Knowledge graph traversal (`/api/v1/graph/neighborhood`) | **1-hop (`depth=1`)** | **2–3 hop (`depth=2..3`)** |
+| Public entity search (`/api/v1/search`) | Included (`$0` forever) | Higher metered rate limits |
+| Entity dossiers (members, bills, PACs, lobbying, committees, SEC/EIN/LEI) | Included (`$0` forever) | Higher metered rate limits |
+| Knowledge graph traversal (`/api/v1/graph/neighborhood`) | **1-hop (`depth=1`)** | **2–3 hop (`depth=2..3`)** *(staged; early-access pilot via [chatwithlabs.com/portal](https://chatwithlabs.com/portal))* |
 | Local `/cases` vault, 20 MB SHA-256 uploads, BYOD P-card screen, Commons queue | 100% local offline | 100% local offline |
 
-Need deeper 2–3 hop graphs or higher limits? Get a free or paid ChatWith API key at **[chatwithcongress.com/developers](https://chatwithcongress.com/developers)** (or manage keys at **[chatwithlabs.com/portal](https://chatwithlabs.com/portal)**), then either export it in your environment or connect it inside `/explore`:
+Need higher metered limits, custom cross-source receipted dossiers, or early-access 2–3 hop multi-hop graphs? Review API & MCP docs at **[chatwithcongress.com/developers](https://chatwithcongress.com/developers)** or request an invite at **[chatwithlabs.com/portal](https://chatwithlabs.com/portal)**, then export your key or connect it inside `/explore`:
 
 ```bash
 # Linux / macOS
@@ -103,10 +109,10 @@ python scripts/investigate.py run \
 
 Runs `pcard-usd/2` Denver multi-line collapse (`accounting_mode="repeated_amount"`, `layout="denver"`) on 220 real City and County of Denver P-card rows from [data.colorado.gov/d/66zf-qjdd](https://data.colorado.gov/d/66zf-qjdd), returning exact SHA-256 receipts, scrubbed cardholder fields, benign explanations, and a public-records follow-up draft.
 
-Or run on your own local municipal CSV/TSV/XLSX file (private file stays strictly local; add `--lookup-live` to optionally query sanitized public vendor names only):
+Or run on your own local municipal CSV/TSV/XLSX file (private file stays strictly local; pass `--summary` for a concise terminal audit report, or add `--lookup-live` to optionally query sanitized public vendor names only):
 
 ```bash
-python scripts/investigate.py pcard-screen --file path/to/local_pcard.csv --layout denver
+python scripts/investigate.py pcard-screen --file investigations/samples/real_denver_pcard_sample.csv --layout denver --summary
 ```
 
 ### 2. Trace a Real 119th Congress Bill -> Lobbying -> Reviewed PAC Links
@@ -156,7 +162,7 @@ See [commons/methodology/README.md](commons/methodology/README.md), [commons/sou
 
 ### Local or Remote LLM Configuration (Offline Deterministic by Default)
 
-ChatWith Government runs **100% offline with zero AI keys** by default (`OfflineDeterministicBackend`). You can optionally point the research planner at a local OpenAI-compatible server (Ollama, llama.cpp, vLLM) or explicitly opt into OpenAI/Anthropic:
+The research planner runs **100% deterministic with zero AI keys** by default (`OfflineDeterministicBackend` — no external LLM calls). Note the distinction between AI and public-record lookups: by default, `/explore`, `/companies`, and non-private questions in Ask query the read-only public API at `https://chatwithcongress.com/api/v1/*`. Pass `--offline` (or place a pinned local `connections.sqlite` archive in `--data-dir`) to disable all outbound network requests across the entire workstation. Inside Ask, checking **Private / local-only** blocks outbound API and remote LLM calls for that individual Ask request. You can optionally point the research planner at a local OpenAI-compatible server (Ollama, llama.cpp, vLLM) or explicitly opt into OpenAI/Anthropic:
 
 ```bash
 # 1. Local OpenAI-compatible server (data stays on this machine)

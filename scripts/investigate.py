@@ -102,8 +102,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     pcard_p.add_argument("--file", type=Path, required=True, help="Local P-card CSV/TSV/XLSX file (stays strictly local)")
     pcard_p.add_argument("--layout", choices=("standard", "denver", "austin"), default="standard")
-    pcard_p.add_argument("--accounting-mode", choices=("none", "repeated_amount", "sum_lines"), default="none")
+    pcard_p.add_argument("--accounting-mode", choices=("none", "repeated_amount", "sum_lines"), default=None)
     pcard_p.add_argument("--lookup-live", action="store_true", help="Opt in to querying sanitized vendor names via chatwithcongress.com/api/v1/search")
+    pcard_p.add_argument("--summary", action="store_true", help="Print a concise human-readable terminal summary instead of full JSON")
 
     csub_p = sub.add_parser(
         "commons-submit",
@@ -249,6 +250,25 @@ def main(argv: list[str] | None = None) -> int:
             accounting_mode=args.accounting_mode,
             lookup_live=args.lookup_live,
         )
+        if args.summary:
+            lr = result.get("local_report") or {}
+            f0 = (lr.get("findings") or [{}])[0]
+            m = f0.get("metrics") or {}
+            leads = m.get("leads") or []
+            print(f"ChatWith Government — Local P-Card Audit Summary ({args.file.name})")
+            print(f"  Private file stayed local : {result.get('private_file_stayed_local')}")
+            print(f"  Input SHA-256             : {m.get('input_sha256') or 'n/a'}")
+            print(f"  Eligible transactions     : {m.get('transactions_screened')} (from {m.get('rows_input')} rows; {m.get('rows_collapsed', 0)} lines collapsed)")
+            print(f"  Exact screened total      : ${m.get('total_screened_usd')}")
+            print(f"  Omitted (missing/credits) : {m.get('excluded_missing_amount', 0)} missing, {m.get('excluded_credits_or_zero', 0)} credits/zeros")
+            print(f"  Scrubbed PII columns      : {', '.join(m.get('scrubbed_person_columns') or []) or 'none present'}")
+            print(f"  Research leads flagged    : {len(leads)}")
+            for idx, ld in enumerate(leads, start=1):
+                print(f"    [{idx}] {ld.get('rule')} | {ld.get('vendor')} | {ld.get('date')} | ${ld.get('total_usd_exact') or ld.get('total_usd')} ({ld.get('count')} charges)")
+                print(f"        Benign alternative : {ld.get('alternative_explanation')}")
+                print(f"        Records question   : {ld.get('records_question')}")
+            print(f"  Replay bundle SHA-256     : {(lr.get('replay_bundle') or {}).get('bundle_sha256') or 'n/a'}")
+            return 0
         print(json.dumps(result, indent=2))
         return 0
 

@@ -253,8 +253,42 @@ const resetBoard = (() => {
     }
     if (source.event.path) {
       const p = source.event.path;
+      const pathState = String(
+        source.event.evidence_state || p.evidence_state || "",
+      ).toLowerCase();
+      if (["excluded", "rejected", "disproved"].includes(pathState)) {
+        panel.append(
+          el(
+            "p",
+            "Excluded path step: " +
+              (source.event.review_reason ||
+                p.review_reason ||
+                "One or more hops in this saved path have been excluded by upstream records; context only."),
+            "reviewNotice",
+          ),
+        );
+      } else if (source.event.needs_review || p.needs_review || pathState === "unconfirmed") {
+        panel.append(
+          el(
+            "p",
+            "Review required: " +
+              (source.event.review_reason ||
+                p.review_reason ||
+                "One or more hops in this saved path are unconfirmed or disputed; context only."),
+            "reviewNotice",
+          ),
+        );
+      }
       panel.append(el("p", source.event.info.limit));
       (p.steps || []).forEach((step, idx) => {
+        const stepState = String(step.evidence_state || "").toLowerCase();
+        const stepTag = ["excluded", "rejected", "disproved"].includes(stepState)
+          ? " \u00b7 EXCLUDED"
+          : step.needs_review || stepState === "unconfirmed"
+            ? " \u00b7 Needs review"
+            : stepState && stepState !== "verified"
+              ? " \u00b7 Unverified"
+              : "";
         const hopLabel =
           "Hop " +
           (idx + 1) +
@@ -265,8 +299,12 @@ const resetBoard = (() => {
           " (" +
           (caseTools.verbs[step.relation] || step.relation) +
           (step.date ? " \u00b7 " + step.date : "") +
+          stepTag +
           ")";
         panel.append(el("small", hopLabel));
+        if (step.review_reason) {
+          panel.append(el("p", "Hop " + (idx + 1) + " review notice: " + step.review_reason, "reviewNotice"));
+        }
         if (step.url) {
           const hopUrl = link(
             "Hop " + (idx + 1) + " original record \u2197",
@@ -291,6 +329,34 @@ const resetBoard = (() => {
       return;
     }
     const { center, edge, pin, info } = source.event;
+    const evState = String(edge.evidence_state || "").toLowerCase();
+    if (source.event.needs_review || evState === "unconfirmed") {
+      panel.append(
+        el(
+          "p",
+          "Review required: " +
+            (source.event.review_reason ||
+              "Upstream public records no longer confirm this connection; historical receipt preserved for human review and cannot support checked findings."),
+          "reviewNotice",
+        ),
+      );
+    } else if (["excluded", "rejected", "disproved"].includes(evState)) {
+      panel.append(
+        el(
+          "p",
+          "Excluded connection — cannot support checked findings.",
+          "reviewNotice",
+        ),
+      );
+    } else if (evState && evState !== "verified") {
+      panel.append(
+        el(
+          "p",
+          "Unverified / possible connection — cite only as context until verified.",
+          "reviewNotice",
+        ),
+      );
+    }
     panel.append(
       el("p", info.limit),
       el("small", center.id + " / " + edge.peer.id),
@@ -355,7 +421,21 @@ const resetBoard = (() => {
           "recordType",
         ),
       );
-      if (e.pin) header.append(el("small", "Pinned"));
+      if (e.pin) {
+        const pinState = String(
+          e.path
+            ? e.evidence_state || e.path.evidence_state || ""
+            : (e.edge && e.edge.evidence_state) || "",
+        ).toLowerCase();
+        const pinBadge = ["excluded", "rejected", "disproved"].includes(pinState)
+          ? "Pinned · Excluded"
+          : e.needs_review || (e.path && e.path.needs_review) || pinState === "unconfirmed"
+            ? "Pinned · Needs review (unconfirmed)"
+            : pinState && pinState !== "verified"
+              ? "Pinned · Unverified"
+              : "Pinned";
+        header.append(el("small", pinBadge));
+      }
       const details = el("details", undefined, "sourceDetail");
       details.append(el("summary", "Source and limits"));
       citationDetail(details, { event: e });

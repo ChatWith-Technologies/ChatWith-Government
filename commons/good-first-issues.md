@@ -62,9 +62,9 @@ into live hosted databases.
     - **What to do:** Add a step-by-step script using `investigations/real_workflows.py` against live `https://chatwithcongress.com/api/v1/*` and offline fixtures, printing verified vs uncertain edges separately.
     - **Acceptance:** Runs cleanly in <60 seconds with zero API key and zero AI subscription.
 
-12. **`ui: add plain-English 4-button Commons drawer to local workspace HTML`**
-    - **What to do:** Wire `Add a source`, `Suggest a connection`, `Correct a record`, and `Challenge a finding` buttons in `app/ui_template.py` to `/api/local/commons/submit` using the existing CSRF header.
-    - **Acceptance:** Keyboard-accessible, works offline, and displays the 7-state review badge clearly.
+12. **`ui: add custom CSV column-mapping preview and threshold presets to Private Document Workbench`**
+    - **What to do:** Enhance Tab 5 (`Private Document Workbench`) in `app/ui_template.py` so users can preview detected CSV headers (`vendor`, `date`, `amount`, `transaction_ref`, scrubbed PII columns) and select common municipal P-card approval thresholds (`$2,500`, `$5,000`, `$10,000`, `$50,000`) before screening locally.
+    - **Acceptance:** Keyboard-accessible, works 100% offline with zero network calls, and displays scrubbed PII columns transparently.
 
 13. **`mcp: expose bill-to-lobbying and commons-submit tools in scripts/mcp_stdio_server.py`**
     - **What to do:** Add read-only `bill_to_lobbying_trace` and local `commons_queue_list` tools to the stdio MCP server with JSON Schema validation.

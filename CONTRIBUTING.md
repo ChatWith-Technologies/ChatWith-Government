@@ -45,20 +45,21 @@ You can strengthen the platform directly by contributing domain knowledge:
 
 ## Mandatory Local Verification Before Opening a Pull Request
 
-Every pull request must pass all three public gates locally:
+Every pull request must pass all four public release gates locally:
 
 ```bash
 python3 scripts/local_setup.py --preview-only
-python3 scripts/check_public_gates.py --with-tests
+python3 scripts/check_public_gates.py --with-tests --release-gate-10
 ```
 
 Windows PowerShell:
 
 ```powershell
 py -3.12 scripts/local_setup.py --preview-only
-py -3.12 scripts/check_public_gates.py --with-tests
+py -3.12 scripts/check_public_gates.py --with-tests --release-gate-10
 ```
 
 - **Gate 1:** Strict domain manifests, verified rights (`SOURCE_LICENSE.yaml`), source catalog integrity, and fail-closed templates.
 - **Gate 2:** Zero secrets, private/Tailscale IPs, workstation paths, LLM-wrapper loaders, or `COALESCE(..., 0)` money SQL.
 - **Gate 3:** Engine, evidence, sources, investigations, research, graph, and domain unit tests plus atomic static previews (including the flagship investigation & interactive knowledge graph).
+- **Gate 4:** 10-item public-release criteria including offline real-records verification, `--demo` isolation, and zero-PII replay guarantees.

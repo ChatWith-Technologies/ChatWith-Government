@@ -230,7 +230,7 @@ def _make_mock_live_api() -> tuple[HTTPServer, threading.Thread, str, dict[str, 
                     "connection_what": "BOEING COMPANY named 119-HR-1968 in 4 LDA filings.",
                     "connection_when": "2025-Q1",
                     "source_url": "https://lda.gov/filings/public/filing/c3db01f8-831f-4ed4-b55e-5667fe3c3d42/print/",
-                    "conclusion_scope": "Documents LDA bill mention only.",
+                    "conclusion_scope": "Documents LDA bill mention only; does not establish influence.",
                     "attributes": {"filings": 4},
                 },
                 {
@@ -322,7 +322,7 @@ def _make_mock_live_api() -> tuple[HTTPServer, threading.Thread, str, dict[str, 
                     "connection_what": "Rep. Cole, Tom sponsored 119-HR-1968.",
                     "connection_when": "2025-03-10",
                     "source_url": "https://www.congress.gov/bill/119th-congress/house-bill/1968",
-                    "conclusion_scope": "Documents primary sponsorship.",
+                    "conclusion_scope": "Documents primary sponsorship in GPO BILLSTATUS.",
                     "attributes": {"role": "sponsor"},
                 }
             ],
@@ -1086,7 +1086,7 @@ class UnifiedZeroSqliteWorkstationTests(unittest.TestCase):
             ("/api/v1/redirect-404", "not_found"),
             ("/api/v1/redirect-500", "unavailable"),
             ("/api/v1/redirect-204", "unavailable"),
-            ("/api/v1/redirect-bad-json", "unavailable"),
+            ("/api/v1/redirect-bad-json", "invalid_payload"),
         ):
             with self.subTest(redirect_target=target_path):
                 self.mock_state["redirect_to"] = None

@@ -234,7 +234,7 @@ def scope(c):
     if c["skipped"]:
         files += f" Skipped or unreadable files · {c['skipped']}."
     if c["reader"] == "unavailable":
-        files += " Local text reader unavailable. Only record checks are shown."
+        files += ' Local text reader unavailable. Only record checks are shown. (Optional on-device reader: pip install -e ".[onnx]" && python scripts/install_evidence_reader.py)'
     elif c["reader"] == "no comparable text":
         files += " No comparable text for the language check."
     else:

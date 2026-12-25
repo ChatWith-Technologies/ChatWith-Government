@@ -61,6 +61,347 @@ CONTENT_TYPES = {
 }
 
 
+_FAVICON_SVG = (
+    b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">'
+    b'<rect width="36" height="36" rx="8" fill="#11293b"/>'
+    b'<path d="M8 11H28M8 11L18 27 28 11" fill="none" stroke="#97e9d5" stroke-width="2.2"/>'
+    b'<g fill="#97e9d5"><circle cx="8" cy="11" r="3.5"/><circle cx="28" cy="11" r="3.5"/><circle cx="18" cy="27" r="3.5"/></g>'
+    b'</svg>'
+)
+
+_ASK_BILL_CANONICAL_TOKEN_RE = re.compile(
+    r"(?<![A-Za-z0-9.\-])(?<![A-Za-z]['\u2018\u2019])(\d+)-(hconres|sconres|hjres|sjres|hres|sres|hr|s)-([^\s;:?!)\"\u201c\u201d]*)",
+    re.IGNORECASE,
+)
+_ASK_BILL_SHORT_TOKEN_RE = re.compile(
+    r"(?<![A-Za-z0-9.\-])(?<![A-Za-z]['\u2018\u2019])(h\.?\s*con\.?\s*res\.?|s\.?\s*con\.?\s*res\.?|h\.?\s*j\.?\s*res\.?|s\.?\s*j\.?\s*res\.?|h\.?\s*res\.?|s\.?\s*res\.?|h\.?\s*r\.?|s\.?)\s+([^\s;:?!)\"\u201c\u201d]*)",
+    re.IGNORECASE,
+)
+_ASK_BILL_SHORT_COMPACT_RE = re.compile(
+    r"(?<![A-Za-z0-9.\-])(?<![A-Za-z]['\u2018\u2019])(h\.?\s*con\.?\s*res\.?|s\.?\s*con\.?\s*res\.?|h\.?\s*j\.?\s*res\.?|s\.?\s*j\.?\s*res\.?|h\.?\s*res\.?|s\.?\s*res\.?|h\.?\s*r\.?|s\.?)(-?\d[^\s;:?!)\"\u201c\u201d]*)",
+    re.IGNORECASE,
+)
+_ASK_CONGRESS_EXPLICIT_RE = re.compile(
+    r"\b(\d+)(?:st|nd|rd|th)\s+congress\b|\bcongress\s*(?:#|no\.?\s*)?(\d+)\b|\((\d+)(?:st|nd|rd|th)\)",
+    re.IGNORECASE,
+)
+_ASK_STOP_WORDS = frozenset(
+    {
+        "which", "what", "who", "where", "when", "why", "how", "does", "did", "do", "are", "is",
+        "the", "a", "an", "on", "in", "of", "to", "for", "with", "from", "about", "show", "me",
+        "find", "check", "lobbying", "filings", "filing", "cite", "cites", "cited", "mention",
+        "mentions", "reported", "activity", "records", "public", "document", "this", "request",
+        "money", "contributions", "donors", "pacs", "pac", "votes", "bill", "bills",
+    }
+)
+
+
+def _clean_bill_number_tail(raw_tail: str) -> str:
+    """Strip outer sentence punctuation/quotes and valid English possessive ('s / ’s) without masking invalid identifiers."""
+    cleaned = raw_tail.rstrip(".,;:?!)]\"'\u2018\u2019\u201c\u201d")
+    if re.search(r"['\u2019][sS]$", cleaned):
+        cleaned = re.sub(r"['\u2019][sS]$", "", cleaned)
+        cleaned = cleaned.rstrip("\"' \u2018\u2019\u201c\u201d")
+    return cleaned
+
+
+def _parse_ask_bill_reference(question: str) -> tuple[str | None, dict[str, Any] | None]:
+    """Return (exact_bill_id, issue_info) validating ALL bill tokens in a question without guessing or dropping extra bills."""
+    found_bills: list[str] = []
+    canonical_spans: list[tuple[int, int]] = []
+    for m in _ASK_BILL_CANONICAL_TOKEN_RE.finditer(question):
+        canonical_spans.append((m.start(), m.end()))
+        cong = int(m.group(1))
+        btype = m.group(2).lower()
+        tail = _clean_bill_number_tail(m.group(3))
+        raw_tok = f"{m.group(1)}-{m.group(2)}-{tail}"
+        if re.fullmatch(r"\d+", tail):
+            bnum = int(tail)
+            if 93 <= cong <= 130 and 1 <= bnum <= 99999:
+                bid = f"{cong}-{btype}-{bnum}"
+                if bid not in found_bills:
+                    found_bills.append(bid)
+                continue
+        return None, {
+            "mode": "bill_invalid",
+            "bill_citation": raw_tok,
+            "message": (
+                f"'{raw_tok}' is not a valid Congressional bill identifier "
+                "(supported Congresses are 93–130 with a whole bill number from 1 to 99999, e.g. '119-hr-1968')."
+            ),
+            "suggested_ids": ["119-hr-1968"],
+        }
+
+    def _overlaps_canonical(start: int, end: int) -> bool:
+        return any(not (end <= cs or start >= ce) for cs, ce in canonical_spans)
+
+    short_candidates = sorted(
+        list(_ASK_BILL_SHORT_TOKEN_RE.finditer(question))
+        + list(_ASK_BILL_SHORT_COMPACT_RE.finditer(question)),
+        key=lambda mo: mo.start(),
+    )
+    seen_short_spans: list[tuple[int, int]] = []
+    ambiguous_issues: list[dict[str, Any]] = []
+    for m2 in short_candidates:
+        if _overlaps_canonical(m2.start(), m2.end()) or any(
+            not (m2.end() <= ss or m2.start() >= se) for ss, se in seen_short_spans
+        ):
+            continue
+        raw_prefix = m2.group(1)
+        btype = re.sub(r"[\s.]+", "", raw_prefix).lower()
+        tail = _clean_bill_number_tail(m2.group(2))
+        # Skip non-numeric ordinary prose matches (e.g. "S corporation" or "is the") and KEEP scanning!
+        if not re.match(r"^-?\d", tail):
+            continue
+        seen_short_spans.append((m2.start(), m2.end()))
+        cit_str = f"{raw_prefix.strip()} {tail}".strip()
+        if not re.fullmatch(r"\d+", tail):
+            return None, {
+                "mode": "bill_invalid",
+                "bill_citation": cit_str,
+                "message": (
+                    f"'{cit_str}' is not a valid bill number "
+                    "(bill numbers must be positive whole integers up to 99999, e.g. '119-hr-1968')."
+                ),
+                "suggested_ids": ["119-hr-1968"],
+            }
+        bnum = int(tail)
+        if not (1 <= bnum <= 99999):
+            return None, {
+                "mode": "bill_invalid",
+                "bill_citation": cit_str,
+                "message": (
+                    f"'{cit_str}' is not a valid bill number "
+                    "(bill numbers must be positive integers up to 99999, e.g. '119-hr-1968')."
+                ),
+                "suggested_ids": ["119-hr-1968"],
+            }
+        explicit_congresses: set[int] = set()
+        invalid_congresses: set[int] = set()
+        for cm in _ASK_CONGRESS_EXPLICIT_RE.finditer(question):
+            raw_c = cm.group(1) or cm.group(2) or cm.group(3)
+            if raw_c:
+                c_val = int(raw_c)
+                if 93 <= c_val <= 130:
+                    explicit_congresses.add(c_val)
+                else:
+                    invalid_congresses.add(c_val)
+        if invalid_congresses:
+            bad_c = sorted(invalid_congresses)[0]
+            return None, {
+                "mode": "bill_invalid",
+                "bill_citation": f"{cit_str} (Congress {bad_c})",
+                "message": (
+                    f"Congress {bad_c} is outside the supported range (93rd–130th Congress). "
+                    "Specify a valid Congress number, e.g. '119-hr-1968'."
+                ),
+                "suggested_ids": [f"119-{btype}-{bnum}", f"118-{btype}-{bnum}"],
+            }
+        if len(explicit_congresses) == 1:
+            cong = next(iter(explicit_congresses))
+            bid = f"{cong}-{btype}-{bnum}"
+            if bid not in found_bills:
+                found_bills.append(bid)
+        else:
+            ambiguous_issues.append(
+                {
+                    "mode": "bill_ambiguous",
+                    "bill_citation": cit_str,
+                    "bill_type": btype,
+                    "bill_number": bnum,
+                    "suggested_ids": [f"119-{btype}-{bnum}", f"118-{btype}-{bnum}"],
+                }
+            )
+
+    if len(found_bills) > 1:
+        listed = ", ".join(b.upper() for b in found_bills)
+        return None, {
+            "mode": "bill_ambiguous",
+            "bill_citation": " / ".join(b.upper() for b in found_bills),
+            "suggested_ids": found_bills,
+            "message": (
+                f"Your question names multiple distinct bills ({listed}). "
+                "Ask about one bill at a time so filings and records stay strictly separated, "
+                "or open each bill individually in the Connection Map below."
+            ),
+        }
+    if len(found_bills) == 1 and ambiguous_issues:
+        amb_cits = [found_bills[0].upper()] + [a["bill_citation"] for a in ambiguous_issues]
+        sugg = list(found_bills)
+        for a in ambiguous_issues:
+            for sid in a.get("suggested_ids") or []:
+                if sid not in sugg:
+                    sugg.append(sid)
+        return None, {
+            "mode": "bill_ambiguous",
+            "bill_citation": " / ".join(amb_cits),
+            "suggested_ids": sugg[:6],
+            "message": (
+                f"Your question references multiple bills ({', '.join(amb_cits)}). "
+                "Ask about one bill at a time with an explicit Congress number so filings are not conflated."
+            ),
+        }
+    if len(found_bills) == 1:
+        return found_bills[0], None
+    if ambiguous_issues:
+        return None, ambiguous_issues[0]
+    return None, None
+
+
+def _extract_ask_bill_id(question: str) -> str | None:
+    exact_id, _ = _parse_ask_bill_reference(question)
+    return exact_id
+
+
+def _build_live_ask_evidence(
+    question: str,
+    live_api: Any,
+    *,
+    include_possible_paths: bool = True,
+) -> dict[str, Any] | None:
+    """Query live read-only public records for Tab 1 Ask when running online (fail-safe)."""
+    if live_api is None or getattr(live_api, "offline", False):
+        return None
+    bill_id, issue_info = _parse_ask_bill_reference(question)
+    if issue_info is not None:
+        issue_mode = issue_info.get("mode") or "bill_ambiguous"
+        cit = issue_info["bill_citation"]
+        sugg = issue_info.get("suggested_ids") or []
+        if issue_mode == "bill_invalid":
+            return {
+                "mode": "bill_invalid",
+                "bill_citation": cit,
+                "suggested_ids": sugg,
+                "message": issue_info["message"],
+                "non_causality_notice": "Bill references must specify a valid Congress (93–130) and positive bill number before querying public records.",
+            }
+        return {
+            "mode": "bill_ambiguous",
+            "bill_citation": cit,
+            "suggested_ids": sugg,
+            "message": issue_info.get("message") or (
+                f"'{cit}' can refer to different bills across sessions of Congress. "
+                f"Specify the Congress number (for example, '{sugg[0]}' or '{cit} in the 118th Congress') "
+                "so we inspect the exact legislation you mean."
+            ),
+            "non_causality_notice": "Confirming a single bill and Congress number prevents attributing filings to the wrong bill.",
+        }
+    if bill_id:
+        try:
+            trace = run_bill_to_lobbying_investigation(
+                bill_id,
+                allow_live=True,
+                allow_demo=False,
+                api_client=live_api,
+            )
+            if trace.get("status") == "ok" and (trace.get("edges") or trace.get("bill")):
+                bill_obj = trace.get("bill") or {}
+                canonical_id = str(trace.get("bill_id") or f"bill:{bill_id}")
+                target_lower = canonical_id.lower()
+
+                def _is_direct_to_bill(edge: dict[str, Any]) -> bool:
+                    if edge.get("is_direct") is False:
+                        return False
+                    raw_hop = edge.get("hop")
+                    if raw_hop is not None and (isinstance(raw_hop, bool) or not isinstance(raw_hop, int) or raw_hop != 1):
+                        return False
+                    s = str(edge.get("source") or "").strip().lower()
+                    t = str(edge.get("target") or "").strip().lower()
+                    return bool(s and t and s != t and target_lower in (s, t))
+
+                def _is_clean_verified_edge(edge: dict[str, Any]) -> bool:
+                    return (
+                        _is_direct_to_bill(edge)
+                        and not edge.get("disputed")
+                        and not edge.get("needs_review")
+                        and not edge.get("conflict")
+                    )
+
+                all_verified = [e for e in (trace.get("verified_edges") or []) if _is_clean_verified_edge(e)]
+                all_uncertain = (
+                    [e for e in (trace.get("uncertain_edges") or []) if _is_direct_to_bill(e)]
+                    if include_possible_paths
+                    else []
+                )
+                verified_edges = all_verified[:12]
+                uncertain_edges = all_uncertain[:12]
+                excluded_omitted = len(trace.get("excluded_edges") or [])
+                trace_counts = trace.get("counts") or {}
+                return {
+                    "mode": "bill_trace",
+                    "entity_id": canonical_id,
+                    "label": str(bill_obj.get("label") or canonical_id),
+                    "counts": trace_counts,
+                    "bill_counts": ((bill_obj.get("record") or {}).get("counts") or {}),
+                    "edges": verified_edges,
+                    "verified_edges": verified_edges,
+                    "verified_total": len(all_verified),
+                    "verified_shown": len(verified_edges),
+                    "uncertain_edges": uncertain_edges,
+                    "uncertain_total": len(all_uncertain),
+                    "uncertain_shown": len(uncertain_edges),
+                    "truncated": bool(trace_counts.get("truncated")),
+                    "excluded_edges_omitted": excluded_omitted,
+                    "include_possible_paths": bool(include_possible_paths),
+                    "non_causality_notice": trace.get("non_causality_notice") or "",
+                    "explore_url": f"/explore#{canonical_id}",
+                    "checked_at": trace.get("checked_at"),
+                }
+            return None
+        except Exception:
+            return None
+    tokens = [
+        tok for tok in re.findall(r"[A-Za-z0-9][A-Za-z0-9.\-]{1,30}", question)
+        if tok.lower() not in _ASK_STOP_WORDS
+    ]
+    query = " ".join(tokens[:4]).strip()
+    if len(query) < 2:
+        return None
+    try:
+        resp = live_api.search(query, limit=8)
+        if resp.get("status") != "ok":
+            return None
+        raw_data = resp.get("data")
+        inner = raw_data.get("data") if isinstance(raw_data, dict) and isinstance(raw_data.get("data"), dict) else raw_data
+        if not isinstance(inner, dict) or not isinstance(inner.get("results"), list):
+            return None
+        raw_items = inner["results"]
+        parsed_results: list[dict[str, Any]] = []
+        for it in raw_items[:8]:
+            if not isinstance(it, dict):
+                return None
+            if "entity_id" in it and it.get("entity_id") is not None:
+                if not isinstance(it.get("entity_id"), str) or not it["entity_id"].strip():
+                    return None
+                eid = it["entity_id"].strip()
+            elif "id" in it and it.get("id") is not None:
+                if not isinstance(it.get("id"), str) or not it["id"].strip():
+                    return None
+                eid = it["id"].strip()
+            else:
+                return None
+            parsed_results.append(
+                {
+                    "entity_id": eid,
+                    "kind": str(it.get("kind") or ""),
+                    "label": str(it.get("label") or it.get("name") or eid),
+                    "subtitle": it.get("subtitle"),
+                    "source_url": it.get("source_url"),
+                    "explore_url": f"/explore#{eid}",
+                }
+            )
+        return {
+            "mode": "entity_search",
+            "query": query,
+            "searched": True,
+            "results": parsed_results,
+            "non_causality_notice": "Public filings document names, amounts, and dates only; records alone do not establish motive or causation.",
+            "checked_at": resp.get("checked_at"),
+        }
+    except Exception:
+        return None
+
+
 def is_loopback_host(host_header: str | None) -> bool:
     """Strictly validate that an HTTP Host header names loopback only (blocks DNS rebinding)."""
     if not host_header:
@@ -146,7 +487,7 @@ def create_server(
         _allow_loopback_for_tests=_allow_loopback_for_tests,
         _allow_insecure_http_auth_for_tests=_allow_insecure_http_auth_for_tests,
     )
-    local_archive_pinned = (root_dir / "connections.sqlite").is_file()
+    local_archive_pinned = state.local_archive_pinned
     live_explorer = LiveExplorerAdapter(state.live_api, root_dir)
     live_reviews = LiveCompanyReviews(root_dir, live_explorer)
     cases = CaseFiles(
@@ -264,6 +605,10 @@ def create_server(
             parsed = urlparse(self.path)
             path = parsed.path
             qs = parse_qs(parsed.query)
+
+            if path == "/favicon.ico":
+                self._send_bytes(_FAVICON_SVG, "image/svg+xml")
+                return
 
             if path in ("/explore", "/explore.js", "/explore.css", "/companies", "/companies.js", "/companies.css",
                          "/cases", "/cases.js", "/cases.css", "/board.js", "/board.css", "/history.js", "/history.css", "/activity.js", "/activity.css", "/leads.js", "/briefing.js", "/morning.js", "/reports.js", "/reports.css", "/leads.css", "/case-tools.js", "/case-tools.css"):
@@ -454,6 +799,17 @@ def create_server(
                 if self.headers.get("X-Local-Action") != "live-lookup":
                     self._send_json({"error": "Explicit X-Local-Action: live-lookup header required for outbound API calls.", "code": "missing_local_action"}, HTTPStatus.FORBIDDEN)
                     return
+                if state.is_local_archive_pinned or getattr(state.live_api, "offline", False):
+                    self._send_json(
+                        {
+                            "status": "offline",
+                            "offline": True,
+                            "local_archive_pinned": state.is_local_archive_pinned,
+                            "error": "Offline or pinned local-archive mode is active; outbound live public API lookups are disabled.",
+                        },
+                        HTTPStatus.SERVICE_UNAVAILABLE,
+                    )
+                    return
                 q = (qs.get("q") or [""])[0].strip()
                 if not q:
                     self._send_json({"error": "Missing required query parameter `q`.", "code": "invalid_param"}, HTTPStatus.BAD_REQUEST)
@@ -467,6 +823,17 @@ def create_server(
             if path == "/api/v1/live/graph":
                 if self.headers.get("X-Local-Action") != "live-lookup":
                     self._send_json({"error": "Explicit X-Local-Action: live-lookup header required for outbound API calls.", "code": "missing_local_action"}, HTTPStatus.FORBIDDEN)
+                    return
+                if state.is_local_archive_pinned or getattr(state.live_api, "offline", False):
+                    self._send_json(
+                        {
+                            "status": "offline",
+                            "offline": True,
+                            "local_archive_pinned": state.is_local_archive_pinned,
+                            "error": "Offline or pinned local-archive mode is active; outbound live public API lookups are disabled.",
+                        },
+                        HTTPStatus.SERVICE_UNAVAILABLE,
+                    )
                     return
                 eid = (qs.get("id") or [""])[0].strip()
                 if not eid:
@@ -486,6 +853,17 @@ def create_server(
             if path == "/api/v1/live/bill-investigation":
                 if self.headers.get("X-Local-Action") != "live-lookup":
                     self._send_json({"error": "Explicit X-Local-Action: live-lookup header required for outbound API calls.", "code": "missing_local_action"}, HTTPStatus.FORBIDDEN)
+                    return
+                if state.is_local_archive_pinned or getattr(state.live_api, "offline", False):
+                    self._send_json(
+                        {
+                            "status": "offline",
+                            "offline": True,
+                            "local_archive_pinned": state.is_local_archive_pinned,
+                            "error": "Offline or pinned local-archive mode is active; outbound live public API lookups are disabled.",
+                        },
+                        HTTPStatus.SERVICE_UNAVAILABLE,
+                    )
                     return
                 bid = (qs.get("bill_id") or [""])[0].strip()
                 if not bid:
@@ -578,7 +956,7 @@ def create_server(
 
             if path in ("/api/local/explore","/api/local/companies"):
                 try:
-                    if local_archive_pinned:
+                    if state.is_local_archive_pinned:
                         if path == "/api/local/companies":
                             result = review_company(state.data_dir, body)
                         else:
@@ -622,11 +1000,19 @@ def create_server(
                 inputs = copy.deepcopy(state.flagship_inputs) if sample and state.flagship_inputs is not None else None
                 if inputs is not None:
                     inputs["include_possible_paths"] = inc_poss
+                contains_private_byod = bool(body.get("contains_private_byod", False))
+                strict_local_only = bool(
+                    body.get("local_only", False)
+                    or contains_private_byod
+                    or getattr(state.live_api, "offline", False)
+                    or state.is_local_archive_pinned
+                )
                 try:
                     report = state.engine.investigate(
                         question,
                         inputs=inputs,
-                        contains_private_byod=bool(body.get("contains_private_byod", False)),
+                        contains_private_byod=contains_private_byod,
+                        local_only=strict_local_only,
                     )
                 except LLMUnavailableError as exc:
                     self._send_json(
@@ -675,7 +1061,41 @@ def create_server(
                             "replay_sha256": report.method_result.replay_bundle["bundle_sha256"],
                         },
                     )
-                self._send_json({**report.to_dict(), "is_fictional_sample": sample})
+                live_evidence = None
+                if (
+                    report.method_result is None
+                    and not strict_local_only
+                    and not state.allow_demo
+                ):
+                    live_evidence = _build_live_ask_evidence(
+                        question,
+                        state.live_api,
+                        include_possible_paths=inc_poss,
+                    )
+                report_dict = report.to_dict()
+                if isinstance(live_evidence, dict) and live_evidence.get("mode") in ("bill_trace", "entity_search"):
+                    bm = str(report_dict.get("backend_mode") or "offline_deterministic")
+                    planner_label = (
+                        "Offline catalog planner"
+                        if bm == "offline_deterministic"
+                        else ("Local AI research planner" if bm == "local_openai_compatible" else f"Remote AI research planner ({bm})")
+                    )
+                    report_dict["planner_note"] = (
+                        f"Live public records were queried above via chatwithcongress.com/api/v1. "
+                        f"The {planner_label.lower()} below reviews source catalog coverage separately."
+                    )
+                    if str(report_dict.get("editorial_brief") or "").startswith("No source records were searched."):
+                        report_dict["editorial_brief"] = (
+                            f"{planner_label} summary (separate from the live public-record lookup shown above). "
+                            + str(report_dict["editorial_brief"]).removeprefix("No source records were searched.").strip()
+                        )
+                self._send_json(
+                    {
+                        **report_dict,
+                        "is_fictional_sample": sample,
+                        "live_evidence": live_evidence,
+                    }
+                )
                 return
 
             if path == "/api/local/graph/nl":

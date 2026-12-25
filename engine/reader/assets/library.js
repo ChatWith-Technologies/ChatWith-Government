@@ -94,8 +94,10 @@
       const result = await response.json();
       if (status) status.textContent = sample
         ? result.coverage.total_indexed_records + " examples from " + result.indexed_sources + " sources. ICIJ import is disabled."
-        : result.details.map((d) => names[d.source_id] + " · " +
-          (d.blocked ? "unavailable, previous records kept" : d.received + " received")).join(" · ");
+        : (result.offline
+          ? "Offline mode active — external agency refresh disabled; previous saved records kept."
+          : result.details.map((d) => names[d.source_id] + " · " +
+            (d.blocked ? "unavailable, previous records kept" : d.received + " received")).join(" · "));
       if (examples) examples.checked = sample;
       await load();
       if (sample) el("record-search").focus();

@@ -118,6 +118,10 @@ main {
 aside {
   padding: 26px 21px 18px;
   background: var(--paper);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 .upgradeBanner {
   background: #edf7f5;
@@ -141,10 +145,20 @@ aside {
   flex-direction: column;
   gap: 10px;
 }
-  border-right: 1px solid var(--line);
+#apiKeyDialog label:has(input[type="checkbox"]) {
   display: flex;
-  flex-direction: column;
-  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  cursor: pointer;
+}
+input[type="checkbox"] {
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  flex: none;
+  accent-color: var(--teal);
 }
 h1,
 h2,
@@ -372,6 +386,7 @@ select {
 }
 .wires path {
   fill: none;
+  stroke: #627d91;
   stroke-width: 1.65;
   opacity: 0.63;
 }
@@ -402,6 +417,18 @@ select {
 [data-kind="lobbying"] {
   --tone: #006f60;
   --tint: #dff6ef;
+}
+[data-kind="ein"] {
+  --tone: #0f766e;
+  --tint: #dcf5f1;
+}
+[data-kind="person"] {
+  --tone: #365cb3;
+  --tint: #e6eeff;
+}
+[data-kind="party"] {
+  --tone: #516578;
+  --tint: #edf2f6;
 }
 .badge {
   display: grid;

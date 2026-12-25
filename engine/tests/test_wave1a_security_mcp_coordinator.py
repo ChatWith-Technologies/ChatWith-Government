@@ -662,8 +662,9 @@ class ExplicitOfflineLlmAndCoordinatorTests(unittest.TestCase):
                     ws.prepare_llm_excerpts([doc.doc_id], backend=remote_backend)
 
                 engine = AutonomousInvestigationEngine(backend=remote_backend)
-                with self.assertRaises(PrivateBYODRemoteBlockedError):
-                    engine.investigate("Summarize private memo", contains_private_byod=True)
+                priv_report = engine.investigate("Summarize private memo", contains_private_byod=True)
+                self.assertEqual(priv_report.backend_mode, "offline_deterministic")
+                self.assertTrue(all(t.execution_mode in ("offline_deterministic", "deterministic_tool") for t in priv_report.plan))
 
             # Local loopback backend is allowed without remote BYOD opt-in
             local_backend = LocalOpenAIClient(

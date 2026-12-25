@@ -8,7 +8,7 @@ from typing import Any
 from engine.reader.html_shell import escape
 
 
-def _format_provider_badge(llm_status: dict[str, Any]) -> tuple[str, str]:
+def _format_provider_badge(llm_status: dict[str, Any], *, api_offline: bool = False) -> tuple[str, str]:
     provider_mode = str(llm_status.get("provider_mode") or "offline_deterministic")
     model_name = str(llm_status.get("model_name") or "offline-deterministic")
     is_remote = bool(llm_status.get("is_remote") or llm_status.get("data_leaves_machine"))
@@ -20,11 +20,16 @@ def _format_provider_badge(llm_status: dict[str, Any]) -> tuple[str, str]:
     if provider_mode == "local_llm":
         return (
             "badge-local",
-            f"Local LLM ({model_name}) — Data stays on this machine",
+            f"Local LLM ({model_name}) — Local model (private files stay on this machine)",
+        )
+    if api_offline:
+        return (
+            "badge-local",
+            "Offline deterministic — Offline mode (all queries stay on this machine)",
         )
     return (
         "badge-local",
-        "Offline deterministic — Data stays on this machine",
+        "Offline deterministic — Local AI off (private files stay on this machine)",
     )
 
 
@@ -41,16 +46,34 @@ def render_app_html(
     llm_status = dict(initial_snapshot.get("llm_status") or {})
     api_tier = dict(initial_snapshot.get("api_tier") or {})
     api_mode = str(api_tier.get("mode") or "free")
+    api_pinned = bool(api_tier.get("local_archive_pinned", False))
+    api_offline = bool(api_tier.get("offline", False) or api_pinned)
     api_tier_badge = (
-        "Live API: Key configured (server-enforced depth)"
-        if api_mode == "api_key_configured"
-        else "Live API: Free tier (1-hop)"
+        "Pinned local archive (offline)"
+        if api_pinned
+        else (
+            "Offline mode (local only)"
+            if api_offline
+            else (
+                "Live API: Key configured (server-enforced depth)"
+                if api_mode == "api_key_configured"
+                else "Live API: Free tier (1-hop)"
+            )
+        )
     )
-    badge_cls, badge_text = _format_provider_badge(llm_status)
+    badge_cls, badge_text = _format_provider_badge(llm_status, api_offline=api_offline)
     ask_note_html = (
         '<p class="example-note">Example investigation (--demo mode). The bill is real. The lobbying, donations and votes in this example are fictional.</p>'
         if allow_demo
-        else '<p class="lead">Query live public records in <a href="/explore">Explore connections</a>, compare entities in <a href="/companies">Company review</a>, build local <a href="/cases">Case files</a>, or plan a research method below.</p>'
+        else (
+            '<p class="lead">Pinned local archive active — all queries stay strictly on this computer.</p>'
+            if api_pinned
+            else (
+                '<p class="lead">Offline mode active — questions stay strictly on this computer.</p>'
+                if api_offline
+                else '<p class="lead">Public questions query read-only records at <strong>chatwithcongress.com/api/v1</strong> (private BYOD files never leave this machine). Check <em>Private / local-only</em> below to keep a question strictly local, or open <a href="/explore">Explore connections</a>.</p>'
+            )
+        )
     )
     ask_default_val = (
         "Who tried to shape H.R. 1968, who gave campaign money, and how did lawmakers vote?"
@@ -58,7 +81,7 @@ def render_app_html(
         else ""
     )
     ask_placeholder = (
-        "Ask a civic research question (e.g. 'Which lobbying filings cite H.R. 1968?')"
+        "Ask a civic research question (e.g. 'Which lobbying filings cite 119-hr-1968?' or 'Boeing')"
     )
     flagship_link_html = (
         '<a class="action-btn" href="/api/v1/investigations/flagship" target="_blank" rel="noopener">Export example</a>'
@@ -214,13 +237,14 @@ def render_app_html(
       {ask_note_html}
       <div class="record-card">
         <div class="field-row">
-          <input id="ask-question" type="text" value="{escape(ask_default_val)}" placeholder="{escape(ask_placeholder)}" aria-label="Civic question">
+          <input id="ask-question" type="text" style="min-width:min(24rem,100%);" value="{escape(ask_default_val)}" placeholder="{escape(ask_placeholder)}" aria-label="Civic question">
           <button id="ask-run-btn" class="primary-btn" type="button">Investigate</button>
-          <span id="llm-provider-badge" class="pill {badge_cls}" role="status" aria-live="polite">{escape(badge_text)}</span>
           <button id="open-library" class="action-btn" type="button">Search official records</button>
         </div>
         <div class="pill-row">
+          <span id="llm-provider-badge" class="pill {badge_cls}" role="status" aria-live="polite">{escape(badge_text)}</span>
           <label><input id="opt-include-possible" type="checkbox" checked> Show possible connections separately from verified totals.</label>
+          <label><input id="opt-private-byod" type="checkbox"> Private / local-only question (do not query chatwithcongress.com)</label>
           <button id="btn-print-summary" class="action-btn" type="button" onclick="window.print()">Print Summary</button>
           {flagship_link_html}
         </div>
@@ -482,7 +506,7 @@ def render_app_html(
     "use strict";
     var snap = JSON.parse(document.getElementById("app-snapshot").textContent || "{{}}");
 
-    function esc(s) {{ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }}
+    function esc(s) {{ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }}
 
     function getCsrfToken() {{
       var meta = document.querySelector('meta[name="cw-csrf"]');
@@ -562,19 +586,107 @@ def render_app_html(
     document.getElementById("ask-run-btn").addEventListener("click", function() {{
       var q = document.getElementById("ask-question").value;
       var incPoss = document.getElementById("opt-include-possible").checked;
-      postLocalJson("/api/local/ask", {{ question: q, include_possible_paths: incPoss }})
+      var privByodEl = document.getElementById("opt-private-byod");
+      var isPrivate = Boolean(privByodEl && privByodEl.checked);
+      document.getElementById("ask-result-box").textContent = isPrivate
+        ? "Planning strictly local research (zero external calls)..."
+        : "Checking records...";
+      postLocalJson("/api/local/ask", {{ question: q, include_possible_paths: incPoss, contains_private_byod: isPrivate, local_only: isPrivate }})
         .then(function(data) {{
           if (data.method_result) {{
             data.method_result.replay_sha256 = data.method_result.replay_bundle.bundle_sha256;
             renderActiveFinding(data.method_result);
+          }} else if (data.live_evidence && (data.live_evidence.mode === "bill_ambiguous" || data.live_evidence.mode === "bill_invalid")) {{
+            var amb = data.live_evidence;
+            var badgeText = amb.mode === "bill_invalid" ? "Invalid bill reference" : "Clarification needed";
+            var suggHtml = (amb.suggested_ids || []).map(function(bid) {{
+              return "<a class=\\"action-btn\\" style=\\"display:inline-block;text-decoration:none;margin-right:0.5rem;\\" href=\\"/explore#bill:" + esc(bid) + "\\">Open " + esc(bid.toUpperCase()) + " in Connection Map &rarr;</a>";
+            }}).join("");
+            document.getElementById("ask-result-box").innerHTML =
+              "<div class=\\"card-meta\\"><span class=\\"pill badge-possible\\">" + badgeText + "</span><span>" + esc(amb.bill_citation) + "</span></div>" +
+              "<p style=\\"margin:0.5rem 0;\\">" + esc(amb.message) + "</p>" +
+              "<p class=\\"coverage-note\\">" + esc(amb.non_causality_notice) + "</p>" +
+              "<p style=\\"margin:0.65rem 0 0;\\">" + suggHtml + "</p>";
+          }} else if (data.live_evidence && data.live_evidence.mode === "bill_trace") {{
+            var le = data.live_evidence;
+            var bc = le.bill_counts || {{}};
+            var renderEdgeList = function(list, badgeCls, badgeLabel) {{
+              return (list || []).map(function(e) {{
+                var urlHtml = (e.source_url && e.source_url.indexOf("https://") === 0)
+                  ? " · <a href=\\"" + esc(e.source_url) + "\\" target=\\"_blank\\" rel=\\"noopener noreferrer\\">Primary source &nearr;</a>"
+                  : "";
+                return "<li class=\\"edge-list-item\\"><span class=\\"pill " + badgeCls + "\\">" + esc(badgeLabel) + "</span> <strong>" + esc(e.connection_what) + "</strong><div class=\\"coverage-note\\">" +
+                  esc(e.connection_when) + urlHtml + "<br>" + esc(e.conclusion_scope) + "</div></li>";
+              }}).join("");
+            }};
+            var verifiedList = le.verified_edges || le.edges || [];
+            var uncertainList = le.uncertain_edges || [];
+            var verifiedTotal = (le.verified_total != null) ? le.verified_total : verifiedList.length;
+            var uncertainTotal = (le.uncertain_total != null) ? le.uncertain_total : uncertainList.length;
+            var verifiedHeading = verifiedTotal > verifiedList.length
+              ? "Verified public-record connections (showing " + esc(verifiedList.length) + " of " + esc(verifiedTotal) + " returned)"
+              : "Verified public-record connections (" + esc(verifiedList.length) + ")";
+            var uncertainHeading = uncertainTotal > uncertainList.length
+              ? "Possible / unverified connections — separate from verified totals (showing " + esc(uncertainList.length) + " of " + esc(uncertainTotal) + " returned)"
+              : "Possible / unverified connections — separate from verified totals (" + esc(uncertainList.length) + ")";
+            var verifiedHtml = verifiedList.length
+              ? "<h3>" + verifiedHeading + "</h3><ul class=\\"card-list\\">" + renderEdgeList(verifiedList, "badge-confirmed", "Verified") + "</ul>"
+              : "<p class=\\"coverage-note\\">No verified direct connections returned in this preview.</p>";
+            var uncertainHtml = uncertainList.length
+              ? "<h3 style=\\"margin-top:0.85rem;\\">" + uncertainHeading + "</h3><ul class=\\"card-list\\">" + renderEdgeList(uncertainList, "badge-possible", "Possible / unverified") + "</ul>"
+              : "";
+            var truncatedNote = (le.truncated || (le.counts && le.counts.truncated))
+              ? "<p class=\\"coverage-note\\" style=\\"margin-top:0.6rem;\\">Coverage warning: Upstream public-record results were truncated at the query limit; additional connections may exist outside the returned sample.</p>"
+              : "";
+            var excludedNote = le.excluded_edges_omitted
+              ? "<p class=\\"coverage-note\\" style=\\"margin-top:0.6rem;\\">" + esc(le.excluded_edges_omitted) + " excluded/disproved connection(s) omitted from supported findings.</p>"
+              : "";
+            document.getElementById("ask-result-box").innerHTML =
+              "<div class=\\"card-meta\\"><span class=\\"pill badge-confirmed\\">Live public records</span>" +
+              "<span>" + esc(le.entity_id) + "</span>" +
+              (bc.lobbying_clients != null ? "<span>" + esc(bc.lobbying_clients) + " lobbying clients</span>" : "") +
+              (bc.linked_lobbying_pacs != null ? "<span>" + esc(bc.linked_lobbying_pacs) + " linked PACs</span>" : "") +
+              "</div>" +
+              "<h2 style=\\"margin:0.35rem 0;\\">" + esc(le.label) + "</h2>" +
+              "<p class=\\"coverage-note\\">" + esc(le.non_causality_notice) + "</p>" +
+              "<p style=\\"margin:0.6rem 0;\\"><a class=\\"primary-btn\\" style=\\"display:inline-block;text-decoration:none;\\" href=\\"" + esc(le.explore_url) + "\\">Open in Connection Map &rarr;</a></p>" +
+              verifiedHtml + uncertainHtml + truncatedNote + excludedNote;
+          }} else if (data.live_evidence && data.live_evidence.mode === "entity_search") {{
+            var es = data.live_evidence;
+            var resList = es.results || [];
+            var resItems = resList.map(function(it) {{
+              var srcHtml = (it.source_url && it.source_url.indexOf("https://") === 0)
+                ? " · <a href=\\"" + esc(it.source_url) + "\\" target=\\"_blank\\" rel=\\"noopener noreferrer\\">Source &nearr;</a>"
+                : "";
+              return "<li class=\\"edge-list-item\\"><strong>" + esc(it.label) + "</strong> <span class=\\"pill\\">" + esc(it.kind) + "</span>" +
+                "<div class=\\"coverage-note\\">" + esc(it.subtitle || it.entity_id) + " · <a href=\\"" + esc(it.explore_url) + "\\">Explore connections &rarr;</a>" + srcHtml + "</div></li>";
+            }}).join("");
+            document.getElementById("ask-result-box").innerHTML =
+              "<div class=\\"card-meta\\"><span class=\\"pill badge-confirmed\\">Live public records</span><span>Query: " + esc(es.query) + "</span><span>" + esc(resList.length) + " match" + (resList.length === 1 ? "" : "es") + "</span></div>" +
+              "<p class=\\"coverage-note\\" style=\\"margin:0.4rem 0;\\">" + esc(es.non_causality_notice) + "</p>" +
+              (resList.length
+                ? "<ul class=\\"card-list\\">" + resItems + "</ul>"
+                : "<p style=\\"margin:0.5rem 0;\\">Checked live public records at chatwithcongress.com/api/v1 for <strong>" + esc(es.query) + "</strong> — 0 matching records found.</p>");
           }} else {{
             document.getElementById("ask-result-box").textContent = "No findings for this question. The plan below suggests where to look.";
           }}
           var tasks = (data.plan || []).map(function(t) {{
             return "<li><strong>" + esc(t.role_id) + "</strong> [" + esc(t.execution_mode) + " / " + esc(t.model_used) + " / " + esc(t.runtime_ms) + "ms]: " + esc(t.output_summary) + "</li>";
           }}).join("");
+          var hasLiveLookup = Boolean(data.live_evidence && (data.live_evidence.mode === "bill_trace" || data.live_evidence.mode === "entity_search"));
+          var bm = String(data.backend_mode || "offline_deterministic");
+          var plannerModeLabel = bm === "offline_deterministic"
+            ? "Offline Method Planner"
+            : (bm === "local_openai_compatible" ? "Local AI Method Planner" : "Remote AI Method Planner");
+          var planHeading = hasLiveLookup
+            ? (plannerModeLabel + " &amp; Source Catalog Coverage")
+            : "Research Coordinator Plan &amp; Independent Critic";
+          var planIntro = data.planner_note
+            ? "<p class=\\"coverage-note\\">" + esc(data.planner_note) + "</p>"
+            : "";
           document.getElementById("ask-plan-box").innerHTML =
-            "<h2 style=\\"margin-top:0;\\">Research Coordinator Plan &amp; Independent Critic</h2>" +
+            "<h2 style=\\"margin-top:0;\\">" + planHeading + "</h2>" +
+            planIntro +
             "<p><strong>Session:</strong> " + esc(data.session_status) + " · <strong>Method:</strong> <code>" + esc(data.selected_method_id || "discovery") + "</code> · <strong>Critic:</strong> " + esc((data.critic_review || {{}}).verdict) + "</p>" +
             "<p>" + esc(data.editorial_brief) + "</p><ul>" + tasks + "</ul>";
         }})
@@ -721,6 +833,8 @@ def render_app_html(
       var limitVal = document.getElementById("byod-approval-limit").value.trim();
       var femVal = document.getElementById("byod-fiscal-end-month").value.trim();
       var layoutVal = document.getElementById("byod-layout").value.trim();
+      var outEl = document.getElementById("byod-output");
+      outEl.textContent = "Screening locally (zero cloud uploads)...";
       postLocalJson("/api/local/byod/upload", {{
         filename: document.getElementById("byod-filename").value,
         content: document.getElementById("byod-content").value,
@@ -729,10 +843,54 @@ def render_app_html(
         layout: layoutVal || "standard"
       }})
         .then(function(d) {{
-          document.getElementById("byod-output").textContent = JSON.stringify(d, null, 2);
+          var doc = d.document || {{}};
+          var scr = d.spending_screen || null;
+          var hasScreen = Boolean(scr && Array.isArray(scr.findings) && scr.findings.length > 0);
+          var f0 = hasScreen ? scr.findings[0] : null;
+          var m = (f0 && f0.metrics) ? f0.metrics : {{}};
+          var leads = Array.isArray(m.leads) ? m.leads : [];
+          var scrubbed = (m.scrubbed_person_columns || []).join(", ") || "none present";
+          var statusPill = !hasScreen
+            ? "<span class=\\"pill\\">Saved Locally — Spending Screen Unavailable</span>"
+            : (leads.length > 0
+              ? "<span class=\\"pill badge-confirmed\\">Offline Spending Screen Complete — " + esc(leads.length) + " Lead" + (leads.length === 1 ? "" : "s") + " Flagged</span>"
+              : "<span class=\\"pill badge-confirmed\\">Offline Spending Screen Complete — 0 Leads</span>");
+          var bodyHtml = !hasScreen
+            ? "<p style=\\"margin:0.5rem 0;\\">Private copy saved locally with a SHA-256 receipt (zero cloud uploads). Automated spending screening was not run because this file is not a tabular spending sheet with screenable rows (for example, plain text or an empty CSV).</p>"
+            : (
+                "<h3 style=\\"margin:0.5rem 0 0.35rem;\\">" + esc(f0.title) + "</h3>" +
+                "<p style=\\"margin:0 0 0.5rem;\\">" + esc(f0.summary) + "</p>" +
+                "<p class=\\"coverage-note\\" style=\\"margin-bottom:0.65rem;\\">" +
+                "<strong>Exact total:</strong> $" + esc(m.total_screened_usd != null ? m.total_screened_usd : "—") +
+                " · <strong>Eligible txns:</strong> " + esc(m.transactions_screened != null ? m.transactions_screened : "—") +
+                " · <strong>Collapsed lines:</strong> " + esc(m.rows_collapsed != null ? m.rows_collapsed : 0) +
+                " · <strong>Missing omitted:</strong> " + esc(m.excluded_missing_amount != null ? m.excluded_missing_amount : 0) +
+                " · <strong>PII scrubbed:</strong> " + esc(scrubbed) + "</p>" +
+                (leads.length
+                  ? leads.map(function(ld) {{
+                      return "<div class=\\"edge-list-item\\">" +
+                        "<div class=\\"card-meta\\"><span class=\\"pill badge-possible\\">" + esc(ld.rule) + "</span>" +
+                        "<span><strong>" + esc(ld.vendor) + "</strong></span>" +
+                        "<span>$" + esc(ld.total_usd_exact || ld.total_usd) + " (" + esc(ld.count) + " charges on " + esc(ld.date) + ")</span></div>" +
+                        "<p class=\\"coverage-note\\" style=\\"margin:0.35rem 0 0.25rem;\\"><strong>Benign alternative:</strong> " + esc(ld.alternative_explanation) + "</p>" +
+                        "<p class=\\"coverage-note\\" style=\\"margin:0;\\"><strong>Public-records question:</strong> " + esc(ld.records_question) + "</p></div>";
+                    }}).join("")
+                  : "<p class=\\"coverage-note\\">Screening completed with 0 automated research leads under the selected thresholds.</p>")
+              );
+          var summaryHtml =
+            "<div style=\\"font-family:inherit;white-space:normal;\\">" +
+            "<div class=\\"card-meta\\">" +
+            statusPill +
+            "<span>" + esc(doc.filename || "uploaded file") + "</span>" +
+            "<span>SHA-256: <code>" + esc((doc.sha256 || "").slice(0, 16)) + "...</code></span></div>" +
+            bodyHtml +
+            "<details style=\\"margin-top:0.75rem;\\"><summary style=\\"cursor:pointer;font-weight:600;\\">View raw JSON &amp; full SHA-256 receipt</summary>" +
+            "<pre style=\\"margin-top:0.5rem;overflow:auto;max-height:360px;font-family:monospace;font-size:0.82rem;white-space:pre-wrap;\\">" + esc(JSON.stringify(d, null, 2)) + "</pre></details>" +
+            "</div>";
+          outEl.innerHTML = summaryHtml;
         }})
         .catch(function(err) {{
-          document.getElementById("byod-output").textContent = "Error: " + (err && err.message ? err.message : "BYOD upload failed.") + (err && err.hint ? "\\nHint: " + err.hint : "");
+          outEl.textContent = "Error: " + (err && err.message ? err.message : "BYOD upload failed.") + (err && err.hint ? "\\nHint: " + err.hint : "");
         }});
     }});
 
