@@ -12,8 +12,12 @@ title = "chatwith-government public leak rules"
 useDefault = true
 
 [allowlist]
-description = "Published local/CI-only development passwords (docker-compose.yml, scripts/, public-gates.yml)"
-regexes = ['''local_dev_only_password''', '''ci_local_only_password''']
+description = "Published local/CI-only development passwords and public HuggingFace tokenizer.json SHA-256 checksum (app/evidence_reader.py)"
+regexes = [
+  '''local_dev_only_password''',
+  '''ci_local_only_password''',
+  '''5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964''',
+]
 
 # --- Credentials (also in gitleaks defaults; repeated so the offline gate catches them) ---
 
