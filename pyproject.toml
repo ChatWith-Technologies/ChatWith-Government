@@ -19,7 +19,7 @@ db = [
 onnx = [
   "onnxruntime==1.24.4",
   "numpy==2.4.4",
-  "tokenizers==0.22.2",
+  "tokenizers==1.0.0",
 ]
 
 [tool.setuptools.packages.find]
