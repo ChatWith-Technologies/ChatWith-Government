@@ -33,8 +33,10 @@ from research.llm import (
     LLMBackend,
     LLMConfig,
     LLMUnavailableError,
+    OfflineDeterministicBackend,
     create_llm_backend,
     guard_private_byod_for_backend,
+    is_remote_backend,
 )
 from research.roles import RESEARCH_ROLES
 from research.steps import ApprovedResearchToolbox
@@ -424,8 +426,10 @@ class AutonomousInvestigationEngine:
         system_prompt: str,
         user_prompt: str,
         contains_private_byod: bool,
+        backend: LLMBackend | None = None,
     ) -> dict[str, Any]:
-        guard_private_byod_for_backend(self.backend, contains_private_byod=contains_private_byod)
+        active = backend if backend is not None else self.backend
+        guard_private_byod_for_backend(active, contains_private_byod=contains_private_byod)
         kwargs: dict[str, Any] = {
             "role": role,
             "model_tier": model_tier,
@@ -433,14 +437,14 @@ class AutonomousInvestigationEngine:
             "user_prompt": user_prompt,
         }
         try:
-            sig = inspect.signature(self.backend.complete)
+            sig = inspect.signature(active.complete)
             if "contains_private_byod" in sig.parameters or any(
                 p.kind == inspect.Parameter.VAR_KEYWORD for p in sig.parameters.values()
             ):
                 kwargs["contains_private_byod"] = contains_private_byod
         except (TypeError, ValueError):
             pass
-        return self.backend.complete(**kwargs)
+        return active.complete(**kwargs)
 
     def _run_single_task(
         self,
@@ -451,12 +455,14 @@ class AutonomousInvestigationEngine:
         upstream_outputs: dict[str, str] | None = None,
         relevant_sources: list[str] | None = None,
         contains_private_byod: bool = False,
+        backend: LLMBackend | None = None,
     ) -> tuple[SubTask, bool]:
+        active = backend if backend is not None else self.backend
         upstream_items = sorted((upstream_outputs or {}).items())
         # Most role objectives are shared across questions. Do not reuse a
         # sample analysis or a different question as this run's search result.
         cache_key = sha256_bytes(
-            json.dumps([task.signature_hash, question, context_summary, upstream_items, self.backend.mode]).encode("utf-8")
+            json.dumps([task.signature_hash, question, context_summary, upstream_items, active.mode]).encode("utf-8")
         )
         if cache_key in self._result_cache:
             cached = self._result_cache[cache_key]
@@ -508,11 +514,12 @@ class AutonomousInvestigationEngine:
             system_prompt=role.system_prompt,
             user_prompt=user_prompt,
             contains_private_byod=contains_private_byod,
+            backend=active,
         )
         task.runtime_ms = round((time.perf_counter() - t0) * 1000.0, 2)
         task.status = "completed"
-        task.execution_mode = _execution_mode_for_backend(self.backend.mode, bool(task.tool_step_id))
-        task.model_used = str(resp.get("model") or self.backend.mode)
+        task.execution_mode = _execution_mode_for_backend(active.mode, bool(task.tool_step_id))
+        task.model_used = str(resp.get("model") or active.mode)
         content = str(resp.get("content") or "")
         task.estimated_cost_usd = _estimate_task_cost_usd(
             task.execution_mode,
@@ -544,6 +551,7 @@ class AutonomousInvestigationEngine:
         session: ResearchSession | None = None,
         checkpoint_dir: Path | None = None,
         contains_private_byod: bool = False,
+        local_only: bool = False,
     ) -> AutonomousInvestigationReport:
         t_start = time.perf_counter()
         chosen_method = self.select_method(question, explicit_method=method_id)
@@ -553,7 +561,12 @@ class AutonomousInvestigationEngine:
             or (isinstance(inputs, dict) and (inputs.get("isolated_private_workspace") or inputs.get("private_byod_excerpts")))
             or inv_id.startswith("byod-")
         )
-        guard_private_byod_for_backend(self.backend, contains_private_byod=has_private_byod)
+        active_backend: LLMBackend = (
+            OfflineDeterministicBackend()
+            if (local_only or has_private_byod)
+            else self.backend
+        )
+        guard_private_byod_for_backend(active_backend, contains_private_byod=has_private_byod)
 
         active_session = session or ResearchSession(
             investigation_id=inv_id,
@@ -654,6 +667,7 @@ class AutonomousInvestigationEngine:
                         upstream_outputs={dep: completed_outputs[dep] for dep in task.depends_on if dep in completed_outputs},
                         relevant_sources=gaps["relevant_sources"],
                         contains_private_byod=has_private_byod,
+                        backend=active_backend,
                     ): task
                     for task in batch
                 }
@@ -675,10 +689,17 @@ class AutonomousInvestigationEngine:
                 break
 
         # 4. Independent Muckwire-style critic pass
-        critic_res: CriticReview = self.critic.review(
+        force_det_critic = bool(local_only or has_private_byod)
+        active_critic = (
+            IndependentCritic(critic_backend=None)
+            if force_det_critic
+            else self.critic
+        )
+        critic_res: CriticReview = active_critic.review(
             question=question,
             findings=method_result.findings if method_result else [],
             coverage=coverage,
+            force_deterministic=force_det_critic,
         )
 
         unresolved = list(method_result.unresolved_questions) if method_result else []
@@ -695,7 +716,7 @@ class AutonomousInvestigationEngine:
                 "Deterministic source records remain inspectable without an active model."
             )
         elif (
-            self.backend.mode != "offline_deterministic"
+            active_backend.mode != "offline_deterministic"
             and t8_task is not None
             and t8_task.status in done_states
             and t8_task.output_summary.strip()
@@ -721,7 +742,7 @@ class AutonomousInvestigationEngine:
         return AutonomousInvestigationReport(
             investigation_id=inv_id,
             question=question,
-            backend_mode=self.backend.mode,
+            backend_mode=active_backend.mode,
             selected_method_id=chosen_method,
             plan=active_session.tasks,
             method_result=method_result,

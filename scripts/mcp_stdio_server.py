@@ -351,13 +351,19 @@ def _query_graph_live(
         raw_results = _unwrap_api(search_resp.get("data")).get("results") or []
         search_candidates = [r for r in raw_results if isinstance(r, dict)][:10]
         for cand in search_candidates:
-            cid = str(cand.get("entity_id") or cand.get("id") or "")
-            ckind = str(cand.get("kind") or "").lower()
+            raw_cid = cand.get("entity_id") if isinstance(cand.get("entity_id"), str) else cand.get("id")
+            cid = raw_cid.strip() if isinstance(raw_cid, str) else ""
+            ckind = str(cand.get("kind") or "").lower() if isinstance(cand.get("kind"), str) else ""
             if cid and (ckind in _GRAPHABLE_KINDS or cid.split(":", 1)[0].lower() in _GRAPHABLE_KINDS):
                 target_id = cid
                 break
         if not target_id and search_candidates:
-            target_id = str(search_candidates[0].get("entity_id") or search_candidates[0].get("id") or "")
+            first_raw = (
+                search_candidates[0].get("entity_id")
+                if isinstance(search_candidates[0].get("entity_id"), str)
+                else search_candidates[0].get("id")
+            )
+            target_id = first_raw.strip() if isinstance(first_raw, str) else ""
         if not target_id:
             return {
                 "status": "no_match",
@@ -588,11 +594,12 @@ def handle_rpc(
                     bill_id = str(args.get("bill_id") or "119-hr-1968").strip()
                     use_snap = bool(args.get("use_verified_snapshot", False))
                     fixture = load_fixture_json(REAL_BILL_SNAPSHOT) if use_snap and REAL_BILL_SNAPSHOT.is_file() else None
+                    allow_live_call = (not use_snap) and (not client.offline)
                     out = run_bill_to_lobbying_investigation(
                         bill_id,
-                        allow_live=(not use_snap) and (not client.offline),
+                        allow_live=allow_live_call,
                         allow_demo=False,
-                        api_client=client,
+                        api_client=client if allow_live_call else None,
                         fixture_bundle=fixture,
                     )
                     out["api_tier"] = client.tier_info()

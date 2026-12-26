@@ -99,7 +99,7 @@ def check_removal(db, cid, kind, key):
                 )
 
 
-def citation(db, cid, source, outcome, packet, store):
+def citation(db, cid, source, outcome, packet, store, live_explorer=None):
     if not isinstance(source, dict) or not source:
         raise ValueError("Select evidence for this check.")
     role = outcome if outcome in ("supports", "challenges") else "context"
@@ -138,7 +138,7 @@ def citation(db, cid, source, outcome, packet, store):
             "label": fact["id"] + " · " + record["title"],
         }
     (ref,) = case_board.citations(
-        db, cid, {"sources": [{**source, "role": role}]}, store
+        db, cid, {"sources": [{**source, "role": role}]}, store, live_explorer=live_explorer
     )
     if not ref["locator"]:
         raise ValueError("Specify a page, row or passage for the additional source.")
@@ -163,7 +163,7 @@ def citation(db, cid, source, outcome, packet, store):
     return ref
 
 
-def validate_notes(db, cid, body, packet, store):
+def validate_notes(db, cid, body, packet, store, live_explorer=None):
     answers = body.get("answers")
     valid = {c["id"] for c in packet["checks"]}
     if not isinstance(answers, dict) or not answers.keys() <= valid:
@@ -178,7 +178,15 @@ def validate_notes(db, cid, body, packet, store):
         note = case_board.field(item, "note", 1600, outcome != "open")
         ref = None
         if item.get("source") or outcome != "open":
-            ref = citation(db, cid, item.get("source"), outcome, packet, store)
+            ref = citation(
+                db,
+                cid,
+                item.get("source"),
+                outcome,
+                packet,
+                store,
+                live_explorer=live_explorer,
+            )
         if note or ref:
             saved[key] = {"outcome": outcome, "note": note, "source": ref}
     return {"memo": case_board.field(body, "memo", 4000), "answers": saved}
@@ -350,7 +358,51 @@ def report_text(case, item):
     return "\n".join(lines) + "\n"
 
 
-def open_report(db, case, body, now, store, graph):
+def _cited_pin_fingerprints(db, cid, notes):
+    """Map answer_id -> current content fingerprint (or None if missing) for every pin cited in report notes."""
+    fps = {}
+    for aid, ans in sorted((notes.get("answers") or {}).items()):
+        if not isinstance(ans, dict):
+            continue
+        src = ans.get("source")
+        if not isinstance(src, dict) or src.get("kind") != "pin":
+            continue
+        erow = db.execute(
+            "SELECT content FROM entry WHERE case_id=? AND id=?", (cid, src.get("id"))
+        ).fetchone()
+        fps[str(aid)] = case_brief.fingerprint(json.loads(erow[0])) if erow is not None else None
+    return fps
+
+
+def _report_stamp(db, cid, analysis, notes):
+    cited = _cited_pin_fingerprints(db, cid, notes)
+    if not cited:
+        return case_brief.fingerprint(analysis)
+    return case_brief.fingerprint({"analysis": analysis, "cited_pins": cited})
+
+
+def _cited_pins_changed(db, cid, notes):
+    """Return True if any pin cited in report notes has changed receipt fingerprint or was removed."""
+    for ans in (notes.get("answers") or {}).values():
+        if not isinstance(ans, dict):
+            continue
+        src = ans.get("source")
+        if not isinstance(src, dict) or src.get("kind") != "pin":
+            continue
+        saved_fp = src.get("sha256")
+        if not saved_fp:
+            continue
+        erow = db.execute(
+            "SELECT content FROM entry WHERE case_id=? AND id=?", (cid, src.get("id"))
+        ).fetchone()
+        if erow is None:
+            return True
+        if case_brief.fingerprint(json.loads(erow[0])) != saved_fp:
+            return True
+    return False
+
+
+def open_report(db, case, body, now, store, graph, live_explorer=None):
     cid = case["id"]
     key = case_board.field(body, "id", 64, True)
     row = db.execute(
@@ -367,17 +419,26 @@ def open_report(db, case, body, now, store, graph):
         if type(body.get("version")) is not int or version != body["version"]:
             raise StaleDecision("Report changed. Reopen it before checking again.")
         report_collection.collect(db, key, packet, graph, case["snapshot"], now)
-        return open_report(db, case, {"action": "report", "id": key}, now, store, graph)
+        return open_report(
+            db,
+            case,
+            {"action": "report", "id": key},
+            now,
+            store,
+            graph,
+            live_explorer=live_explorer,
+        )
     collection = report_collection.read(db, key)
     analysis = evidence_analysis.analyze(
         packet, collection, store, graph.parent / "evidence-reader"
     )
     # Persist only a fingerprint. Removed documents must leave no analysis text behind.
-    stamp = case_brief.fingerprint(analysis)
+    stamp = _report_stamp(db, cid, analysis, notes)
     last = db.execute(
         "SELECT fingerprint FROM report_reading WHERE report_id=?", (key,)
     ).fetchone()
-    changed = last and last[0] != stamp
+    pins_changed = _cited_pins_changed(db, cid, notes)
+    changed = bool((last and last[0] != stamp) or (reviewed and pins_changed))
     if changed and body["action"] in ("saveReport", "reviewReport"):
         raise StaleDecision(
             "Evidence changed. Copy your edits, then reopen the report and review the new comparison."
@@ -407,6 +468,7 @@ def open_report(db, case, body, now, store, graph):
             notes if reviewed else body,
             dict(packet, collected=(collection or {}).get("sources", [])),
             store,
+            live_explorer=live_explorer,
         )
         if reviewed and collection:
             db.execute(
@@ -419,6 +481,10 @@ def open_report(db, case, body, now, store, graph):
             """UPDATE case_report SET notes=?,updated=?,version=?,reviewed=?
             WHERE case_id=? AND id=?""",
             (json.dumps(notes), now, version, int(reviewed), cid, key),
+        )
+        db.execute(
+            "INSERT OR REPLACE INTO report_reading VALUES(?,?)",
+            (key, _report_stamp(db, cid, analysis, notes)),
         )
     item = {
         "id": key,

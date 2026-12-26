@@ -528,6 +528,7 @@ $("new").onclick = () => {
   );
   $("picker").showModal();
 };
+let liveCompareAnchor = null;
 async function runLiveLookup() {
   const q = $("liveQuery").value.trim();
   const out = $("liveResults");
@@ -559,6 +560,36 @@ async function runLiveLookup() {
       const btns = node("div", undefined, "sources");
       btns.append(link("Explore", "/explore#" + encodeURIComponent(n.id)));
       if (n.source_url) btns.append(link("Source", n.source_url));
+      const cmpBtn = node(
+        "button",
+        liveCompareAnchor && liveCompareAnchor.id !== n.id
+          ? "Compare with " + liveCompareAnchor.label.slice(0, 18)
+          : liveCompareAnchor?.id === n.id
+            ? "Selected for compare"
+            : "Compare",
+      );
+      cmpBtn.onclick = async () => {
+        if (!liveCompareAnchor || liveCompareAnchor.id === n.id) {
+          liveCompareAnchor = liveCompareAnchor?.id === n.id ? null : n;
+          await runLiveLookup();
+          return;
+        }
+        const first = liveCompareAnchor;
+        liveCompareAnchor = null;
+        try {
+          const added = await api("add", { a: first.id, b: n.id });
+          state = added.status;
+          scope = "";
+          offset = 0;
+          $("search").value = "";
+          render(added);
+          await list(false);
+          $("question").focus();
+        } catch (err) {
+          error(err);
+        }
+      };
+      btns.append(cmpBtn);
       const saveBtn = node("button", "Save to case");
       saveBtn.onclick = () => caseTools.offer({ kind: "company", id: n.id }, n.label);
       btns.append(saveBtn);

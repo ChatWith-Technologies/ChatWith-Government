@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import json
 import os
+import sqlite3
 import sys
 import tempfile
 import threading
+from contextlib import closing
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -154,6 +157,73 @@ def main() -> int:
                 ],
             )
             expect(page.locator("#docs .fileRow")).to_have_count(1)
+
+            # 5. Live DOM check for unconfirmed/needs_review pin in BOTH /cases board AND reopened /explore#case=...&entry=...
+            case_db_path = Path(td) / "empty_workspace" / "case-files.sqlite"
+            with closing(sqlite3.connect(case_db_path)) as cdb:
+                live_cid = cdb.execute("SELECT id FROM cases ORDER BY updated DESC LIMIT 1").fetchone()[0]
+                cdb.execute(
+                    "INSERT INTO entry VALUES(?,?,?,?,?,?)",
+                    (
+                        "browser-unconfirmed-pin",
+                        live_cid,
+                        "pin",
+                        "lobbying:6597:108802->bill:119-hr-1968|mention|removed-browser-edge",
+                        json.dumps(
+                            {
+                                "center": {
+                                    "id": "bill:119-hr-1968",
+                                    "kind": "bill",
+                                    "label": "119-HR-1968: Full-Year Continuing Appropriations Act, 2025",
+                                },
+                                "edge": {
+                                    "edge_id": "removed-browser-edge",
+                                    "peer": {
+                                        "id": "lobbying:6597:108802",
+                                        "kind": "lobbying",
+                                        "label": "BOEING COMPANY",
+                                    },
+                                    "source_node": {
+                                        "id": "lobbying:6597:108802",
+                                        "kind": "lobbying",
+                                        "label": "BOEING COMPANY",
+                                    },
+                                    "target_node": {
+                                        "id": "bill:119-hr-1968",
+                                        "kind": "bill",
+                                        "label": "119-HR-1968: Full-Year Continuing Appropriations Act, 2025",
+                                    },
+                                    "relation": "mention",
+                                    "outgoing": False,
+                                    "is_direct": True,
+                                    "hop": 1,
+                                    "date": "2025-03-10",
+                                    "url": "https://lda.gov/filings/public/filing/c3db01f8-831f-4ed4-b55e-5667fe3c3d42/print/",
+                                    "claim": "Historical claim before upstream removal",
+                                    "limit": "LDA filing record only.",
+                                    "evidence_state": "unconfirmed",
+                                },
+                                "needs_review": True,
+                                "review_reason": "Upstream removed this record for browser check.",
+                            }
+                        ),
+                        "2026-12-25T00:00:00Z",
+                    ),
+                )
+                cdb.commit()
+            page.set_viewport_size({"width": 1280, "height": 800})
+            page.goto(base + "/cases")
+            page.click("#caseTimeline")
+            expect(page.locator("#timeline")).to_contain_text("Pinned · Needs review (unconfirmed)")
+            unconf_card = page.locator("#timeline section.card").filter(has_text="Pinned · Needs review (unconfirmed)")
+            unconf_card.locator("summary").click()
+            expect(unconf_card).to_contain_text("Review required: Upstream removed this record for browser check.")
+            # Resume the saved unconfirmed pin directly in /explore#case=...&entry=...
+            page.goto(base + f"/explore#case={live_cid}&entry=browser-unconfirmed-pin")
+            expect(page.locator("#evidence")).to_be_visible()
+            expect(page.locator("#eKind")).to_contain_text("Unconfirmed / needs review")
+            expect(page.locator("#limit")).to_contain_text("Review required: Upstream removed this record for browser check.")
+
             page.set_viewport_size({"width": 375, "height": 812})
             assert page.evaluate("document.body.scrollWidth <= innerWidth")
         finally:

@@ -18,7 +18,7 @@ from investigations.runner import InvestigationResult, InvestigationRunner
 from investigations.samples.build_flagship_preview import DEFAULT_SAMPLE
 from research.byod import PrivateBYODWorkspace
 from research.engine import AutonomousInvestigationEngine
-from research.llm import describe_backend
+from research.llm import OfflineDeterministicBackend, describe_backend, is_remote_backend
 from research.persistent import PersistentInvestigationStore
 from sources.connectors import LIVE_FIELDS, fetch_source
 from sources.indexer import LocalSourceIndex
@@ -97,23 +97,33 @@ class LocalAppState:
         self.data_dir = data_dir.resolve()
         self.data_dir.mkdir(parents=True, exist_ok=True)
         self.allow_demo = bool(allow_demo)
+        self.local_archive_pinned = (self.data_dir / "connections.sqlite").is_file()
+        effective_offline = True if self.local_archive_pinned else offline
         self.library = SourceLibrary.load_default()
         self.runner = InvestigationRunner(library=self.library)
-        self.engine = AutonomousInvestigationEngine(library=self.library)
+        self.live_api = LiveCongressApiClient(
+            base_url=api_base_url,
+            api_key=api_key,
+            data_dir=self.data_dir,
+            offline=effective_offline,
+            offline_check=lambda: self.is_local_archive_pinned,
+            allow_loopback=_allow_loopback_for_tests,
+            allow_insecure_http_auth=_allow_insecure_http_auth_for_tests,
+        )
+        default_engine = AutonomousInvestigationEngine(library=self.library)
+        if (self.live_api.offline or self.local_archive_pinned) and is_remote_backend(default_engine.backend):
+            self.engine = AutonomousInvestigationEngine(
+                library=self.library,
+                backend=OfflineDeterministicBackend(),
+            )
+        else:
+            self.engine = default_engine
         self.persistent = PersistentInvestigationStore(self.data_dir / "watches")
         # Segregate records from the original mixed index, which has unreliable provenance.
         self.source_index = LocalSourceIndex(self.data_dir / "examples_v2.sqlite")
         self.official_index = LocalSourceIndex(self.data_dir / "official_v2.sqlite")
         self.byod = PrivateBYODWorkspace(self.data_dir / "private_byod", workspace_id="local_user")
         self.commons = CommonsReviewQueue(self.data_dir / "commons_queue.jsonl")
-        self.live_api = LiveCongressApiClient(
-            base_url=api_base_url,
-            api_key=api_key,
-            data_dir=self.data_dir,
-            offline=offline,
-            allow_loopback=_allow_loopback_for_tests,
-            allow_insecure_http_auth=_allow_insecure_http_auth_for_tests,
-        )
         self.prr = RecordsRequestTracker()
         self.comparisons = _default_sample_comparisons() if self.allow_demo else []
 
@@ -219,10 +229,44 @@ class LocalAppState:
             "details": results,
         }
 
-    def refresh_official_records(self) -> dict[str, Any]:
+    @property
+    def is_local_archive_pinned(self) -> bool:
+        return bool(self.local_archive_pinned or (self.data_dir / "connections.sqlite").is_file())
+
+    def refresh_official_records(self, *, offline_override: bool = False) -> dict[str, Any]:
         # Fixed public feeds only. No user text or document contents go to either agency.
+        if offline_override or getattr(self.live_api, "offline", False) or self.is_local_archive_pinned:
+            checked_at = utc_now_iso()
+            return {
+                "status": "offline",
+                "offline": True,
+                "error": "Offline or pinned local-archive mode is active; external agency refreshes are disabled.",
+                "details": [
+                    {
+                        "source_id": key,
+                        "blocked": True,
+                        "offline": True,
+                        "received": None,
+                        "checked_at": checked_at,
+                    }
+                    for key in LIVE_FIELDS
+                ],
+            }
         details = []
+        interrupted_offline = False
         for key in LIVE_FIELDS:
+            if offline_override or getattr(self.live_api, "offline", False) or self.is_local_archive_pinned:
+                interrupted_offline = True
+                details.append(
+                    {
+                        "source_id": key,
+                        "blocked": True,
+                        "offline": True,
+                        "received": None,
+                        "checked_at": utc_now_iso(),
+                    }
+                )
+                continue
             result = fetch_source(key, allow_live=True)
             if result.fetch_mode not in {"live_verified", "live_unavailable"} or result.is_fictional_sample:
                 raise ValueError("Expected an official feed")
@@ -232,6 +276,13 @@ class LocalAppState:
                 "received": None if status["blocked"] else len(result.records),
                 "checked_at": result.retrieved_at,
             })
+        if interrupted_offline:
+            return {
+                "status": "offline",
+                "offline": True,
+                "error": "Offline or pinned local-archive mode activated during refresh; remaining external requests skipped.",
+                "details": details,
+            }
         return {"details": details}
 
     def search_records(self, query: str, *, examples: bool = False) -> dict[str, Any]:
@@ -289,7 +340,13 @@ class LocalAppState:
 
     def api_tier_status(self) -> dict[str, Any]:
         """Return sanitized live public API tier status (never exposes raw API key)."""
-        return self.live_api.tier_info()
+        info = dict(self.live_api.tier_info())
+        pinned = self.is_local_archive_pinned
+        info["local_archive_pinned"] = pinned
+        if pinned:
+            info["offline"] = True
+            info["status_note"] = "Pinned local SQLite archive active — outbound public API lookups are disabled."
+        return info
 
     def dashboard_snapshot(self) -> dict[str, Any]:
         active = self.active_result

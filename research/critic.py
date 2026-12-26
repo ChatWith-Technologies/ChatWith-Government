@@ -107,6 +107,7 @@ class IndependentCritic:
         question: str,
         findings: list[Finding],
         coverage: CoverageLedger,
+        force_deterministic: bool = False,
     ) -> CriticReview:
         challenges: list[str] = []
         missing_checks: list[str] = []
@@ -137,7 +138,7 @@ class IndependentCritic:
             notes.append(f"Coverage gaps remain open for: {', '.join(sorted(set(unavailable)))}.")
 
         critic_mode = "deterministic_critic"
-        if self._backend is not None:
+        if self._backend is not None and not force_deterministic:
             try:
                 resp = self._backend.complete(
                     role="independent_critic",
