@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "name": "OSAI Defense open-source AI legislation",
+  "description": "Track selected 119th Congress bills relevant to open-source AI. Short names are watchlist labels. Check the Congress.gov or GPO records cited by each lookup for official titles and actions.",
+  "bills": [
+    {
+      "bill_id": "119-s-5953",
+      "short_name": "Frontier Model Visibility Act",
+      "congress": 119,
+      "chamber": "Senate"
+    },
+    {
+      "bill_id": "119-hr-11301",
+      "short_name": "TRACE Act",
+      "congress": 119,
+      "chamber": "House"
+    },
+    {
+      "bill_id": "119-s-2938",
+      "short_name": "Artificial Intelligence Risk Evaluation Act of 2025",
+      "congress": 119,
+      "chamber": "Senate"
+    }
+  ]
+}

@@ -14,6 +14,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from commons.queue import CommonsReviewQueue, PLAIN_ENGLISH_ACTIONS, REVIEW_STATES
 from engine.reader.graph_explorer import publish_investigation_preview
+from investigations.bill_watchlist import add_watchlist_arguments, run_watchlist_cli
 from investigations.real_workflows import (
     load_fixture_json,
     run_bill_to_lobbying_investigation,
@@ -96,6 +97,9 @@ def main(argv: list[str] | None = None) -> int:
     bill_p.add_argument("--offline-fixture", type=Path, default=None, help="Verified offline JSON bundle")
     bill_p.add_argument("--offline", action="store_true", help="Disable live HTTP lookups")
 
+    watchlist_p = sub.add_parser("watchlist-sync", help="Sync congressional bills to JSON and CSV")
+    add_watchlist_arguments(watchlist_p)
+
     pcard_p = sub.add_parser(
         "pcard-screen",
         help="Run offline-first local county/city P-card BYOD screening with optional sanitized live vendor lookup",
@@ -132,6 +136,9 @@ def main(argv: list[str] | None = None) -> int:
     ctrans_p.add_argument("--reason", required=True)
 
     args = parser.parse_args(argv)
+
+    if args.command == "watchlist-sync":
+        return run_watchlist_cli(args, watchlist_p)
 
     if args.command == "bill":
         from uuid import uuid4
