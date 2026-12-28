@@ -49,7 +49,7 @@ Use the **absolute path** to `scripts/mcp_stdio_server.py` (Claude Desktop and C
 ```
 
 - **Windows:** set `"command": "python"` and use `"C:\\path\\to\\ChatWith-Government\\scripts\\mcp_stdio_server.py"`.
-- **Zero-install hosted option:** connect any Streamable HTTP MCP client directly to `https://chatwithcongress.com/api/mcp` (11 read-only civic tools, no account required).
+- **Zero-install hosted option:** connect any Streamable HTTP MCP client directly to `https://chatwithcongress.com/api/mcp` (13 read-only civic tools, no account required).
 - By default, `query_graph`, `search_sources`, `resolve_entities`, and `run_flagship_investigation` query **live public records** at `https://chatwithcongress.com/api/v1/*` (plus any local workspace loaded via `--data-dir`) and **never** return fictional demonstration records unless you explicitly pass `--demo`.
 
 ---
@@ -126,6 +126,32 @@ python scripts/investigate.py bill-to-lobbying 119-hr-1968 \
   --offline \
   --offline-fixture investigations/samples/real_bill_119_hr_1968_snapshot.json
 ```
+
+---
+
+## OSAI Defense AI legislation watchlist
+
+The [watchlist](investigations/watchlists/ai_legislation_watchlist.json) tracks the [Frontier Model Visibility Act](https://www.congress.gov/bill/119th-congress/senate-bill/5953), [TRACE Act](https://www.congress.gov/bill/119th-congress/house-bill/11301), and [Artificial Intelligence Risk Evaluation Act of 2025](https://www.congress.gov/bill/119th-congress/senate-bill/2938). The CLI uses the existing ChatWithCongress public client. No API key is required.
+
+```bash
+# Live lookup of the three watchlist bills
+python3 scripts/sync_bill_watchlist.py \
+  --watchlist investigations/watchlists/ai_legislation_watchlist.json \
+  --json-out ai.json --csv-out ai.csv
+
+# Compare a later lookup with the saved snapshot
+python3 scripts/sync_bill_watchlist.py \
+  --watchlist investigations/watchlists/ai_legislation_watchlist.json \
+  --previous ai.json --json-out next.json --csv-out next.csv
+
+# Offline replay with the bundled H.R. 1968 sample
+python3 scripts/investigate.py watchlist-sync --bill 119-hr-1968 \
+  --offline-fixture investigations/samples/real_bill_119_hr_1968_snapshot.json
+```
+
+Repeat `--bill` to add IDs or use it alone. Omit `--json-out` to print JSON. Each row includes the title, latest action and date, official links, retrieval time, and a SHA-256 receipt for the API record. Check `lookup_status` and `coverage_gap` before interpreting changes. Unknown values stay null in JSON or blank in CSV.
+
+JSON lists added and removed bills and before/after values. CSV lists changed fields for each current bill. Retrieval times alone never trigger a change. For offline replay, pass a JSON object with an `entities` map from bill IDs to saved responses. Missing entries produce `offline_missing` without a network request.
 
 ---
 
