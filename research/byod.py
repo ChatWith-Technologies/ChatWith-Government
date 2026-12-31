@@ -33,8 +33,10 @@ from typing import Any, Iterator
 from engine.runtime.runner import sha256_file, utc_now_iso
 from evidence.entity_resolution import EntityMatch, EntityRecord, EntityResolver
 from evidence.models import RelationshipState
+from evidence.replay import extract_pan_digits, scrub_sensitive_text
 from graph.builder import KnowledgeGraph
 from graph.models import GraphEdge, GraphNode, GraphView
+from investigations.methods.repeat_purchases import SCRUBBED_PERSON_FIELDS
 from investigations.runner import InvestigationRunner
 from research.llm import LLMBackend, guard_private_byod_for_backend
 from research.pdf_extract import extract_pdf_local
@@ -128,7 +130,7 @@ def _raw_amount_value(value: Any) -> str | None:
 
 
 def redact_sensitive_text(text: str, *, extra_terms: list[str] | None = None) -> tuple[str, list[dict[str, Any]]]:
-    """Redact SSNs, emails, phone numbers, street addresses, and custom sensitive terms."""
+    """Redact SSNs, emails, phone numbers, street addresses, payment card numbers, and custom sensitive terms."""
     out = text
     log: list[dict[str, Any]] = []
     for label, pattern, repl in (
@@ -141,6 +143,12 @@ def redact_sensitive_text(text: str, *, extra_terms: list[str] | None = None) ->
         if matches:
             out = pattern.sub(repl, out)
             log.append({"category": label, "count": len(matches)})
+    pan_hits: set[str] = set()
+    pan_scrubbed = scrub_sensitive_text(out, field_label="text", scrubbed_fields=pan_hits)
+    if pan_scrubbed != out:
+        pan_count = pan_scrubbed.count("[REDACTED_CARD_NUMBER]") - out.count("[REDACTED_CARD_NUMBER]")
+        out = pan_scrubbed
+        log.append({"category": "card_number", "count": max(1, pan_count)})
     for term in extra_terms or []:
         t = term.strip()
         if t and t in out:
@@ -148,6 +156,96 @@ def redact_sensitive_text(text: str, *, extra_terms: list[str] | None = None) ->
             out = out.replace(t, "[REDACTED-TERM]")
             log.append({"category": "custom_term", "count": cnt})
     return out, log
+
+
+_PERSON_COLUMN_SUBSTRINGS = (
+    "card_holder",
+    "cardholder",
+    "employee",
+    "emp_id",
+    "first_name",
+    "last_name",
+    "middle_name",
+    "full_name",
+    "person_name",
+    "contact_name",
+    "signoff",
+    "approver",
+    "buyer_name",
+    "staff_name",
+    "credit_card",
+    "card_number",
+    "card_num",
+    "social_security",
+    "home_address",
+    "street_address",
+    "residential_address",
+    "date_of_birth",
+)
+_PERSON_COLUMN_EXACT_TOKENS = frozenset({"ssn", "pan", "dob", "email", "e_mail", "phone", "telephone", "mobile", "buyer", "staff"})
+
+
+def _is_person_pii_column(key_norm: str) -> bool:
+    if key_norm in SCRUBBED_PERSON_FIELDS:
+        return True
+    if any(sub in key_norm for sub in _PERSON_COLUMN_SUBSTRINGS):
+        return True
+    tokens = set(key_norm.split("_"))
+    return bool(tokens & _PERSON_COLUMN_EXACT_TOKENS)
+
+
+def _sanitize_header_label(raw_key: str, *, redact_terms: list[str] | None = None) -> tuple[str, list[dict[str, Any]]]:
+    """Sanitize a CSV/tabular column heading so headerless CSVs or PII-bearing headings never leak into exports or logs."""
+    cleaned = str(raw_key).strip()
+    if not cleaned:
+        return "col", []
+    if extract_pan_digits(cleaned) is not None:
+        return "[REDACTED_CARD_NUMBER]", [{"category": "header_card_number", "count": 1}]
+    return redact_sensitive_text(cleaned, extra_terms=redact_terms)
+
+
+def _sanitize_tabular_rows_for_share(
+    rows: list[dict[str, Any]],
+    *,
+    redact_terms: list[str] | None = None,
+) -> tuple[str, list[dict[str, Any]]]:
+    """Strip personal/cardholder columns, sanitize headings, scrub PANs/PII, and apply custom redactions before JSON serialization."""
+    scrubbed_cols: set[str] = set()
+    pan_cells = 0
+    cell_redactions: dict[str, int] = {}
+    sanitized_rows: list[dict[str, str]] = []
+    for row in rows[:25]:
+        clean_row: dict[str, str] = {}
+        for k, v in row.items():
+            raw_key = str(k).strip()
+            key_norm = re.sub(r"[^a-z0-9]+", "_", raw_key.lower()).strip("_")
+            safe_key, key_log = _sanitize_header_label(raw_key, redact_terms=redact_terms)
+            for item in key_log:
+                cat = str(item.get("category") or "header_redacted")
+                cell_redactions[cat] = cell_redactions.get(cat, 0) + int(item.get("count") or 1)
+            if _is_person_pii_column(key_norm):
+                scrubbed_cols.add(safe_key)
+                continue
+            val_str = "" if v is None else str(v).strip()
+            if val_str and extract_pan_digits(val_str) is not None:
+                val_str = "[REDACTED_CARD_NUMBER]"
+                pan_cells += 1
+            elif val_str:
+                val_str, cell_log = redact_sensitive_text(val_str, extra_terms=redact_terms)
+                for item in cell_log:
+                    cat = str(item.get("category") or "redacted")
+                    cell_redactions[cat] = cell_redactions.get(cat, 0) + int(item.get("count") or 1)
+            clean_row[safe_key] = val_str
+        if clean_row:
+            sanitized_rows.append(clean_row)
+    extra_log: list[dict[str, Any]] = []
+    if scrubbed_cols:
+        extra_log.append({"category": "scrubbed_person_columns", "count": len(scrubbed_cols), "columns": sorted(scrubbed_cols)})
+    if pan_cells:
+        extra_log.append({"category": "tabular_pan_cells", "count": pan_cells})
+    for cat, cnt in sorted(cell_redactions.items()):
+        extra_log.append({"category": cat, "count": cnt})
+    return json.dumps(sanitized_rows, ensure_ascii=False), extra_log
 
 
 @dataclass
@@ -569,13 +667,17 @@ class PrivateBYODWorkspace:
         return prop
 
     def export_selective_share(self, doc_ids: list[str], *, redact_terms: list[str] | None = None) -> dict[str, Any]:
-        """Export ONLY explicitly selected, redacted summaries (never raw private files by default)."""
+        """Export ONLY explicitly selected, redacted summaries (never raw private files, PANs, or cardholder columns)."""
         exported: list[dict[str, Any]] = []
         for did in doc_ids:
             doc = next((d for d in self._docs if d.doc_id == did), None)
             if doc is None:
                 continue
-            redacted_txt, redaction_log = redact_sensitive_text(self._text_by_doc.get(did, ""), extra_terms=redact_terms)
+            rows = self._rows_by_doc.get(did) or []
+            if rows:
+                redacted_txt, redaction_log = _sanitize_tabular_rows_for_share(rows, redact_terms=redact_terms)
+            else:
+                redacted_txt, redaction_log = redact_sensitive_text(self._text_by_doc.get(did, ""), extra_terms=redact_terms)
             exported.append(
                 {
                     "doc_id": doc.doc_id,
@@ -673,6 +775,52 @@ class PrivateBYODWorkspace:
         if rows is None:
             raise KeyError(f"Unknown doc_id in workspace `{self.workspace_id}`: {doc_id}")
         doc = next(d for d in self._docs if d.doc_id == doc_id)
+        norm_layout_req = str(layout or "").strip().lower()
+        date_cols_by_layout: dict[str, tuple[str, ...]] = {
+            "chicago": ("check_date", "date", "payment_date", "transaction_date", "trans_date", "post_date", "posting_date", "purchase_date"),
+            "nyc": ("issue_date", "date", "payment_date", "check_date", "transaction_date", "trans_date", "post_date", "posting_date", "purchase_date"),
+            "austin": ("transaction_date", "posted_date", "post_date", "date", "payment_date", "trans_date", "posting_date", "purchase_date"),
+            "denver": ("transaction_date", "post_date", "posting_date", "date", "payment_date", "trans_date", "purchase_date"),
+        }
+        default_date_cols = (
+            "date",
+            "payment_date",
+            "transaction_date",
+            "trans_date",
+            "post_date",
+            "posting_date",
+            "purchase_date",
+            "check_date",
+            "issue_date",
+            "posted_date",
+        )
+        date_cols = date_cols_by_layout.get(norm_layout_req, default_date_cols)
+
+        amt_cols_by_layout: dict[str, tuple[str, ...]] = {
+            "nyc": ("check_amount", "amount_usd", "amount", "payment_amount", "disbursement_amount", "transaction_amount", "total_amount"),
+            "chicago": ("amount", "amount_usd", "payment_amount", "check_amount", "transaction_amount", "total_amount"),
+        }
+        default_amt_cols = (
+            "amount_usd",
+            "amount",
+            "transaction_amount",
+            "trans_amount",
+            "billing_amount",
+            "total_amount",
+            "payment_amount",
+            "posted_amount",
+            "check_amount",
+            "disbursement_amount",
+        )
+        amt_cols = amt_cols_by_layout.get(norm_layout_req, default_amt_cols)
+
+        # Keep Austin/Denver transaction IDs strictly isolated from auxiliary voucher/document columns.
+        txn_ref_cols = (
+            ("transaction_ref", "txn_ref", "trans_ref", "transaction_id", "voucher_number", "document_id", "check_number")
+            if norm_layout_req in ("chicago", "nyc")
+            else ("transaction_ref", "txn_ref", "trans_ref", "transaction_id")
+        )
+
         purchases: list[dict[str, Any]] = []
         for row in rows:
             if not any(str(v or "").strip() for v in row.values()):
@@ -688,23 +836,28 @@ class PrivateBYODWorkspace:
             vendor = next(
                 (
                     str(low[c]).strip()
-                    for c in ("vendor", "vendor_name", "merchant", "merchant_name", "payee", "payee_name", "supplier", "supplier_name")
+                    for c in (
+                        "vendor",
+                        "vendor_name",
+                        "merchant",
+                        "merchant_name",
+                        "payee",
+                        "payee_name",
+                        "supplier",
+                        "supplier_name",
+                    )
                     if str(low.get(c) or "").strip()
                 ),
                 "",
             )
             date = next(
-                (
-                    str(low[c]).strip()
-                    for c in ("date", "payment_date", "transaction_date", "trans_date", "post_date", "posting_date", "purchase_date")
-                    if str(low.get(c) or "").strip()
-                ),
+                (str(low[c]).strip() for c in date_cols if str(low.get(c) or "").strip()),
                 "",
             )
             # Preserve exact raw string amount (NEVER convert with float()) and retain
             # blank/missing-amount rows so repeat_purchases counts excluded_missing_amount accurately.
             raw_amt_val: Any = None
-            for col in ("amount_usd", "amount", "transaction_amount", "trans_amount", "billing_amount", "total_amount", "payment_amount", "posted_amount"):
+            for col in amt_cols:
                 if col in low:
                     raw_amt_val = low[col]
                     break
@@ -735,11 +888,7 @@ class PrivateBYODWorkspace:
                 None,
             )
             txn_ref = next(
-                (
-                    str(low[c]).strip()
-                    for c in ("transaction_ref", "txn_ref", "trans_ref", "transaction_id")
-                    if str(low.get(c) or "").strip()
-                ),
+                (str(low[c]).strip() for c in txn_ref_cols if str(low.get(c) or "").strip()),
                 None,
             )
 
@@ -781,15 +930,66 @@ class PrivateBYODWorkspace:
         )
         return res.to_dict()
 
-    def draft_records_request(self, *, agency_name: str, items_requested: list[str]) -> str:
+    def draft_records_request(
+        self,
+        *,
+        agency_name: str,
+        items_requested: list[str],
+        jurisdiction: str = "general",
+    ) -> str:
         bullet_lines = "\n".join(f"  {i + 1}. {item}" for i, item in enumerate(items_requested))
+        jur_key = (jurisdiction or "general").strip().lower().replace("-", "_")
+        statute_clauses: dict[str, tuple[str, str, str]] = {
+            "ny_foil": (
+                "Records Access Officer",
+                "Pursuant to the New York Freedom of Information Law (N.Y. Pub. Off. Law Art. 6, §§ 84–90)",
+                "As provided under N.Y. Pub. Off. Law § 89(3)(a), please respond within five business days by granting "
+                "access, issuing a written denial, or acknowledging receipt with an approximate response date. Where "
+                "reasonably feasible under § 87(5), please provide records electronically in machine-readable format "
+                "(CSV/JSON/PDF), and cite the specific statutory exemption for any redaction or withholding.",
+            ),
+            "il_foia": (
+                "Freedom of Information Officer",
+                "Pursuant to the Illinois Freedom of Information Act (5 ILCS 140)",
+                "As provided under 5 ILCS 140/3(d) (subject to any applicable statutory extension under 5 ILCS 140/3(e)), "
+                "please respond within five business days, furnish records in electronic machine-readable format "
+                "(CSV/JSON/PDF) where feasible under 5 ILCS 140/6(a), and cite the exact statutory basis for any redaction "
+                "or exemption.",
+            ),
+            "tx_pia": (
+                "Public Information Officer",
+                "Pursuant to the Texas Public Information Act (Tex. Gov't Code Ch. 552)",
+                "Please produce responsive records promptly in electronic machine-readable format (CSV/JSON/PDF) where "
+                "available under Tex. Gov't Code §§ 552.221 and 552.228. If you assert an exception that requires an "
+                "Attorney General decision (and is not covered by a previous determination), please request a ruling "
+                "within ten business days under § 552.301.",
+            ),
+            "co_cora": (
+                "Custodian of Public Records",
+                "Pursuant to the Colorado Open Records Act (C.R.S. § 24-72-201 et seq.)",
+                "As provided under C.R.S. § 24-72-203(3)(b), please respond within three working days (or within up to "
+                "seven additional working days if documented extenuating circumstances apply), provide records "
+                "electronically in machine-readable format (CSV/JSON/PDF) where maintained electronically, and note any "
+                "statutory exemptions or partial date coverage.",
+            ),
+        }
+        aliases = {"nyc": "ny_foil", "ny": "ny_foil", "chicago": "il_foia", "il": "il_foia", "austin": "tx_pia", "tx": "tx_pia", "denver": "co_cora", "co": "co_cora"}
+        resolved = aliases.get(jur_key, jur_key)
+        if resolved in statute_clauses:
+            officer, opening, closing = statute_clauses[resolved]
+        else:
+            officer = "Public Records Officer"
+            opening = "Pursuant to applicable public records law"
+            closing = (
+                "Please provide records in machine-readable format (CSV/JSON/PDF) where maintained electronically, "
+                "and note any statutory exemptions or partial date coverage."
+            )
         return (
             f"Public Records Request Draft (Prepared in Private Workspace `{self.workspace_id}`)\n"
-            f"To: Public Records Officer, {agency_name}\n\n"
-            "Pursuant to applicable public records law, I request electronic copies of the following records:\n"
+            f"To: {officer}, {agency_name}\n\n"
+            f"{opening}, I request electronic copies of the following records:\n"
             f"{bullet_lines}\n\n"
-            "Please provide records in machine-readable format (CSV/JSON/PDF) where maintained electronically, "
-            "and note any statutory exemptions or partial date coverage.\n"
+            f"{closing}\n"
         )
 
     def _save_manifest(self) -> None:

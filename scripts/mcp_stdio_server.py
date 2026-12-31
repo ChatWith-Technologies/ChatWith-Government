@@ -751,5 +751,10 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
+def cli_main() -> int:
+    """Console-script entrypoint (`chatwith-mcp`) forwarding sys.argv[1:] to main()."""
+    return main(sys.argv[1:])
+
+
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    sys.exit(cli_main())

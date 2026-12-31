@@ -68,7 +68,7 @@ _EMAIL_RE = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]{2,}$")
 
 _INLINE_FLOAT_PAN_RE = re.compile(r"(?<!\d)(\d{13,19})\.0+(?!\d)")
 _INLINE_SCI_PAN_RE = re.compile(r"(?<!\d)\d+(?:\.\d+)?[eE][+\-]?\d{1,3}(?!\d)")
-_INLINE_CARD_RE = re.compile(r"(?<!\d)(?:\d[\s\-]?){12,18}\d(?!\d)")
+_INLINE_CARD_RE = re.compile(r"(?<!\d)\d(?:[\s\-]?\d){12,}(?!\d)")
 _INLINE_SSN_RE = re.compile(r"(?<!\d)\d{3}-\d{2}-\d{4}(?!\d)")
 _INLINE_EMAIL_RE = re.compile(
     r"(?:(?<=%[0-9A-Fa-f]{2})|(?<![A-Za-z0-9._+\-%]))(?:[A-Za-z0-9._+\-]|%(?:2B|2E|2D|5F))+(?:@|%40|%2540)[A-Za-z0-9.\-]+\.[A-Za-z]{2,}\b",
@@ -152,11 +152,46 @@ def scrub_sensitive_text(
 
     def _replace_card(match: re.Match[str]) -> str:
         raw = match.group(0)
-        digits = re.sub(r"[\s\-]", "", raw)
-        if 13 <= len(digits) <= 19 and digits.isdigit() and _luhn_valid(digits):
+        digit_positions = [(i, ch) for i, ch in enumerate(raw) if ch.isdigit()]
+        all_digits = "".join(ch for _, ch in digit_positions)
+        if 13 <= len(all_digits) <= 19 and _luhn_valid(all_digits):
             if scrubbed_fields is not None:
                 scrubbed_fields.add(field_label)
             return "[REDACTED_CARD_NUMBER]"
+        # Sliding token-boundary-aligned Luhn scan so a valid 13-19 digit PAN followed
+        # or preceded by adjacent digits (e.g., an expiry `12/28`) is still redacted
+        # without falsely slicing unseparated 20+ digit reference IDs.
+        n = len(digit_positions)
+        starts = [0] + [k for k in range(1, n) if digit_positions[k][0] > digit_positions[k - 1][0] + 1]
+        ends = [k for k in range(1, n) if digit_positions[k][0] > digit_positions[k - 1][0] + 1] + [n]
+        pieces: list[str] = []
+        cursor = 0
+        s_idx = 0
+        matched_any = False
+        while s_idx < len(starts):
+            si = starts[s_idx]
+            if digit_positions[si][0] < cursor:
+                s_idx += 1
+                continue
+            chosen_end: int | None = None
+            for ei in reversed(ends):
+                length = ei - si
+                if 13 <= length <= 19 and _luhn_valid(all_digits[si:ei]):
+                    chosen_end = ei
+                    break
+            if chosen_end is not None:
+                span_start = digit_positions[si][0]
+                span_end = digit_positions[chosen_end - 1][0] + 1
+                pieces.append(raw[cursor:span_start])
+                pieces.append("[REDACTED_CARD_NUMBER]")
+                cursor = span_end
+                matched_any = True
+            s_idx += 1
+        if matched_any:
+            pieces.append(raw[cursor:])
+            if scrubbed_fields is not None:
+                scrubbed_fields.add(field_label)
+            return "".join(pieces)
         return raw
 
     out = _INLINE_CARD_RE.sub(_replace_card, out)

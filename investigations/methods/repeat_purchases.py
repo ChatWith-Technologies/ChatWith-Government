@@ -25,6 +25,7 @@ import hashlib
 import json
 import re
 from collections import defaultdict
+from datetime import date as dt_date
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
@@ -85,6 +86,8 @@ SCRUBBED_PERSON_FIELDS = frozenset(
 LAYOUT_ACCOUNTING_MODES: dict[str, str] = {
     "denver": "repeated_amount",
     "austin": "sum_lines",
+    "chicago": "none",
+    "nyc": "none",
     "atlanta": "none",
     "dc": "none",
     "nashville": "none",
@@ -142,19 +145,36 @@ def _first_present(row: dict[str, Any], keys: tuple[str, ...]) -> Any:
     return None
 
 
+_ISO_DATE_ONLY_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})$")
+
+
 def _normalize_date(raw: Any) -> str:
+    """Parse strict calendar dates (YYYY-MM-DD, ISO-8601 prefix, or MM/DD/YYYY). Invalid text -> '' (never echoed)."""
     text = ("" if raw is None else str(raw)).strip()
     if not text:
         return ""
+    m_iso_only = _ISO_DATE_ONLY_RE.fullmatch(text)
+    if m_iso_only:
+        yyyy, mm, dd = int(m_iso_only.group(1)), int(m_iso_only.group(2)), int(m_iso_only.group(3))
+        try:
+            return dt_date(yyyy, mm, dd).isoformat()
+        except ValueError:
+            return ""
     m_iso = _ISO_DATE_SUFFIX_RE.fullmatch(text)
     if m_iso:
-        return m_iso.group(1)
+        yyyy, mm, dd = (int(p) for p in m_iso.group(1).split("-"))
+        try:
+            return dt_date(yyyy, mm, dd).isoformat()
+        except ValueError:
+            return ""
     m_us = _US_DATE_RE.fullmatch(text)
     if m_us:
         mm, dd, yyyy = int(m_us.group(1)), int(m_us.group(2)), int(m_us.group(3))
-        if 1 <= mm <= 12 and 1 <= dd <= 31:
-            return f"{yyyy:04d}-{mm:02d}-{dd:02d}"
-    return text
+        try:
+            return dt_date(yyyy, mm, dd).isoformat()
+        except ValueError:
+            return ""
+    return ""
 
 
 _AMOUNT_KEYS = ("amount_usd", "amount", "transaction_amount", "item_total", "merchandise_amt", "amt")
@@ -485,36 +505,72 @@ def execute(inputs: dict[str, Any], graph: KnowledgeGraph) -> dict[str, Any]:
                 lead["transaction_refs"] = refs
             leads.append(lead)
 
-    # 2. Split charges: 2+ smaller charges on same date, exact raw vendor, same card summing >= limit
-    if all_have_cards and limit_cents is not None:
-        split_groups: dict[tuple[str, str, str], list[dict[str, Any]]] = defaultdict(list)
+    # 2. Split charges: 2+ smaller charges on same date, exact raw vendor, summing >= limit
+    #    Evaluate card availability per (vendor, date) group so a missing card ID on an unrelated
+    #    row never discards known card evidence or creates false split alerts for distinct cards.
+    if limit_cents is not None:
+        by_vendor_date: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
         for r in sanitized:
             if 0 < r["cents"] < limit_cents:
-                split_groups[(r["vendor_key"], r["date"], r["card_id"])].append(r)
-        for (_, date, card), items in sorted(
-            split_groups.items(),
-            key=lambda kv: (kv[1][0]["vendor"], kv[0][1], kv[0][2], kv[1][0]["row_index"]),
+                by_vendor_date[(r["vendor_key"], r["date"])].append(r)
+
+        for (_, date), group_items in sorted(
+            by_vendor_date.items(),
+            key=lambda kv: (kv[1][0]["vendor"], kv[0][1], kv[1][0]["row_index"]),
         ):
-            tot = sum(x["cents"] for x in items)
-            if len(items) >= 2 and tot >= limit_cents:
-                r_idxs, rec_nums, refs = _collect_rows(items)
-                lead = {
-                    "rule": "same_day_split_reaching_limit",
-                    "vendor": items[0]["vendor"],
-                    "date": date,
-                    "card_id": card,
-                    "count": len(items),
-                    "total_cents": tot,
-                    "total_usd": _format_usd(tot),
-                    "total_usd_exact": _format_usd_exact(tot),
-                    "row_indexes": r_idxs,
-                    "record_numbers": rec_nums,
-                    "alternative_explanation": "Separate legitimate orders from different staff or deliveries can post on the same day.",
-                    "records_question": "Can the agency provide the purchase orders and supervisor approvals for that date?",
-                }
-                if refs:
-                    lead["transaction_refs"] = refs
-                leads.append(lead)
+            with_card = [x for x in group_items if x["card_id"]]
+            without_card = [x for x in group_items if not x["card_id"]]
+
+            if with_card:
+                by_card: dict[str, list[dict[str, Any]]] = defaultdict(list)
+                for x in with_card:
+                    by_card[x["card_id"]].append(x)
+                for card, items in sorted(by_card.items(), key=lambda kv: (kv[0], kv[1][0]["row_index"])):
+                    tot = sum(x["cents"] for x in items)
+                    if len(items) >= 2 and tot >= limit_cents:
+                        r_idxs, rec_nums, refs = _collect_rows(items)
+                        lead = {
+                            "rule": "same_day_split_reaching_limit",
+                            "vendor": items[0]["vendor"],
+                            "date": date,
+                            "card_id": card,
+                            "count": len(items),
+                            "total_cents": tot,
+                            "total_usd": _format_usd(tot),
+                            "total_usd_exact": _format_usd_exact(tot),
+                            "row_indexes": r_idxs,
+                            "record_numbers": rec_nums,
+                            "alternative_explanation": "Separate legitimate orders from different staff or deliveries can post on the same day.",
+                            "records_question": "Can the agency provide the purchase orders and supervisor approvals for that date?",
+                        }
+                        if refs:
+                            lead["transaction_refs"] = refs
+                        leads.append(lead)
+            elif len(without_card) >= 2:
+                tot = sum(x["cents"] for x in without_card)
+                if tot >= limit_cents:
+                    r_idxs, rec_nums, refs = _collect_rows(without_card)
+                    lead = {
+                        "rule": "same_day_vendor_payments_reaching_limit",
+                        "vendor": without_card[0]["vendor"],
+                        "date": date,
+                        "card_id": None,
+                        "card_evidence_available": False,
+                        "count": len(without_card),
+                        "total_cents": tot,
+                        "total_usd": _format_usd(tot),
+                        "total_usd_exact": _format_usd_exact(tot),
+                        "row_indexes": r_idxs,
+                        "record_numbers": rec_nums,
+                        "alternative_explanation": (
+                            "This dataset does not include card or buyer identifiers, so it cannot establish whether "
+                            "these same-day payments came from one card, one buyer, or separate departments/orders."
+                        ),
+                        "records_question": "Can the agency provide the underlying vouchers, purchase orders, and approving department records for that date?",
+                    }
+                    if refs:
+                        lead["transaction_refs"] = refs
+                    leads.append(lead)
 
     # 3. Near-limit pattern: 6+ charges to same exact raw vendor between 85% and <100% of limit
     if limit_cents is not None:

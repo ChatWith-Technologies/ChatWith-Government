@@ -22,7 +22,14 @@ cd ChatWith-Government
 
 # Start the local workstation (binds strictly to 127.0.0.1)
 python3 scripts/chatwith_app.py --explore --open   # Windows: python scripts/chatwith_app.py --explore --open
+
+# Optional: install CLI entrypoints locally (`chatwith-government`, `chatwith-investigate`, `chatwith-mcp`)
+pip install --no-deps -e .
+chatwith-government --explore --open
 ```
+
+- **Journalist 5-minute walkthrough:** See [docs/JOURNALIST-QUICKSTART-5MIN.md](docs/JOURNALIST-QUICKSTART-5MIN.md) for a step-by-step local Denver P-card audit, redacted export, optional federal vendor lookup, and public-records request draft.
+- **Built-in city layouts:** `denver` (`repeated_amount` multi-line collapse), `austin` (`sum_lines` split accounting), `chicago` (Chicago Data Portal payments), and `nyc` (Checkbook NYC + NY FOIL template).
 
 Immediately available in your browser with **zero local SQLite dumps required**:
 
