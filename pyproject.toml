@@ -12,6 +12,11 @@ requires-python = ">=3.11"
 # Live API workstation, offline previews, investigations, knowledge graph, BYOD workspace, MCP server, unit tests, and 4-gate checks require only the Python standard library.
 dependencies = []
 
+[project.scripts]
+chatwith-government = "scripts.chatwith_app:main"
+chatwith-investigate = "scripts.investigate:main"
+chatwith-mcp = "scripts.mcp_stdio_server:cli_main"
+
 [project.optional-dependencies]
 db = [
   "psycopg[binary]==3.3.6",

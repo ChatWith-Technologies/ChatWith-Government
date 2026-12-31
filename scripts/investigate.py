@@ -81,7 +81,12 @@ def main(argv: list[str] | None = None) -> int:
     byod_p.add_argument("--screen-spending", action="store_true", help="Run exact-vendor repeat/split/near-limit screen")
     byod_p.add_argument("--limit-usd", type=str, default=None, help="Optional exact USD approval limit for split/near-limit checks")
     byod_p.add_argument("--fiscal-end-month", type=int, default=None, help="Optional fiscal year-end month (1-12)")
-    byod_p.add_argument("--layout", choices=("standard", "denver", "austin"), default=None, help="Optional accounting layout")
+    byod_p.add_argument(
+        "--layout",
+        choices=("standard", "denver", "austin", "chicago", "nyc"),
+        default=None,
+        help="Optional city/accounting layout preset",
+    )
     byod_p.add_argument(
         "--accounting-mode",
         choices=("none", "repeated_amount", "sum_lines"),
@@ -105,7 +110,12 @@ def main(argv: list[str] | None = None) -> int:
         help="Run offline-first local county/city P-card BYOD screening with optional sanitized live vendor lookup",
     )
     pcard_p.add_argument("--file", type=Path, required=True, help="Local P-card CSV/TSV/XLSX file (stays strictly local)")
-    pcard_p.add_argument("--layout", choices=("standard", "denver", "austin"), default="standard")
+    pcard_p.add_argument(
+        "--layout",
+        choices=("standard", "denver", "austin", "chicago", "nyc"),
+        default="standard",
+        help="City/accounting layout preset (denver=repeated_amount, austin=sum_lines, chicago/nyc/standard=none)",
+    )
     pcard_p.add_argument("--accounting-mode", choices=("none", "repeated_amount", "sum_lines"), default=None)
     pcard_p.add_argument("--lookup-live", action="store_true", help="Opt in to querying sanitized vendor names via chatwithcongress.com/api/v1/search")
     pcard_p.add_argument("--summary", action="store_true", help="Print a concise human-readable terminal summary instead of full JSON")
@@ -274,6 +284,21 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"    [{idx}] {ld.get('rule')} | {ld.get('vendor')} | {ld.get('date')} | ${ld.get('total_usd_exact') or ld.get('total_usd')} ({ld.get('count')} charges)")
                 print(f"        Benign alternative : {ld.get('alternative_explanation')}")
                 print(f"        Records question   : {ld.get('records_question')}")
+            if args.lookup_live:
+                lookups = result.get("live_entity_lookups") or []
+                print(f"  Live vendor lookups       : {len(lookups)} queried (sanitized public vendor names only)")
+                for lk in lookups:
+                    vname = lk.get("queried_vendor_name") or lk.get("vendor_query") or lk.get("vendor") or "unknown"
+                    matches = lk.get("matches") or lk.get("candidate_matches") or []
+                    err = lk.get("error")
+                    if err:
+                        print(f"    - {vname}: lookup error ({err})")
+                    elif matches:
+                        top = matches[0]
+                        top_label = top.get("label") or top.get("name") or top.get("entity_id") or "candidate"
+                        print(f"    - {vname}: {len(matches)} candidate federal match(es) (top: {top_label}; verify exact ID)")
+                    else:
+                        print(f"    - {vname}: 0 candidate matches in checked federal records")
             print(f"  Replay bundle SHA-256     : {(lr.get('replay_bundle') or {}).get('bundle_sha256') or 'n/a'}")
             return 0
         print(json.dumps(result, indent=2))
