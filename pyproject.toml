@@ -19,7 +19,7 @@ chatwith-mcp = "scripts.mcp_stdio_server:cli_main"
 
 [project.optional-dependencies]
 db = [
-  "psycopg[binary]==3.3.6",
+  "psycopg[binary]==3.3.11",
 ]
 onnx = [
   "onnxruntime==1.24.4",
