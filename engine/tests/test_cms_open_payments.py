@@ -67,6 +67,8 @@ class GeneralPaymentsTests(unittest.TestCase):
         self.assertEqual(record["source_url"], SOURCE_URL)
         self.assertIn("first_aggregated_payment", record["payment_date_type"])
         self.assertIn("does not establish", record["conclusion_scope"])
+        self.assertIn("direct receipt of payment", record["conclusion_scope"])
+        self.assertIn("reported scheduled publication", record["conclusion_scope"])
         exported = json.dumps(record)
         self.assertNotIn("SENTINEL", exported)
         for field in HEADERS[9:]:
@@ -103,6 +105,33 @@ class GeneralPaymentsTests(unittest.TestCase):
         [record] = iter_general_payments(io.StringIO(text))
         self.assertEqual(record["amount_usd"], "12.30")
         self.assertEqual(record["record_id"], "00001")
+
+    def test_bom_before_quoted_required_header(self):
+        text = csv_text()
+        text = '\ufeff"Record_ID"' + text[len("Record_ID"):]
+        [record] = iter_general_payments(io.StringIO(text))
+        self.assertEqual(record["record_id"], "00001")
+
+    def test_bom_before_quoted_optional_header(self):
+        for header, key, expected in (
+            ("Payment_Publication_Date", "publication_date", "2025-06-30"),
+            ("Dispute_Status_for_Publication", "dispute_status", "no"),
+        ):
+            with self.subTest(header=header):
+                index = HEADERS.index(header)
+                headers = (header,) + HEADERS[:index] + HEADERS[index + 1:]
+                row = (ROW[index],) + ROW[:index] + ROW[index + 1:]
+                text = csv_text(headers=headers, rows=(row,))
+                text = '\ufeff"' + header + '"' + text[len(header):]
+                [record] = iter_general_payments(io.StringIO(text))
+                self.assertEqual(record[key], expected)
+
+    def test_bom_before_quoted_duplicate_amount_header(self):
+        for header in (HEADERS[4], "Total_Amount_of_Payment_US Dollars"):
+            with self.subTest(header=header):
+                text = '\ufeff"' + header + '",' + csv_text(rows=())
+                with self.assertRaisesRegex(ValueError, "header"):
+                    list(iter_general_payments(io.StringIO(text)))
 
     def test_lazy_single_pass_streaming(self):
         def input_lines():

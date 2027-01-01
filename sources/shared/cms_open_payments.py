@@ -27,7 +27,9 @@ DATA_DICTIONARY_URL = (
 CONCLUSION_SCOPE = (
     "Reported payment or transfer of value only; the record does not establish "
     "influence, wrongdoing, causation, or the recipient's motive. CMS may amend "
-    "or remove published records."
+    "or remove published records. The reported recipient category does not establish "
+    "direct receipt of payment; publication_date is the reported scheduled publication "
+    "date, not evidence of actual publication or retrieval."
 )
 
 _AMOUNT_HEADERS = ("Total_Amount_of_Payment_USDollars", "Total_Amount_of_Payment_US Dollars")
@@ -126,6 +128,12 @@ def _category(value: str, line: int, field: str, choices: dict[str, str]) -> str
     return result
 
 
+def _strip_initial_bom(lines: Iterable[str]) -> Iterator[str]:
+    """Remove a stream-start BOM before CSV quote handling."""
+    for index, line in enumerate(lines):
+        yield line.removeprefix("\ufeff") if index == 0 else line
+
+
 def iter_general_payments(lines: Iterable[str]) -> Iterator[GeneralPayment]:
     """Yield one normalized record at a time from a text CSV stream.
 
@@ -134,12 +142,11 @@ def iter_general_payments(lines: Iterable[str]) -> Iterator[GeneralPayment]:
     nonblank values or malformed rows fail closed with a row-numbered error.
     Open file streams with newline="" to support quoted multiline cells.
     """
-    reader = csv.reader(lines, strict=True)
+    reader = csv.reader(_strip_initial_bom(lines), strict=True)
     try:
         headers = next(reader, None)
         if not headers:
             raise _error(1, "header", "missing General Payments CSV header")
-        headers[0] = headers[0].removeprefix("\ufeff")
         headers = [header.strip() for header in headers]
         if any(not header for header in headers) or len(set(headers)) != len(headers):
             raise _error(reader.line_num, "header", "empty or duplicate column name")

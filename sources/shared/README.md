@@ -36,7 +36,8 @@ Keep the original input local and do not publish personal information.
   headers and inconsistent row widths fail closed without echoing raw values.
 - Dates are normalized from CMS `MM/DD/YYYY` to `YYYY-MM-DD`; absent dates
   stay `null`. For aggregated payments the payment date may be the date of
-  the first payment, not the date of every payment.
+  the first payment, not the date of every payment. `publication_date` is the
+  reported scheduled publication date, not proof of actual publication or retrieval.
 - Blank payment counts, years, optional publication dates and dispute statuses
   also stay `null`; never infer a missing count or date. Records are not
   deduplicated or aggregated across publication versions.
@@ -44,7 +45,9 @@ Keep the original input local and do not publish personal information.
   may occur after earlier rows have been written; discard incomplete output.
 
 The output describes reported payments only. It does not establish influence,
-wrongdoing, causation, or a recipient's motive. CMS may amend or remove records.
+wrongdoing, causation, or a recipient's motive. The reported recipient category
+is not proof that the recipient received the payment directly; third-party
+payment details are deliberately omitted. CMS may amend or remove records.
 The source URL points to the official dataset downloads, not a verified
 individual record; the normalizer does not independently authenticate the CSV.
 
